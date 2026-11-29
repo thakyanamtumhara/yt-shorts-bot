@@ -379,6 +379,10 @@
   "RXMGib4dXYI": {
    "title": "Winter Range 2026: Plain Hoodie ₹307, 430 GSM Boxy, Sweatshirt ₹235, Kids Hoodie ₹200 | sale91.com",
    "published": "2026-11-28T13:30:28+00:00"
+  },
+  "cUQLIryhcFU": {
+   "title": "430 GSM Hoodie: Sabse Heavy, Boxy Fit | Zyada Sardi Ke Liye | Black ₹402 | sale91.com",
+   "published": "2026-11-29T11:45:11+00:00"
   }
  },
  "instagram": {
@@ -1153,6 +1157,10 @@
   "18080502077450932": {
    "permalink": "https://www.instagram.com/reel/DgR5iTdCOI5/",
    "ts": "2026-11-28T09:09:43+0000"
+  },
+  "17918479818493637": {
+   "permalink": "https://www.instagram.com/reel/DgUyQk1h5LE/",
+   "ts": "2026-11-29T12:04:11+0000"
   }
  },
  "facebook": {
@@ -1494,11 +1502,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-08-15T19:49:57+05:30",
-   "alerts": 1,
-   "new": 4
-  },
   {
    "at": "2026-08-16T10:56:09+05:30",
    "alerts": 1,
@@ -2493,8 +2496,13 @@
    "at": "2026-11-29T03:02:32+05:30",
    "alerts": 0,
    "new": 0
+  },
+  {
+   "at": "2026-11-29T19:27:33+05:30",
+   "alerts": 0,
+   "new": 2
   }
  ],
  "last_green_date": "2026-11-29",
- "last_run_ist": "2026-11-29T03:02:32+05:30"
+ "last_run_ist": "2026-11-29T19:27:33+05:30"
 }
