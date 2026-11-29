@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-11-28",
+ "last_upload": "2026-11-29",
  "old_note": "2026-11-23",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -320,8 +320,10 @@
    "src": "old"
   },
   "/ph/hoodie-320gsm/6.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-11-29",
+   "id": "CIABIhAKxtjYcAbB5Q1vzQjnHvH9",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-320gsm/7.webp": {
    "at": "2026-11-19",
@@ -422,8 +424,10 @@
    "src": "old"
   },
   "/ph/kids-rneck/2.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-11-29",
+   "id": "CIABIhCIxkmMZ80XbKPX3vC8uYan",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/kids-rneck/3.webp": {
    "at": "2026-11-19",
@@ -780,8 +784,10 @@
    "s": "baseline"
   },
   "/ph/shorts/3.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-11-29",
+   "id": "CIABIhAgFRI3AzxyZzjiqVzTde2q",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/shorts/4.webp": {
    "at": "2026-11-19",
@@ -1057,8 +1063,10 @@
    "s": "baseline"
   },
   "/ph/vid/oversize-240gsm-charcoal.mp4": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-11-29",
+   "id": "CIABIhADcJgX8L8CGNUzZZNnvGA3",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/vid/oversize-240gsm-royalblue-navy.mp4": {
    "at": "2026-11-19",
