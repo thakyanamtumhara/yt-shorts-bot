@@ -1075,5 +1075,15 @@
  "raw20261123-f1-winter-v5-facebook": {
   "resolved": true,
   "url": "https://www.facebook.com/reel/2059476568049404/"
+ },
+ "raw20261123-s3-hoodie430-v4-youtube": {
+  "nudged": true
+ },
+ "raw20261123-s3-hoodie430-v4-instagram": {
+  "resolved": true,
+  "url": "https://www.instagram.com/reel/DgUyQk1h5LE/"
+ },
+ "raw20261123-s3-hoodie430-v4-x": {
+  "nudged": true
  }
 }
