@@ -383,6 +383,10 @@
   "cUQLIryhcFU": {
    "title": "430 GSM Hoodie: Sabse Heavy, Boxy Fit | Zyada Sardi Ke Liye | Black ₹402 | sale91.com",
    "published": "2026-11-29T11:45:11+00:00"
+  },
+  "bDYVCtrC5Mc": {
+   "title": "Main Margin Pe Kaam Nahi Karta: Seva Aur Turnover | Ketu, sale91.com",
+   "published": "2026-11-30T11:45:32+00:00"
   }
  },
  "instagram": {
@@ -1161,6 +1165,14 @@
   "17918479818493637": {
    "permalink": "https://www.instagram.com/reel/DgUyQk1h5LE/",
    "ts": "2026-11-29T12:04:11+0000"
+  },
+  "18380528473210611": {
+   "permalink": "https://www.instagram.com/reel/DgXXDK3hUIi/",
+   "ts": "2026-11-30T12:04:09+0000"
+  },
+  "18062466317802047": {
+   "permalink": "https://www.instagram.com/reel/DgXDH0aq2v4/",
+   "ts": "2026-11-30T09:09:47+0000"
   }
  },
  "facebook": {
@@ -1502,11 +1514,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-08-16T19:50:33+05:30",
-   "alerts": 1,
-   "new": 1
-  },
   {
    "at": "2026-08-17T11:02:57+05:30",
    "alerts": 1,
@@ -2501,8 +2508,13 @@
    "at": "2026-11-30T03:07:00+05:30",
    "alerts": 0,
    "new": 0
+  },
+  {
+   "at": "2026-11-30T22:04:12+05:30",
+   "alerts": 0,
+   "new": 3
   }
  ],
  "last_green_date": "2026-11-30",
- "last_run_ist": "2026-11-30T03:07:00+05:30"
+ "last_run_ist": "2026-11-30T22:04:12+05:30"
 }
