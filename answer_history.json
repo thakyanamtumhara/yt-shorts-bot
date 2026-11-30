@@ -68,6 +68,42 @@
     "screen/order_from_one_piece",
     "oversize-210gsm/oversize-210gsm-red.mp4"
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "search_phrase": "plain hoodie wholesale",
+   "intent_key": "plain_hoodie_320_430gsm_wholesale_price",
+   "title": "Plain Hoodie Wholesale: Black 320 GSM ₹307, 430 GSM ₹402 Website Rate (10+ Piece)",
+   "fact_ids": [
+    "rate_hoodie_320gsm_1",
+    "rate_hoodie_320gsm_2",
+    "rate_dropsho_hoodie_430gsm",
+    "order_from_one_piece",
+    "made_tiruppur_stock_delhi"
+   ],
+   "also_matches": [
+    "hoodie wholesale",
+    "hoodie wholesale market in delhi",
+    "hoodie gsm",
+    "hoodie wholesale market"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": "SSclQTeJ_Tg",
+   "instagram": "18062466317802047",
+   "facebook": "1117897134398193",
+   "telegram": true,
+   "seconds": 39.82,
+   "pictures": [
+    "hoodie-320gsm/hoodie-320gsm-black-v2.mp4",
+    "hoodie-320gsm/hoodie-320gsm-black-v2.mp4",
+    "hoodie-320gsm/hoodie-320gsm-white.mp4",
+    "hoodie-430gsm/hoodie-430gsm-black-v2.mp4",
+    "hoodie-320gsm/hoodie-320gsm-white.mp4",
+    "screen/order_from_one_piece",
+    "hoodie-430gsm/hoodie-430gsm-black-v2.mp4"
+   ]
   }
  ],
  "refused": []

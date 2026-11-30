@@ -2908,5 +2908,25 @@
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"
+  },
+  {
+    "media_id": "18062466317802047",
+    "title": "Plain hoodie wholesale rate? Black 320 GSM ₹307, 430 GSM ₹402, aaj ka rate, 10+ piece",
+    "topic": "Plain Hoodie Wholesale: Black 320 GSM ₹307, 430 GSM ₹402 Website Rate (10+ Piece)",
+    "published_at": "2026-11-30T14:40:21.798960+05:30",
+    "checked": false,
+    "bot_youtube_id": "SSclQTeJ_Tg",
+    "workflow_run_id": "46386561219",
+    "source_repository": "thakyanamtumhara/yt-shorts-bot",
+    "cover_text": "PLAIN HOODIE Wholesale rate kya hai?",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18356510644266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
   }
 ]
