@@ -1,7 +1,7 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-11-29",
- "old_note": "2026-11-23",
+ "last_upload": "2026-11-30",
+ "old_note": "2026-11-30",
  "seen": {
   "/ph/acidwash-os/1.webp": {
    "at": "2026-11-22",
@@ -394,8 +394,10 @@
    "s": "baseline"
   },
   "/ph/hoodie-430gsm/9.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-11-30",
+   "id": "CIABIhBciHrzNeVMxbVjj8a5YXmo",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/kids-hoodie/1.webp": {
    "at": "2026-11-19",
@@ -638,8 +640,10 @@
    "s": "baseline"
   },
   "/ph/oversize-240gsm/6.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-11-30",
+   "id": "CIABIhCHF8wctoBvXKOA3XkuF5E3",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-240gsm/7.webp": {
    "at": "2026-11-19",
@@ -852,8 +856,10 @@
    "s": "baseline"
   },
   "/ph/sweatshirt/13.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-11-30",
+   "id": "CIABIhBQhZz_IMPvZ22Sv1aEWbfs",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/sweatshirt/14.webp": {
    "at": "2026-11-19",
@@ -1030,8 +1036,10 @@
    "src": "old"
   },
   "/ph/vid/hoodie-320gsm-navy.mp4": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-11-30",
+   "id": "CIABIhCOOSWpmIJUxeJQdTPO6EnK",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/vid/hoodie-320gsm-white.mp4": {
    "at": "2026-11-25",
