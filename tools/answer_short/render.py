@@ -123,11 +123,12 @@ def card_image(card):
     """The live rate card: product, its bulk rate in big digits, the sample rate, and what the rate leaves out."""
     tiers = card['tiers']
     rates = [tier['rate'] for tier in tiers]
-    title_face, title_w, _, _ = fit(card['product'].upper(), CARD_W - 96, 62, 40)
+    # Every text on the card shrinks to fit its box (a long name or a 4-digit rate must never leave the card).
+    title_face, title_w, _, _ = fit(card['product'].upper(), CARD_W - 96, 62, SMALLEST)
     # Up to three size groups: the first group's rate big, every group in the rows below. More: the range.
     big_text = rupee(rates[0]) if len(tiers) <= 3 else f'{rupee(min(rates))} – {rupee(max(rates))}'
-    big_face, big_w, big_h, big_box = fit(big_text, CARD_W - 96, 190, 110)
-    small, tiny = font(44, 'Bold'), font(36, 'SemiBold')
+    big_face, big_w, big_h, big_box = fit(big_text, CARD_W - 96, 190, SMALLEST)
+    small = font(44, 'Bold')
     rows = []
     if len(tiers) == 1:
         rows.append(f"Sizes {tiers[0]['sizes']}")
@@ -136,6 +137,9 @@ def card_image(card):
     else:
         rows.append('Rate changes by size')
     rows.append(f"{card['bulk_from']}+ pieces, per piece")
+    small = fit(max(rows, key=lambda row: text_size(PROBE, row, small)[0]), CARD_W - 96, 44, SMALLEST, 'Bold')[0]
+    note = f"Sample (1 pc) {rupee(card['sample'])}  ·  Today's website rate  ·  GST extra"
+    tiny = fit(note, CARD_W - 96, 36, SMALLEST, 'SemiBold')[0]
     height = 70 + 70 + big_h + 40 + len(rows) * 58 + 70 + 40
     image = panel(CARD_W, height)
     draw = ImageDraw.Draw(image)
@@ -147,7 +151,7 @@ def card_image(card):
     for row in rows:
         draw.text((48, y), row, font=small, fill=WHITE)
         y += 58
-    draw.text((48, y + 10), f"Sample (1 pc) {rupee(card['sample'])}  ·  Today's website rate  ·  GST extra", font=tiny, fill=GREY)
+    draw.text((48, y + 10), note, font=tiny, fill=GREY)
     return image
 
 
@@ -201,7 +205,7 @@ def outro_image():
                                        ('Plain T-shirts · Hoodies · DTF print', 54, WHITE, 'Bold'),
                                        ('1 piece sample · Bulk rate from 10 pieces', 46, GREY, 'SemiBold'),
                                        ('Delhi stock · Delivery all India', 46, GREY, 'SemiBold')):
-        face, width, height, box = fit(text, 960, size, 36, weight)
+        face, width, height, box = fit(text, 960, size, SMALLEST, weight)
         draw.text(((W - width) // 2 - box[0], y - box[1]), text, font=face, fill=colour)
         y += height + 46
     return image

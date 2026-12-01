@@ -168,6 +168,15 @@ class Pictures(unittest.TestCase):
             self.assertEqual(yellow_at_edges([subject, 'Kahan se lena sahi?']), 0, subject)
         self.assertLessEqual(render.fit('240 GSM OVERSIZED', 980, 190, 96, stroke=8)[1], 980)   # stays one line
 
+    def test_a_long_name_or_a_big_rate_stays_inside_the_rate_card(self):
+        from tools.answer_short import render
+        card = {'product': 'Dropsho Hoodie 430gsm Extra Heavy Brushed Fleece', 'bulk_from': 10, 'sample': 15999,
+                'tiers': [{'sizes': 'S, M, L, XL, XXL, 3XL, 4XL', 'rate': 12345}, {'sizes': '5XL, 6XL', 'rate': 12999}]}
+        image = render.card_image(card)
+        pixels = image.load()
+        margin = [pixels[x, y] for y in range(image.height) for x in range(render.CARD_W - 44, render.CARD_W)]
+        self.assertTrue(all(pixel[:3] == (14, 10, 26) or pixel[3] == 0 for pixel in margin))
+
     def test_white_bars_at_the_sides_of_a_photo_are_cut_and_a_white_wall_stays(self):
         from PIL import Image, ImageDraw
         from tools.answer_short import render
