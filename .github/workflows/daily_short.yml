@@ -150,7 +150,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install system dependencies
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
           # Kill background apt processes that hold the lock on GitHub runners
           sudo killall -9 apt-get apt unattended-upgr 2>/dev/null || true
@@ -158,10 +158,22 @@ jobs:
           sudo dpkg --configure -a 2>/dev/null || true
           export DEBIAN_FRONTEND=noninteractive
           APT_NET="-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30"
-          sudo -E apt-get $APT_NET update -qq
           # libraqm* = correct Devanagari shaping (ि-matra reorder, conjuncts)
           # for the thumbnail text renderer; fonts-noto-* for Hindi glyph coverage.
-          sudo -E apt-get $APT_NET install -y -qq imagemagick ffmpeg fonts-noto-core fonts-noto-cjk fonts-freefont-ttf libraqm0 libraqm-dev
+          PKGS="imagemagick ffmpeg fonts-noto-core fonts-noto-cjk fonts-freefont-ttf libraqm0 libraqm-dev"
+          # The runner's own Ubuntu mirror is sometimes very slow: 1 min until 30-Nov-2026, 9 min on 1-Dec and over
+          # the old 12-min limit that night, which would have cost the day's Short. One attempt gets 8 min; a slow or
+          # failed one switches to the main Ubuntu mirror and tries once more.
+          grep -hE '^(URIs|deb )' /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null | sort -u || true
+          if ! sudo -E timeout 480 bash -c "apt-get $APT_NET update -qq && apt-get $APT_NET install -y -qq $PKGS"; then
+            echo "::warning::apt was slow or failed on the runner's mirror; trying archive.ubuntu.com"
+            sudo killall -9 apt-get 2>/dev/null || true
+            sudo rm -f /var/lib/dpkg/lock-frontend /var/lib/apt/lists/lock /var/cache/apt/archives/lock
+            sudo dpkg --configure -a 2>/dev/null || true
+            sudo sed -i 's#http://azure.archive.ubuntu.com/ubuntu#http://archive.ubuntu.com/ubuntu#g' \
+              /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null || true
+            sudo -E timeout 600 bash -c "apt-get $APT_NET update -qq && apt-get $APT_NET install -y -qq $PKGS"
+          fi
           for policy in /etc/ImageMagick-6/policy.xml /etc/ImageMagick-7/policy.xml; do
             [ -f "$policy" ] && sudo sed -i 's/rights="none" pattern="@\*"/rights="read|write" pattern="@*"/' "$policy"
           done
