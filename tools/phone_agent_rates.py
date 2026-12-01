@@ -4,7 +4,9 @@ The ElevenLabs phone agent quotes rates from a block in its own prompt between
 '=== RATES START ===' and '=== RATES END ==='. This job rebuilds that block from the
 website's live catalogue (the same public voice tool the agent calls) and writes it back
 only when a price, colour or size line changed. Stock is never in the block: the agent
-asks the live stock tool on every question. Nothing else in the prompt is touched.
+asks the live stock tool on every question. Under the products it writes one line per colour
+naming every product made in it (the agent misread colours inside the slash lists on a real
+call, 1-Dec-2026). Nothing else in the prompt is touched.
 Exit 1 on any failure so the workflow sends the Telegram.
 """
 import json
@@ -61,7 +63,26 @@ def rate_lines():
             lines.append(line)
     if len(lines) < MIN_PRODUCTS:
         raise SystemExit(f'only {len(lines)} products read from the catalogue, expected {MIN_PRODUCTS}+')
-    return lines
+    return lines + colour_index(lines)
+
+
+def colour_index(lines):
+    where = {}
+    for line in lines:
+        parts = [x.strip() for x in line.split(' | ')]
+        name = parts[0]
+        if name.lower().startswith('sale:'):
+            continue
+        for part in parts[1:]:
+            if part.lower().startswith('colours:'):
+                for colour in part.split(':', 1)[1].split('/'):
+                    colour = colour.strip()
+                    if colour:
+                        where.setdefault(colour.lower(), (colour, []))[1].append(name)
+    out = []
+    for _, (colour, names) in sorted(where.items()):
+        out.append(f'COLOUR {colour} | made in: ' + ', '.join(dict.fromkeys(names)))
+    return out
 
 
 def body_lines(block):
