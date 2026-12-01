@@ -162,10 +162,10 @@ jobs:
           # for the thumbnail text renderer; fonts-noto-* for Hindi glyph coverage.
           PKGS="imagemagick ffmpeg fonts-noto-core fonts-noto-cjk fonts-freefont-ttf libraqm0 libraqm-dev"
           # The runner's own Ubuntu mirror is sometimes very slow: 1 min until 30-Nov-2026, 9 min on 1-Dec and over
-          # the old 12-min limit that night, which would have cost the day's Short. One attempt gets 8 min; a slow or
+          # the old 12-min limit that night, which would have cost the day's Short. One attempt gets 4 min (normal: 1); a slow or
           # failed one switches to the main Ubuntu mirror and tries once more. (Repo variable APT_FIRST_TRY = seconds
           # for the first attempt; set it to 1 only to prove the second path in a test run, then delete it.)
-          FIRST_TRY="${{ vars.APT_FIRST_TRY || '480' }}"
+          FIRST_TRY="${{ vars.APT_FIRST_TRY || '240' }}"
           grep -hE '^(URIs|deb )' /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null | sort -u || true
           cat /etc/apt/apt-mirrors.txt 2>/dev/null || true
           if ! sudo -E timeout "$FIRST_TRY" bash -c "apt-get $APT_NET update -qq && apt-get $APT_NET install -y -qq $PKGS"; then
