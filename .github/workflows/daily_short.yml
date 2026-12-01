@@ -163,15 +163,22 @@ jobs:
           PKGS="imagemagick ffmpeg fonts-noto-core fonts-noto-cjk fonts-freefont-ttf libraqm0 libraqm-dev"
           # The runner's own Ubuntu mirror is sometimes very slow: 1 min until 30-Nov-2026, 9 min on 1-Dec and over
           # the old 12-min limit that night, which would have cost the day's Short. One attempt gets 8 min; a slow or
-          # failed one switches to the main Ubuntu mirror and tries once more.
+          # failed one switches to the main Ubuntu mirror and tries once more. (Repo variable APT_FIRST_TRY = seconds
+          # for the first attempt; set it to 1 only to prove the second path in a test run, then delete it.)
+          FIRST_TRY="${{ vars.APT_FIRST_TRY || '480' }}"
           grep -hE '^(URIs|deb )' /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null | sort -u || true
-          if ! sudo -E timeout 480 bash -c "apt-get $APT_NET update -qq && apt-get $APT_NET install -y -qq $PKGS"; then
+          cat /etc/apt/apt-mirrors.txt 2>/dev/null || true
+          if ! sudo -E timeout "$FIRST_TRY" bash -c "apt-get $APT_NET update -qq && apt-get $APT_NET install -y -qq $PKGS"; then
             echo "::warning::apt was slow or failed on the runner's mirror; trying archive.ubuntu.com"
             sudo killall -9 apt-get 2>/dev/null || true
             sudo rm -f /var/lib/dpkg/lock-frontend /var/lib/apt/lists/lock /var/cache/apt/archives/lock
             sudo dpkg --configure -a 2>/dev/null || true
-            sudo sed -i 's#http://azure.archive.ubuntu.com/ubuntu#http://archive.ubuntu.com/ubuntu#g' \
+            # The runner reads its mirrors from a list file (URIs: mirror+file:/etc/apt/apt-mirrors.txt, seen 2-Dec):
+            # point the main Ubuntu source straight at archive.ubuntu.com instead.
+            sudo sed -i -e 's#mirror+file:/etc/apt/apt-mirrors.txt#http://archive.ubuntu.com/ubuntu/#g' \
+              -e 's#http://azure.archive.ubuntu.com/ubuntu#http://archive.ubuntu.com/ubuntu#g' \
               /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null || true
+            grep -hE '^(URIs|deb )' /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null | sort -u || true
             sudo -E timeout 600 bash -c "apt-get $APT_NET update -qq && apt-get $APT_NET install -y -qq $PKGS"
           fi
           for policy in /etc/ImageMagick-6/policy.xml /etc/ImageMagick-7/policy.xml; do
