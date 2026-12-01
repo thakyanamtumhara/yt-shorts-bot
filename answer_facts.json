@@ -117,6 +117,13 @@
    "checked_on": "2026-11-25",
    "limits": "Never say we press or print on the T-shirt. Do not state press temperature or time unless a cited fact gives it. Do not promise a delivery time. Quote the DTF rate only from the cited live DTF rate fact."
   },
+  "dtf_wash_life": {
+   "claim": "Asked how long a DTF print lasts, the owner tells buyers it lasts about 100 washes, and that they should first try a 1 metre DTF sample.",
+   "source_url": "https://dtf.bulkplaintshirt.com/",
+   "source_title": "Owner's own answer to buyers on WhatsApp (21 and 22-Oct-2026: \"Approx 100 wash. Still try 1 meter sample first\")",
+   "checked_on": "2026-12-02",
+   "limits": "Always say it as an approximate figure (\"kareeb 100 wash\", \"about 100 washes\"), never a guarantee, never more than 100 and never a number of years or months. In the same video say to try a 1 metre sample first. Never compare it with the wash life of screen printing or any other method, never call DTF better, stronger or more durable than another method, and never give washing or pressing instructions."
+  },
   "gsm_is_weight": {
    "claim": "GSM means grams per square metre: the weight of one square metre of the fabric. A higher GSM fabric is heavier and usually thicker. GSM alone does not tell the fibre, the softness or the quality of stitching.",
    "source_url": "https://www.bulkplaintshirt.com/llms-full.txt",
