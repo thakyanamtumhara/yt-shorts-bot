@@ -152,6 +152,22 @@ class Pictures(unittest.TestCase):
             self.assertIn(b'oversize-210gsm', second.read_bytes())
             self.assertEqual(render.download(urls[0], Path(folder)), first)
 
+    def test_a_long_cover_subject_never_runs_off_the_frame(self):
+        """2-Dec-2026: "T-SHIRT WHOLESALE MARKET" ran off both sides of the cover and the final look refused the
+        Short. A subject that fits stays on one line, as before; a longer one takes two lines."""
+        from PIL import Image
+        from tools.answer_short import render
+        base = Image.new('RGB', (render.W, render.H), (90, 110, 140))
+
+        def yellow_at_edges(lines):
+            pixels = render.cover_image(base, lines).load()
+            return sum(1 for y in range(200, render.H - 200) for x in list(range(24)) + list(range(render.W - 24, render.W))
+                       if pixels[x, y][0] > 200 and pixels[x, y][1] > 170 and pixels[x, y][2] < 90)
+
+        for subject in ('T-shirt wholesale market', 'Oversized T-shirt wholesale', 'Supercalifragilisticexpialidocious'):
+            self.assertEqual(yellow_at_edges([subject, 'Kahan se lena sahi?']), 0, subject)
+        self.assertLessEqual(render.fit('240 GSM OVERSIZED', 980, 190, 96, stroke=8)[1], 980)   # stays one line
+
     def test_white_bars_at_the_sides_of_a_photo_are_cut_and_a_white_wall_stays(self):
         from PIL import Image, ImageDraw
         from tools.answer_short import render

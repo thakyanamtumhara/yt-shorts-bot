@@ -73,23 +73,28 @@ def fit(text, max_w, start, floor, weight='ExtraBold', stroke=0):
         size -= 4
 
 
-def wrap(text, max_w, start, floor, max_lines=3, weight='ExtraBold'):
-    """Break text into the fewest lines that fit at the biggest size."""
+SMALLEST = 28
+
+
+def wrap(text, max_w, start, floor, max_lines=3, weight='ExtraBold', stroke=0):
+    """Break text into the fewest lines that fit at the biggest size. Below `floor` only when nothing else fits:
+    text is never cut at the edge of the frame (2-Dec-2026: "T-SHIRT WHOLESALE MARKET" ran off both sides of the
+    cover, and the final look rightly refused the Short)."""
     words = text.split()
-    for size in range(start, floor - 1, -4):
+    for size in list(range(start, floor - 1, -4)) + list(range(floor - 4, SMALLEST - 1, -4)):
         face = font(size, weight)
         lines, current = [], ''
         for word in words:
             trial = (current + ' ' + word).strip()
-            if text_size(PROBE, trial, face)[0] <= max_w or not current:
+            if text_size(PROBE, trial, face, stroke)[0] <= max_w or not current:
                 current = trial
             else:
                 lines.append(current)
                 current = word
         lines.append(current)
-        if len(lines) <= max_lines and all(text_size(PROBE, line, face)[0] <= max_w for line in lines):
+        if len(lines) <= max_lines and all(text_size(PROBE, line, face, stroke)[0] <= max_w for line in lines):
             return face, lines
-    return font(floor, weight), [text]
+    return font(SMALLEST, weight), [text]
 
 
 def panel(width, height, radius=44, fill=(14, 10, 26, 222)):
@@ -212,13 +217,23 @@ def cover_image(base, lines):
         draw.line((0, y, W, y), fill=(0, 0, 0, int(60 + 150 * centre)))
     image = Image.alpha_composite(image.convert('RGBA'), shade)
     draw = ImageDraw.Draw(image)
-    top_face, top_w, top_h, top_box = fit(lines[0].upper(), 980, 190, 96)
-    face, wrapped = wrap(lines[1], 960, 124, 72, max_lines=2)
+    # The subject stays one line when it fits (as before), else two; measured with its outline so no letter touches
+    # an edge of the frame.
+    subject = lines[0].upper()
+    top_face, top_w, _, _ = fit(subject, 980, 190, 96, stroke=8)
+    top_lines = [subject]
+    if top_w > 980:
+        top_face, top_lines = wrap(subject, 980, 190, 96, max_lines=2, stroke=8)
+    top_h = int(top_face.size * 1.08)
+    face, wrapped = wrap(lines[1], 960, 124, 72, max_lines=2, stroke=6)
     line_h = int(face.size * 1.15)
-    y = 880 - (top_h + 50 + line_h * len(wrapped)) // 2
-    draw.text(((W - top_w) // 2 - top_box[0], y - top_box[1]), lines[0].upper(), font=top_face, fill=YELLOW,
-              stroke_width=8, stroke_fill=BLACK)
-    y += top_h + 50
+    y = 880 - (top_h * len(top_lines) + 50 + line_h * len(wrapped)) // 2
+    for line in top_lines:
+        width, _, box = text_size(draw, line, top_face, 8)
+        draw.text(((W - width) // 2 - box[0], y - box[1]), line, font=top_face, fill=YELLOW, stroke_width=8,
+                  stroke_fill=BLACK)
+        y += top_h
+    y += 50
     for line in wrapped:
         width, _, box = text_size(draw, line, face, 6)
         draw.text(((W - width) // 2 - box[0], y), line, font=face, fill=WHITE, stroke_width=6, stroke_fill=BLACK)
