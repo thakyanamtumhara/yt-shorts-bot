@@ -24,6 +24,17 @@ HISTORY = ROOT / 'answer_history.json'
 IST = timezone(timedelta(hours=5, minutes=30))
 HOLD_DAYS = 14
 BANK_MAX_AGE = 21
+# An answered buyer decision rests, then may be answered again with that day's live rates and other clips. The facts
+# answer a fixed number of buyer decisions (counted 1-Dec-2026: 23 in all, 16 by the strictest reading), so the old
+# rule that rested every answer for ever would have stopped the Shorts once each was answered (late Dec-2026). Now
+# only the newest RESTING_MAX answers rest (REST_DAYS only matters if Shorts are rare), plus at most REFUSED_MAX
+# rested hard questions: 8 + 4 stays under 16. The writer still takes a never-answered decision first and an old one
+# only when none is left. If the facts shrink (a fact unreadable that day) and every question still fails, one more
+# turn rests only the newest RELEASE_KEEP answers: those topics passed the fact check before.
+REST_DAYS = 120
+RESTING_MAX = 8
+REFUSED_MAX = 4
+RELEASE_KEEP = 4
 
 
 class AnswerHold(RuntimeError):
@@ -49,12 +60,50 @@ def save_history(data, path=HISTORY):
     Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
-def taken(history, today):
-    """Published answers, plus questions a run refused in the last HOLD_DAYS (so one hard question cannot take
-    the Short day after day)."""
-    recent = [item for item in history['refused']
-              if (today - datetime.strptime(item['date'], '%Y-%m-%d').date()).days < HOLD_DAYS]
-    return history['published'] + recent
+def _age(item, today):
+    try:
+        return (today - datetime.strptime(str(item.get('date')), '%Y-%m-%d').date()).days
+    except ValueError:
+        return 0
+
+
+def taken(history, today, keep=RESTING_MAX):
+    """What may not be answered today: the newest `keep` answers (see RESTING_MAX), plus questions a run refused in
+    the last HOLD_DAYS, so one hard question cannot take the Short day after day."""
+    resting = [item for item in history['published'] if _age(item, today) < REST_DAYS][-keep:] if keep else []
+    refused = [item for item in history['refused'] if _age(item, today) < HOLD_DAYS][-REFUSED_MAX:]
+    return resting + refused
+
+
+def answered_before(history, today, keep=RESTING_MAX):
+    """Answers that no longer rest, one per buyer decision (its newest answer), the longest ago first."""
+    rest = taken(history, today, keep)
+    newest = {}
+    for item in history['published']:
+        newest[item.get('intent_key') or item.get('search_phrase')] = item
+    for item in rest:
+        newest.pop(item.get('intent_key') or item.get('search_phrase'), None)
+    return sorted(newest.values(), key=lambda item: str(item.get('date')))
+
+
+def plan_with_release(client, sheet, bank, history, today, rest, log=print, only=''):
+    """The writer's plan for today. When every question tried fails, one more turn with only the newest RELEASE_KEEP
+    answers resting (never for a pinned hand-run question). `rest(failed)` rests the questions given up on."""
+    from tools.answer_short import write
+    try:
+        return write.make_plan(client, sheet, bank, taken(history, today), log=log, only=only,
+                               earlier=answered_before(history, today))
+    except write.WriteHold as error:
+        rest(error.failed)
+        if only:
+            raise
+        log(f'   no plan passed; one more turn with only the newest {RELEASE_KEEP} answers resting')
+        try:
+            return write.make_plan(client, sheet, bank, taken(history, today, RELEASE_KEEP) + list(error.failed),
+                                   log=log, earlier=answered_before(history, today, RELEASE_KEEP), turns=1)
+        except write.WriteHold as again:
+            rest(again.failed)
+            raise
 
 
 def out_today(history, today):
@@ -198,12 +247,8 @@ def main(log=print):
             if failed and not dry:
                 history['refused'] = (history['refused'] + [{'date': today.isoformat(), **item} for item in failed])[-40:]
                 save_history(history)
-        try:
-            plan = write.make_plan(client, sheet, bank, taken(history, today), log=log,
-                                   only=os.environ.get('ANSWER_QUESTION', '').strip())
-        except write.WriteHold as error:
-            rest(error.failed)
-            raise
+        plan = plan_with_release(client, sheet, bank, history, today, rest, log=log,
+                                 only=os.environ.get('ANSWER_QUESTION', '').strip())
         rest(plan.pop('gave_up_on', None))
     # Website screens are taken before any money is spent on the voice; a screen that fails only loses its line.
     sheet['screen_files'] = screens.capture(plan, sheet, OUT / 'screens', log=log)

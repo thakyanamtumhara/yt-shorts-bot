@@ -319,6 +319,136 @@ class OneADay(unittest.TestCase):
         self.assertFalse(run.out_today(history, date(2026, 11, 28)))
 
 
+class NeverRunsDry(unittest.TestCase):
+    """1-Dec-2026: every answer rested for ever, so once each buyer decision the facts can answer had been answered
+    once, no plan could pass and the daily Short would stop. Now an answer rests, then may come back."""
+
+    def published(self, count, last=date(2026, 12, 1), **extra):
+        days = [last - timedelta(days=step) for step in range(count)][::-1]
+        return [{'date': day.isoformat(), 'search_phrase': f'phrase {index}', 'intent_key': f'decision_{index}',
+                 'title': f'title {index}', 'also_matches': [], **extra} for index, day in enumerate(days)]
+
+    def test_an_answer_rests_then_comes_back_with_todays_facts(self):
+        from tools.answer_short import run
+        history = {'published': [{'date': '2026-08-01', 'search_phrase': '240 gsm oversized t shirt wholesale',
+                                  'intent_key': 'os240_rate'}], 'refused': []}
+        while_resting = run.taken(history, date(2026, 8, 20))
+        self.assertTrue(any('already answered' in item for item in write.code_problems(good_plan(), SHEET, QUESTIONS, while_resting)))
+        self.assertEqual(write.open_questions({'queries': QUESTIONS}, while_resting), [])
+        rested = run.taken(history, date(2026, 8, 1) + timedelta(days=run.REST_DAYS))
+        self.assertEqual(write.code_problems(good_plan(), SHEET, QUESTIONS, rested), [])
+        self.assertEqual(write.open_questions({'queries': QUESTIONS}, rested), QUESTIONS)
+        self.assertEqual([item['intent_key'] for item in run.answered_before(history, date(2026, 12, 2))], ['os240_rate'])
+
+    def test_only_the_newest_answers_rest_so_some_are_always_left(self):
+        from tools.answer_short import run
+        history = {'published': self.published(40), 'refused': [
+            {'date': '2026-12-01', 'search_phrase': 'hard one', 'intent_key': 'hard'},
+            {'date': '2026-11-01', 'search_phrase': 'old hard one', 'intent_key': 'old_hard'}]}
+        resting = run.taken(history, date(2026, 12, 2))
+        self.assertEqual([item['intent_key'] for item in resting],
+                         [f'decision_{index}' for index in range(40 - run.RESTING_MAX, 40)] + ['hard'])
+        again = run.answered_before(history, date(2026, 12, 2))
+        self.assertEqual([item['intent_key'] for item in again], [f'decision_{index}' for index in range(40 - run.RESTING_MAX)])
+
+    def test_a_decision_answered_again_rests_by_its_newest_answer(self):
+        from tools.answer_short import run
+        history = {'published': self.published(30), 'refused': []}
+        history['published'].append({**history['published'][0], 'date': '2026-12-01'})
+        again = run.answered_before(history, date(2026, 12, 2))
+        self.assertNotIn('decision_0', [item['intent_key'] for item in again])
+
+    def test_the_writer_is_told_what_rests_and_what_may_come_back(self):
+        from tools.answer_short import run
+        history = {'published': self.published(30), 'refused': []}
+        today = date(2026, 12, 2)
+        prompt = write.writer_prompt(SHEET, QUESTIONS, run.taken(history, today), earlier=run.answered_before(history, today))
+        resting, older = prompt.split('ALREADY ANSWERED, RESTING', 1)[1].split('ANSWERED BEFORE, NO LONGER RESTING', 1)
+        older = older.split('CHOOSING:', 1)[0]
+        self.assertIn('"decision_29"', resting)
+        self.assertNotIn('"decision_0"', resting)
+        self.assertIn('"decision_0"', older)
+        self.assertLess(older.index('"decision_0"'), older.index('"decision_5"'))
+
+    def test_other_phrases_a_resting_video_answers_rest_with_it_unless_the_bank_is_small(self):
+        bank = {'queries': [{'q': f'q {index}', 'yt': 1, 'google': 1, 'rank': index} for index in range(60)]}
+        resting = [{'search_phrase': 'q 0', 'intent_key': 'a', 'also_matches': ['Q 1', 'q 2 ']}]
+        self.assertEqual([entry['q'] for entry in write.open_questions(bank, resting)][:2], ['q 3', 'q 4'])
+        small = {'queries': bank['queries'][:20]}
+        self.assertEqual([entry['q'] for entry in write.open_questions(small, resting)][:2], ['q 1', 'q 2'])
+
+    def test_a_year_of_daily_shorts_never_runs_out_of_questions(self):
+        """A year of Mon-Sat Shorts from the smallest bank a refresh keeps (120 phrases), with as few buyer decisions
+        as the facts answer (counted 1-Dec-2026: 23, or 16 by the strictest reading) and the most rested hard
+        questions there can be. Every day some phrase of a decision not resting must be offered, and the "fewer
+        than 5 left" stop must never fire."""
+        from tools.answer_short import run
+        bank = {'queries': [{'q': f'search {index}', 'yt': 1, 'google': 1, 'rank': index} for index in range(120)]}
+        for decisions in (16, 23):
+            decision = {entry['q']: f'decision_{index % decisions}' for index, entry in enumerate(bank['queries'])}
+            history, day, made = {'published': [], 'refused': []}, date(2026, 12, 2), 0
+            while made < 312:
+                if day.weekday() != 6:
+                    resting = run.taken(history, day)
+                    offered = write.open_questions(bank, resting)
+                    self.assertGreaterEqual(len(offered), 5, day)
+                    busy = {item['intent_key'] for item in resting}
+                    free = [entry['q'] for entry in offered if decision[entry['q']] not in busy]
+                    self.assertTrue(free, f'{decisions} decisions: no answerable question left on {day}')
+                    # The hardest case: every run also rests one hard question of a decision nobody has answered.
+                    hard = next(entry['q'] for entry in offered if decision[entry['q']] not in busy and entry['q'] != free[0])
+                    history['refused'].append({'date': day.isoformat(), 'search_phrase': hard, 'intent_key': decision[hard]})
+                    pick = free[0]
+                    history['published'].append({'date': day.isoformat(), 'search_phrase': pick,
+                                                 'intent_key': decision[pick],
+                                                 'also_matches': [entry['q'] for entry in offered if entry['q'] != pick][:4]})
+                    made += 1
+                day += timedelta(days=1)
+
+    def test_when_every_question_fails_one_more_turn_lets_older_answers_come_back(self):
+        """If the facts ever answer fewer decisions than rest (a fact unreadable that day), the day is not lost."""
+        from tools.answer_short import run
+
+        class Writer:
+            """Answers the first offered phrase whose decision is not in the RESTING list; the checker passes all."""
+
+            def __init__(self, decision):
+                self.decision, self.messages, self.picked = decision, self, []
+
+            def create(self, model, max_tokens, messages):
+                prompt = messages[0]['content']
+                if prompt.startswith('You are the fact checker'):
+                    answer = {'breaches': []}
+                else:
+                    offered = json.loads(prompt.split('yt / google = where it appeared):\n', 1)[1].split('\n\nFACTS YOU MAY USE', 1)[0])
+                    resting = {item['intent_key'] for item in json.loads(
+                        prompt.split('even under another phrase):\n', 1)[1].split('\n\nANSWERED BEFORE', 1)[0])}
+                    phrase = next((entry['q'] for entry in offered if self.decision[entry['q']] not in resting), offered[0]['q'])
+                    self.picked.append(phrase)
+                    answer = {**good_plan(), 'search_phrase': phrase, 'intent_key': self.decision[phrase]}
+                text = json.dumps(answer, ensure_ascii=False)
+                return type('Reply', (), {'content': [type('Block', (), {'text': text})()], 'stop_reason': 'end_turn'})()
+
+        import os
+        from unittest import mock
+        bank = {'queries': [{'q': f'search {index}', 'yt': 1, 'google': 1, 'rank': index} for index in range(30)]}
+        decision = {entry['q']: f'decision_{index % 6}' for index, entry in enumerate(bank['queries'])}
+        order = [0, 1, 2, 3, 4, 5, 0, 1]
+        history = {'published': [{'date': (date(2026, 12, 1) - timedelta(days=len(order) - step)).isoformat(),
+                                  'search_phrase': f'search {number + 6 * step}', 'intent_key': f'decision_{number}'}
+                                 for step, number in enumerate(order)], 'refused': []}
+        today, rested, said = date(2026, 12, 2), [], []
+        with mock.patch.dict(os.environ, {'ANSWER_MODEL': 'claude-test-1-0'}):
+            with self.assertRaises(write.WriteHold):
+                write.make_plan(Writer(decision), SHEET, bank, run.taken(history, today), log=lambda line: None,
+                                earlier=run.answered_before(history, today))
+            client = Writer(decision)
+            plan = run.plan_with_release(client, SHEET, bank, history, today, rested.extend, log=said.append)
+        self.assertIn(plan['intent_key'], {'decision_2', 'decision_3'})
+        self.assertTrue(any('one more turn' in line for line in said))
+        self.assertEqual(len(rested), 2)
+
+
 class HardQuestion(unittest.TestCase):
     """27-Nov-2026: no plan passed for one question in 4 attempts and the day's Short was lost."""
 

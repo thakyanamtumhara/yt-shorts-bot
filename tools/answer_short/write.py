@@ -74,18 +74,34 @@ def ask_json(client, model, prompt, max_tokens=20000):
     raise WriteHold('the model gave no readable JSON twice')
 
 
-def open_questions(bank, history, limit=70):
-    done = {str(item.get('search_phrase', '')).strip().lower() for item in history}
-    return [entry for entry in bank['queries'] if entry['q'] not in done][:limit]
+WINDOW = 150               # searched questions the writer sees, most seen first
+OPEN_FLOOR = 30            # a small bank keeps the other phrasings of resting answers open rather than run dry
 
 
-def writer_prompt(sheet, questions, history, feedback=None, previous=None):
+def _phrase(text):
+    return str(text or '').strip().lower()
+
+
+def open_questions(bank, history, limit=WINDOW):
+    """Searched questions not resting. `history` = the resting answers and rested questions (run.taken). The other
+    phrases one resting video already answers ("also_matches") rest with it, so they do not fill the window."""
+    said = {_phrase(item.get('search_phrase')) for item in history}
+    near = {_phrase(phrase) for item in history for phrase in (item.get('also_matches') or [])}
+    left = [entry for entry in bank['queries'] if entry['q'] not in said and entry['q'] not in near]
+    if len(left) < OPEN_FLOOR:
+        left = [entry for entry in bank['queries'] if entry['q'] not in said]
+    return left[:limit]
+
+
+def writer_prompt(sheet, questions, history, feedback=None, previous=None, earlier=()):
     facts = {key: {'claim': fact['claim'], 'limits': fact['limits']} for key, fact in sheet['facts'].items()}
     pictures = {key: {'folder': folder, 'videos': len(sheet['gallery'][folder]['videos']),
                       'photos': len(sheet['gallery'][folder]['photos'])}
                 for key, folder in sheet['visuals'].items()}
     recent = [{'search_phrase': item.get('search_phrase'), 'intent_key': item.get('intent_key'), 'title': item.get('title')}
               for item in history[-60:]]
+    older = [{'answered_on': item.get('date'), 'search_phrase': item.get('search_phrase'),
+              'intent_key': item.get('intent_key'), 'title': item.get('title')} for item in list(earlier)[:80]]
     pages = screens.offered(sheet)
     redo = ''
     if feedback:
@@ -112,11 +128,16 @@ WEBSITE SCREENS (a real page of our website, shown as a phone screen while one s
 the page shows):
 {json.dumps(pages, ensure_ascii=False)}
 
-ALREADY ANSWERED (do not answer the same buyer decision again, even under another phrase):
+ALREADY ANSWERED, RESTING (do not answer the same buyer decision again, even under another phrase):
 {json.dumps(recent, ensure_ascii=False)}
 
-CHOOSING: pick the question with the most buyer intent that the facts above answer COMPLETELY and that has not
-been answered. Prefer price, where-to-buy, how-to-start, how-to-order, delivery and "which one" questions over
+ANSWERED BEFORE, NO LONGER RESTING (longest ago first):
+{json.dumps(older, ensure_ascii=False)}
+
+CHOOSING: pick the question with the most buyer intent that the facts above answer COMPLETELY and whose buyer
+decision is in neither list above. Only when no such question is left, answer again a decision from ANSWERED BEFORE:
+the one answered longest ago that the facts still answer completely, with today's facts, through a searched phrase
+other than its old one when the list has one, and with a new hook. Prefer price, where-to-buy, how-to-start, how-to-order, delivery and "which one" questions over
 definitions. A city question is fine only when the facts answer it (we stock in Delhi and courier across India).
 If a question needs a fact that is not above, do not pick it. Other things equal, prefer a question whose main
 product has videos in REAL PICTURES: moving pictures hold viewers, photos alone do not. A question about the website
@@ -266,11 +287,12 @@ def code_problems(plan, sheet, questions, history):
     return problems
 
 
-def make_plan(client, sheet, bank, history, log=print, only=''):
-    """`only` = one searched question to answer (a hand test run); empty = the writer chooses."""
+def make_plan(client, sheet, bank, history, log=print, only='', earlier=(), turns=QUESTION_TURNS):
+    """`only` = one searched question to answer (a hand test run); empty = the writer chooses. `history` = what
+    rests today (run.taken); `earlier` = answers that rested and may be answered again (run.answered_before)."""
     model = pick_model(client)
     log(f'   writer model: {model}')
-    questions = open_questions(bank, history, limit=70 if not only else 10000)
+    questions = open_questions(bank, history, limit=WINDOW if not only else 10000)
     if len(questions) < 5:
         raise WriteHold('fewer than 5 searched questions are left unanswered; refresh the question bank')
     if only:
@@ -282,10 +304,10 @@ def make_plan(client, sheet, bank, history, log=print, only=''):
     # is left and one other question gets its own ROUNDS. Every question given up on is returned, so the run can
     # rest it and tomorrow does not start with it again.
     failed = []
-    for turn in range(1, (1 if only else QUESTION_TURNS) + 1):
+    for turn in range(1, (1 if only else turns) + 1):
         feedback, previous, seen = None, None, {}
         for attempt in range(1, ROUNDS + 1):
-            plan = ask_json(client, model, writer_prompt(sheet, questions, history, feedback, previous))
+            plan = ask_json(client, model, writer_prompt(sheet, questions, history, feedback, previous, earlier))
             screens.tidy(plan, sheet)
             problems = code_problems(plan, sheet, questions, history)
             if not problems:
@@ -310,7 +332,7 @@ def make_plan(client, sheet, bank, history, log=print, only=''):
         failed += list(seen.values())
         questions = [entry for entry in questions if entry['q'] not in seen]
         history = list(history) + list(seen.values())      # the same buyer decision is not tried under another phrase
-        if turn < QUESTION_TURNS and not only and len(questions) >= 5:
+        if turn < turns and not only and len(questions) >= 5:
             log(f"   no plan passed for {sorted(seen) or 'that question'}; trying one other question")
         else:
             break
