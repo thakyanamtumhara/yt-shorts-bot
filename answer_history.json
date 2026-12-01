@@ -104,6 +104,42 @@
     "screen/order_from_one_piece",
     "hoodie-430gsm/hoodie-430gsm-black-v2.mp4"
    ]
+  },
+  {
+   "date": "2026-12-01",
+   "search_phrase": "t shirt printing ka business kaise kare",
+   "intent_key": "how_to_start_tshirt_printing_business_blank_plus_dtf",
+   "title": "T Shirt Printing Ka Business Kaise Kare: Plain T-Shirt + DTF Print Se Shuru",
+   "fact_ids": [
+    "plain_garments_only",
+    "order_from_one_piece",
+    "rate_true_bio_rneck",
+    "dtf_rate"
+   ],
+   "also_matches": [
+    "t shirt printing business kaise start kare",
+    "t shirt printing business",
+    "plain t shirt for printing",
+    "t shirt ka business kaise kare"
+   ],
+   "screens": [
+    "dtf_page",
+    "order_from_one_piece"
+   ],
+   "youtube": "7IAvMZcohKE",
+   "instagram": "18117702013841407",
+   "facebook": "1753647342808476",
+   "telegram": true,
+   "seconds": 36.06,
+   "pictures": [
+    "true-bio-rneck/true-bio-rneck-white.mp4",
+    "true-bio-rneck/true-bio-vs-bio-rneck-white.mp4",
+    "screen/order_from_one_piece",
+    "true-bio-rneck/true-bio-rneck-mustardyellow.mp4",
+    "screen/dtf_page",
+    "true-bio-rneck/3.webp",
+    "true-bio-rneck/true-bio-rneck-white.mp4"
+   ]
   }
  ],
  "refused": []

@@ -234,5 +234,19 @@
     "buyer_decision": "Aapko kaunsa chahiye, 320 GSM ya 430 GSM?",
     "video_id": "SSclQTeJ_Tg",
     "published_on": "2026-11-30"
+  },
+  {
+    "topic": "T Shirt Printing Ka Business Kaise Kare: Plain T-Shirt + DTF Print Se Shuru",
+    "intent_key": "how_to_start_tshirt_printing_business_blank_plus_dtf",
+    "fact_ids": [
+      "plain_garments_only",
+      "order_from_one_piece",
+      "rate_true_bio_rneck",
+      "dtf_rate"
+    ],
+    "lesson": "T shirt printing ka business kaise kare, aur shuru kitne piece se? Hamse plain T-shirt lo, DTF print metre se lo, khud press karo. 1 piece bhi sample rate pe milta hai, bulk rate 10 piece se. Aaj ka website rate: True Bio round neck bulk mein ₹158, size 42 tak. DTF print ₹130 per metre, 22.8 inch sheet, dono pe GST, delivery alag. Pehle website se sample mangao, print press karke dekho, phir bulk lo. Aap DTF se shuru karoge ya screen print se?",
+    "buyer_decision": "Aap DTF se shuru karoge ya screen print se?",
+    "video_id": "7IAvMZcohKE",
+    "published_on": "2026-12-01"
   }
 ]
