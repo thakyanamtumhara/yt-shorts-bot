@@ -441,6 +441,42 @@ class Screens(unittest.TestCase):
         self.assertEqual(screens.capture(self.plan(['', '', '']), self.sheet(), '/nowhere', log=quiet.append), {})
         self.assertEqual(quiet, [])
 
+    def test_the_ordering_page_opens_on_the_product_the_line_shows(self):
+        """30-Nov-2026: a hoodie Short showed the ordering page on the Oversized 240 GSM grid."""
+        import sys
+        import types
+        from unittest import mock
+        from PIL import Image, ImageDraw
+        from tools.answer_short import screens
+        asked = []
+
+        def take(page, folder, out, product=''):
+            asked.append((folder, product))
+            picture = Image.new('RGB', (1170, 1920), 'white')
+            ImageDraw.Draw(picture).rectangle((0, 0, 1170, 500), fill=(106, 27, 154))
+            picture.save(out)
+            return 'Non-zip Hoodie grid'
+
+        class Tool:
+            def __enter__(self):
+                context = types.SimpleNamespace(new_page=lambda: types.SimpleNamespace(title=lambda: 'Plain T-shirts'),
+                                                close=lambda: None)
+                browser = types.SimpleNamespace(new_context=lambda **options: context, close=lambda: None)
+                return types.SimpleNamespace(chromium=types.SimpleNamespace(launch=lambda: browser))
+
+            def __exit__(self, *details):
+                return False
+
+        sheet = {**self.sheet(), 'cards': {'rate_os': {'product': 'Hoodie 320gsm'}}}
+        plan = self.plan(['', 'order_from_one_piece', ''])
+        fake = types.ModuleType('playwright.sync_api')
+        fake.sync_playwright = Tool
+        with mock.patch.dict(sys.modules, {'playwright': types.ModuleType('playwright'), 'playwright.sync_api': fake}), \
+                mock.patch.dict(screens.TAKE, {'order_from_one_piece': take}), tempfile.TemporaryDirectory() as folder:
+            files = screens.capture(plan, sheet, folder, log=print)
+        self.assertEqual(asked, [('oversize-240gsm', 'Hoodie 320gsm')])
+        self.assertEqual(list(files), ['order_from_one_piece'])
+
     def test_a_blank_or_tiny_picture_is_not_a_screen(self):
         from PIL import Image, ImageDraw
         from tools.answer_short import screens

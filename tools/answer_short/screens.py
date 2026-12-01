@@ -13,6 +13,7 @@ product picture, and the log says why.
 import os
 from pathlib import Path
 import re
+import urllib.parse
 
 from PIL import Image, ImageStat
 
@@ -111,18 +112,27 @@ def _size_chart(page, folder, out):
     return text
 
 
-def _order_page(page, folder, out):
-    page.goto(SITE + '/', wait_until='load', timeout=45000)
+SHOWN_GRIDS = "() => [...document.querySelectorAll('table.pky')].filter(t => t.offsetParent !== null).map(t => t.title)"
+
+
+def _order_page(page, folder, out, product=''):
+    """The ordering page open on the product the line shows (?tab=, the website's own link), so a hoodie Short
+    never shows the T-shirt grid (it did on 30-Nov-2026). A page that opens another product = no screen."""
+    want = _slug(product)
+    page.goto(SITE + ('/?tab=' + urllib.parse.quote(product) if want else '/'), wait_until='load', timeout=45000)
     page.wait_for_selector('#navbar button', timeout=20000)
-    page.locator('table.pky').first.wait_for(state='visible', timeout=20000)
+    page.wait_for_function('(' + SHOWN_GRIDS + ')().length > 0', timeout=20000)
     page.wait_for_timeout(2500)
     if page.locator('#navbar button').count() < 8:
         raise ValueError('the product bar is not there')
+    shown = page.evaluate(SHOWN_GRIDS)
+    if want and not any(want in _slug(title) for title in shown):
+        raise ValueError(f'the ordering page opened {shown[:2]}, not {product}')
     # From the product bar down: the products, then the colour and size grid where the pieces are typed.
     box = page.locator('#navbar').bounding_box()
     top = box['y'] + page.evaluate('window.scrollY')
     page.screenshot(path=str(out), full_page=True, clip={'x': 0, 'y': top, 'width': 390, 'height': 640})
-    return page.locator('#navbar').inner_text() + ' ' + page.locator('table.pky').first.inner_text()
+    return page.locator('#navbar').inner_text() + ' ' + page.locator('table.pky:visible').first.inner_text()
 
 
 def _dtf_page(page, folder, out, rate=None):
@@ -172,6 +182,8 @@ def capture(plan, sheet, out_dir, log=print):
                         if fact.startswith('dtf_'):
                             amounts = (sheet['facts'].get('dtf_rate') or {}).get('amounts') or []
                             extra['rate'] = amounts[0] if amounts else None
+                        if fact == 'order_from_one_piece':
+                            extra['product'] = ((sheet.get('cards') or {}).get(line.get('show')) or {}).get('product') or ''
                         text = TAKE[fact](page, folder, out, **extra)
                         if BROKEN.search(page.title()) or NOT_SHOWN.search(text):
                             raise ValueError('the page shows an error or a product we do not show')
