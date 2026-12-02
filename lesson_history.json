@@ -248,5 +248,20 @@
     "buyer_decision": "Aap DTF se shuru karoge ya screen print se?",
     "video_id": "7IAvMZcohKE",
     "published_on": "2026-12-01"
+  },
+  {
+    "topic": "Sweatshirt Wholesale: 320 GSM Plain Sweatshirt ₹235, ₹250 Website Rate (10+ Piece)",
+    "intent_key": "plain_sweatshirt_320gsm_wholesale_price",
+    "fact_ids": [
+      "rate_sweatshirt",
+      "rate_sweatshirt_2",
+      "order_from_one_piece",
+      "made_tiruppur_stock_delhi",
+      "courier_all_india"
+    ],
+    "lesson": "Plain sweatshirt wholesale mein kitne ka padta hai? Website pe aaj ka rate, 320 GSM Black, Navy, Grey 10 piece se ₹235. White, Off-white, Maroon ₹250 ka hai, XXL dono mein ₹10 zyada. 10 se kam piece par sample rate lagta hai, ₹286 aur ₹298. Hamare Delhi godown se poore India courier jaata hai, usually 2 se 5 din. 5% GST aur delivery alag hai, pehle 1 piece sample mangwa lo. Aapko Black chahiye ya Off-white?",
+    "buyer_decision": "Aapko Black chahiye ya Off-white?",
+    "video_id": "ccCYBYU8HCQ",
+    "published_on": "2026-12-02"
   }
 ]

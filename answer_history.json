@@ -140,6 +140,41 @@
     "true-bio-rneck/3.webp",
     "true-bio-rneck/true-bio-rneck-white.mp4"
    ]
+  },
+  {
+   "date": "2026-12-02",
+   "search_phrase": "sweatshirt wholesale",
+   "intent_key": "plain_sweatshirt_320gsm_wholesale_price",
+   "title": "Sweatshirt Wholesale: 320 GSM Plain Sweatshirt ₹235, ₹250 Website Rate (10+ Piece)",
+   "fact_ids": [
+    "rate_sweatshirt",
+    "rate_sweatshirt_2",
+    "order_from_one_piece",
+    "made_tiruppur_stock_delhi",
+    "courier_all_india"
+   ],
+   "also_matches": [
+    "sweatshirt wholesale market in delhi",
+    "sweatshirt wholesale in delhi",
+    "sweatshirt wholesale market"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": "ccCYBYU8HCQ",
+   "instagram": "17932352814185746",
+   "facebook": "1850264572643922",
+   "telegram": false,
+   "seconds": 36.62,
+   "pictures": [
+    "sweatshirt/sweatshirt-grey.mp4",
+    "sweatshirt/sweatshirt-grey.mp4",
+    "sweatshirt/sweatshirt-offwhite.mp4",
+    "sweatshirt/sweatshirt-offwhite.mp4",
+    "sweatshirt/sweatshirt-maroon.mp4",
+    "screen/order_from_one_piece",
+    "sweatshirt/sweatshirt-offwhite.mp4"
+   ]
   }
  ],
  "refused": []

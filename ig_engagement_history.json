@@ -2967,5 +2967,25 @@
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"
+  },
+  {
+    "media_id": "17932352814185746",
+    "title": "Plain sweatshirt wholesale mein kitne ka? 320 GSM ₹235 aur ₹250, aaj ka website rate",
+    "topic": "Sweatshirt Wholesale: 320 GSM Plain Sweatshirt ₹235, ₹250 Website Rate (10+ Piece)",
+    "published_at": "2026-12-02T14:40:42.067188+05:30",
+    "checked": false,
+    "bot_youtube_id": "ccCYBYU8HCQ",
+    "workflow_run_id": "46846674153",
+    "source_repository": "thakyanamtumhara/yt-shorts-bot",
+    "cover_text": "PLAIN SWEATSHIRT Wholesale rate kitna hai?",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18356749456266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
   }
 ]
