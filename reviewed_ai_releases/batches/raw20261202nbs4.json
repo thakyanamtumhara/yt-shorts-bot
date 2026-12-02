@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261202nbs4",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-02T23:29:49+05:30",
+  "videos": [
+    {
+      "id": "s4-story-v1",
+      "version": "1",
+      "sha256": "801e58d2cc5681925eaf572b90753ba665857345c31a5d1cd3e1220744998d06",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
