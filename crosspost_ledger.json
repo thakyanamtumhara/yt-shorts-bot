@@ -4829,6 +4829,20 @@
    "booking_status": "accepted",
    "note": "Vizard accepted (code 2000); not proof of publication. Confirm after due time.",
    "url": "https://x.com/sale91_com"
+  },
+  {
+   "id": "raw20261202nb-f1-nonbio-v8-youtube",
+   "label": "Raw 2-Dec f1: Full video: Non Bio ₹107 T-shirt — YouTube MAIN",
+   "platform": "youtube",
+   "rail": "api-scheduled",
+   "due_ist": "2026-12-05 19:00",
+   "verify": "manual",
+   "video_sha256": "0d3870b104157f4e6b4cc7dabe114584e1314897a159ddbfdad6629cf2615d1f",
+   "approved_version": "f1-nonbio-v8",
+   "native_ai": false,
+   "video_id": "9ZBtpKHknWY",
+   "url": "https://youtu.be/9ZBtpKHknWY",
+   "note": "MAIN owner API: private + exact publishAt read back at booking (Ketu ticked the exact file on the review page). Confirm public after due time."
   }
  ]
 }
