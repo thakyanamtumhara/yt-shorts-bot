@@ -4843,6 +4843,34 @@
    "video_id": "9ZBtpKHknWY",
    "url": "https://youtu.be/9ZBtpKHknWY",
    "note": "MAIN owner API: private + exact publishAt read back at booking (Ketu ticked the exact file on the review page). Confirm public after due time."
+  },
+  {
+   "id": "raw20261202nb-f1-nonbio-v8-instagram",
+   "label": "Raw 2-Dec f1: Full video: Non Bio ₹107 T-shirt — Instagram",
+   "platform": "instagram",
+   "rail": "publish-queue",
+   "due_ist": "2026-12-05 17:30",
+   "verify": "api",
+   "video_sha256": "07fea0b1c4274f34c1b4ba9696ac07a68b39e7535e3b25fd71b651d92df4d844",
+   "approved_version": "f1-nonbio-v8",
+   "native_ai": false,
+   "match": "₹107 wali T-shirt kaisi hai?",
+   "queue_file": "publish_queue/raw20261202nb-f1-nonbio-v8.json",
+   "note": "Same edit at 1080p as the ticked file (sha 0d3870b1...). Held by publish_at; the session starts publish_queue.yml once by hand near 17:30 IST Sat (queue crons start 8-9 h late)."
+  },
+  {
+   "id": "raw20261202nb-f1-nonbio-v8-facebook",
+   "label": "Raw 2-Dec f1: Full video: Non Bio ₹107 T-shirt — Facebook Page",
+   "platform": "facebook",
+   "rail": "fb-page-api",
+   "due_ist": "2026-12-05 20:00",
+   "verify": "api",
+   "video_sha256": "07fea0b1c4274f34c1b4ba9696ac07a68b39e7535e3b25fd71b651d92df4d844",
+   "approved_version": "f1-nonbio-v8",
+   "native_ai": false,
+   "match": "₹107 wali Non Bio round neck T-shirt ka close look",
+   "fb_video_id": "1485552177046541",
+   "note": "Scheduled by Facebook itself (published=false + scheduled_publish_time), read back as scheduled at booking (fb_page_videos/raw20261202nb-f1-nonbio-v8.result.json)."
   }
  ]
 }
