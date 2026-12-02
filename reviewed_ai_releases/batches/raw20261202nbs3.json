@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261202nbs3",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-02T23:30:12+05:30",
+  "videos": [
+    {
+      "id": "s3-market-v11",
+      "version": "1",
+      "sha256": "cccb58ef2f3d8e5c987519b6457474479e969ac82dfdd18ee4a5741a1f39def2",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
