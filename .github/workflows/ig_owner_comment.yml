@@ -1,0 +1,54 @@
+name: IG owner comment (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      media_id:
+        description: 'Our Instagram media id'
+        required: true
+      text:
+        description: 'Comment text (posted once; a comment with the same text already there = nothing posted)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post one comment from our account on our own reel
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_BIZ: ${{ secrets.INSTAGRAM_BUSINESS_ID }}
+          MEDIA: ${{ inputs.media_id }}
+          TEXT: ${{ inputs.text }}
+        run: |
+          python3 - << 'PY'
+          import json, os, re, urllib.parse, urllib.request
+          V = "v24.0"
+          tok = os.environ["IG_TOKEN"].strip()
+          biz = os.environ["IG_BIZ"].strip()
+          media = os.environ["MEDIA"].strip()
+          text = os.environ["TEXT"].strip()
+          assert re.fullmatch(r"\d{5,30}", media), "bad media id"
+          assert 1 <= len(text) <= 2200, "bad text length"
+
+          def get(path, **params):
+              params["access_token"] = tok
+              with urllib.request.urlopen(f"https://graph.facebook.com/{V}/{path}?" + urllib.parse.urlencode(params), timeout=30) as r:
+                  return json.load(r)
+
+          m = get(media, fields="id,owner,username")
+          assert (m.get("owner") or {}).get("id") == biz, "not our media"
+          existing = get(media + "/comments", fields="id,text", limit=50).get("data", [])
+          if any((c.get("text") or "").strip() == text for c in existing):
+              print("already there; nothing posted")
+              raise SystemExit(0)
+          body = urllib.parse.urlencode({"message": text, "access_token": tok}).encode()
+          req = urllib.request.Request(f"https://graph.facebook.com/{V}/{media}/comments", data=body, method="POST")
+          with urllib.request.urlopen(req, timeout=30) as r:
+              cid = json.load(r).get("id")
+          print("posted comment", cid)
+          PY
