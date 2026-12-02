@@ -1,0 +1,28 @@
+{
+ "job": "raw20261202nb-f1-nonbio-v8-fb",
+ "video_id": "1485552177046541",
+ "publish_at_ist": "2026-12-05 20:00",
+ "scheduled_at_utc": "2026-12-02T18:09:43+00:00",
+ "read_back": {
+  "id": "1485552177046541",
+  "title": "₹107 Wali T-Shirt Kaisi Hai? Close Look + Pehen Ke Dekha | Non Bio, 5 Colours | sale91.com",
+  "published": false,
+  "scheduled_publish_time": "2026-12-05T14:30:00+0000",
+  "status": {
+   "video_status": "ready",
+   "uploading_phase": {
+    "status": "complete"
+   },
+   "processing_phase": {
+    "status": "complete"
+   },
+   "publishing_phase": {
+    "status": "complete",
+    "publish_status": "scheduled",
+    "publish_time": "2026-12-05T14:30:00+0000"
+   }
+  },
+  "permalink_url": "/reel/1485552177046541/",
+  "length": 164.97
+ }
+}
