@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261202nbs1",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-02T23:27:22+05:30",
+  "videos": [
+    {
+      "id": "s1-closelook-v6",
+      "version": "1",
+      "sha256": "56ce95eb9ff41882af0b6ba79fd34d13f653e9021dabbeaa28932045fbb83c46",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
