@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261202nbs6",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-02T23:28:09+05:30",
+  "videos": [
+    {
+      "id": "s6-wear-v3",
+      "version": "1",
+      "sha256": "b4344e61edebfd19e207b174754375d7526a7ea6c593f0d62545ee8460c50974",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
