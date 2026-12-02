@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261202nbs2",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-02T23:31:58+05:30",
+  "videos": [
+    {
+      "id": "s2-fitting-v4",
+      "version": "1",
+      "sha256": "b2c07a36b438f6b75f0b00483581acb807ecf68c85f108e11055a948d7bb095a",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
