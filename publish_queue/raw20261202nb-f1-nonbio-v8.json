@@ -1,0 +1,15 @@
+{
+ "publish_at": "2026-12-05 17:30",
+ "video_url": "https://www.bulkplaintshirt.com/p/raw20261202nb-f1-nonbio-v8-igfb-video-07fea0b1c4274f34.mp4",
+ "cover_url": "https://www.bulkplaintshirt.com/p/raw20261202nb-f1-nonbio-v8-ig-cover-4094d44fb5fb21d8.jpg",
+ "caption": "₹107 wali T-shirt kaisi hai? 👀\nClose look + pehen ke dekha\n\nNon Bio round neck · 180 GSM · 88% cotton\nBlack · White · Navy · Off-white · Red\nSize 36-46 · ₹107 (44-46 ₹112) · 10+ pcs, + GST · sample ₹131\n\n👉 sale91.com\n\nAapko kaunsa colour chahiye? 👇\n\n#plaintshirt #nonbio #tshirtwholesale #blanktshirt #sale91",
+ "video_sha256": "07fea0b1c4274f34c1b4ba9696ac07a68b39e7535e3b25fd71b651d92df4d844",
+ "approval": {
+  "by": "Ketu (owner), ✓ Final tick on the review page",
+  "ticked_file": "f1-nonbio-v8",
+  "ticked_file_sha256": "0d3870b104157f4e6b4cc7dabe114584e1314897a159ddbfdad6629cf2615d1f",
+  "ticked_at": "2026-12-02T17:55:16.804Z",
+  "this_file": "the same edit at 1920x1080 (PSNR 46 dB vs the ticked 2560x1440 file)"
+ },
+ "note": "Full video of the 2-Dec Non Bio batch on Instagram (the reviewed rail takes only 9:16 up to 180 s). Held by publish_at until Sat 5-Dec 17:30 IST; the session starts publish_queue.yml once by hand then, since the queue crons start 8-9 h late."
+}
