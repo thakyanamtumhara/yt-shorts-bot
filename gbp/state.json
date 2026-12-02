@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-11-30",
+ "last_upload": "2026-12-02",
  "old_note": "2026-11-30",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -124,8 +124,10 @@
    "s": "baseline"
   },
   "/ph/bio-rneck/7.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-02",
+   "id": "CIABIhBdjia0rDpeAj3BntkOhlvh",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/bio-rneck/8.webp": {
    "at": "2026-11-19",
@@ -694,8 +696,10 @@
    "s": "baseline"
   },
   "/ph/oversize-260gsm/9b.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-02",
+   "id": "CIABIhAY0W80wMYDcALXNzjRfPXp",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/premium-polo/1.webp": {
    "at": "2026-11-23",
@@ -704,8 +708,10 @@
    "src": "old"
   },
   "/ph/premium-polo/10.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-02",
+   "id": "CIABIhBomISh_8V15VsoR6KSf3YF",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/premium-polo/11.webp": {
    "at": "2026-11-19",
@@ -1081,8 +1087,10 @@
    "s": "baseline"
   },
   "/ph/vid/oversize-260gsm-white.mp4": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-02",
+   "id": "CIABIhAI0xsJ-cR5QIfde9s1bY66",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/vid/premium-polo-white.mp4": {
    "at": "2026-11-19",
