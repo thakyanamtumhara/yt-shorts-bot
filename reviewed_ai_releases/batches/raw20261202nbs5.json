@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261202nbs5",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-02T23:31:12+05:30",
+  "videos": [
+    {
+      "id": "s5-colours-v1",
+      "version": "1",
+      "sha256": "0cb71862545fcb43ea4dfead15ac43ab588ee5e74a9b969f18384657c15e1604",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
