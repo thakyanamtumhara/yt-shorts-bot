@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261202g1",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-02T17:45:00+05:30",
+  "videos": [
+    {
+      "id": "g1-godown-v5",
+      "version": "1",
+      "sha256": "5713afbffd581861ef2b75a1125df7bc782ae702f140c3e4edc6d9345f72818d",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
