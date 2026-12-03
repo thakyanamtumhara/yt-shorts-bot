@@ -11,6 +11,7 @@ Exit 1 on any failure so the workflow sends the Telegram.
 """
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -43,6 +44,35 @@ def catalog(q):
     return json.loads(body)
 
 
+UNITS = ('shunya ek do teen chaar paanch chhe saat aath nau das gyarah barah terah chaudah pandrah solah satrah atharah unnees '
+         'bees ikkees baees teis chaubees pachchees chhabbees sattaees atthaees untees tees ikattees battees taintees chauntees '
+         'paintees chhattees saintees adtees untaalees chaalees iktaalees bayaalees taintaalees chavaalees paintaalees chhiyalees '
+         'saintaalees adtaalees unchaas pachaas ikyaavan baavan tirpan chauvan pachpan chhappan sattaavan atthavan unsath saath '
+         'iksath baasath tirsath chaunsath painsath chhiyaasath sadsath adsath unhattar sattar ikhattar bahattar tihattar chauhattar '
+         'pachhattar chhihattar sathattar athhattar unaasi assi ikyaasi bayaasi tiraasi chauraasi pachaasi chhiyaasi sattasi atthaasi '
+         'navaasi nabbe ikyaanve bayaanve tiraanve chauraanve pachaanve chhiyaanve sattaanve atthaanve ninyaanve').split()
+
+
+def hindi_words(n):
+    """Roman Hindi words for 1..99999 (the agent says prices in Hindi and once turned 337 into 'ek sau saintees')."""
+    if not 0 < n < 100000:
+        return ''
+    out = []
+    if n >= 1000:
+        out += [UNITS[n // 1000], 'hazaar']
+        n %= 1000
+    if n >= 100:
+        out += [UNITS[n // 100], 'sau']
+        n %= 100
+    if n:
+        out.append(UNITS[n])
+    return ' '.join(out)
+
+
+def with_words(line):
+    return re.sub(r'₹(\d+)', lambda m: f'₹{m.group(1)} ({hindi_words(int(m.group(1)))})' if hindi_words(int(m.group(1))) else m.group(0), line)
+
+
 def rate_lines():
     names = catalog('').get('products') or []
     lines, seen = [], set()
@@ -60,7 +90,7 @@ def rate_lines():
             seen.add(key)
             if ' | → ' in line:
                 line = line.rsplit(' | → ', 1)[0]
-            lines.append(line)
+            lines.append(with_words(line))
     if len(lines) < MIN_PRODUCTS:
         raise SystemExit(f'only {len(lines)} products read from the catalogue, expected {MIN_PRODUCTS}+')
     return lines + colour_index(lines)
