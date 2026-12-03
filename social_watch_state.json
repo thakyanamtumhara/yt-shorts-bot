@@ -357,7 +357,7 @@
    "published": "2026-11-15T05:30:22+00:00"
   },
   "1PL9Z6juh6s": {
-   "title": "Baggy Pant Launch Jaldi! 280 GSM, ₹220 Ke Aaspaas | 10-12 Din Mein sale91.com Pe",
+   "title": "Baggy Pant Launch Jaldi! 240 GSM, ₹220 Ke Aaspaas | 10-12 Din Mein sale91.com Pe",
    "published": "2026-11-24T11:45:19+00:00"
   },
   "yNbQUPhDLpE": {
@@ -1177,6 +1177,10 @@
   "18117702013841407": {
    "permalink": "https://www.instagram.com/reel/DgZo1D8qYNz/",
    "ts": "2026-12-01T09:17:56+0000"
+  },
+  "17932352814185746": {
+   "permalink": "https://www.instagram.com/reel/DgcMvXXKJ1M/",
+   "ts": "2026-12-02T09:10:14+0000"
   }
  },
  "facebook": {
@@ -1518,11 +1522,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-08-17T19:54:45+05:30",
-   "alerts": 1,
-   "new": 3
-  },
   {
    "at": "2026-08-18T10:56:44+05:30",
    "alerts": 1,
@@ -2517,8 +2516,13 @@
    "at": "2026-12-02T04:57:01+05:30",
    "alerts": 0,
    "new": 1
+  },
+  {
+   "at": "2026-12-03T10:05:22+05:30",
+   "alerts": 0,
+   "new": 1
   }
  ],
- "last_green_date": "2026-12-02",
- "last_run_ist": "2026-12-02T04:57:01+05:30"
+ "last_green_date": "2026-12-03",
+ "last_run_ist": "2026-12-03T10:05:22+05:30"
 }
