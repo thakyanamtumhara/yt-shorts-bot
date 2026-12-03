@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-02",
+ "last_upload": "2026-12-03",
  "old_note": "2026-11-30",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -226,8 +226,10 @@
    "s": "baseline"
   },
   "/ph/cotton-polo/7.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-03",
+   "id": "CIABIhBc2ZEEgkmPS9yLhvZs_Asg",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/cotton-polo/8.webp": {
    "at": "2026-11-19",
@@ -442,8 +444,10 @@
    "s": "baseline"
   },
   "/ph/kids-rneck/5.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-03",
+   "id": "CIABIhCA9Uo8rYa-_GwcpFbPJmUf",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/non-bio-rneck-sale/1.webp": {
    "at": "2026-11-19",
@@ -804,8 +808,10 @@
    "s": "baseline"
   },
   "/ph/shorts/5.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-03",
+   "id": "CIABIhDZlAROvNt2eIq_rGsUIE7Y",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/shorts/6.webp": {
    "at": "2026-11-19",
@@ -998,8 +1004,10 @@
    "s": "baseline"
   },
   "/ph/vid/acidwash-os-brown.mp4": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-03",
+   "id": "CIABIhA9ATeMBXMuWjWVR6yK2Rer",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/vid/acidwash-os-maroon.mp4": {
    "at": "2026-11-19",
