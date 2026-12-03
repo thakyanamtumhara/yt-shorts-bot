@@ -1112,5 +1112,19 @@
  },
  "raw20261123-s5-margin-v4-linkedin": {
   "nudged": true
+ },
+ "raw20261202-g1-godown-v5-youtube": {
+  "nudged": true
+ },
+ "raw20261202-g1-godown-v5-instagram": {
+  "resolved": true,
+  "url": "https://www.instagram.com/reel/DgfFdXlyQ1e/"
+ },
+ "raw20261202-g1-godown-v5-x": {
+  "nudged": true
+ },
+ "raw20261202-g1-godown-v5-facebook": {
+  "resolved": true,
+  "url": "https://www.facebook.com/reel/1326544836272990/"
  }
 }
