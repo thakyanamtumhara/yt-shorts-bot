@@ -175,6 +175,39 @@
     "screen/order_from_one_piece",
     "sweatshirt/sweatshirt-offwhite.mp4"
    ]
+  },
+  {
+   "date": "2026-12-03",
+   "search_phrase": "polo t shirt wholesale",
+   "intent_key": "polo_tshirt_cotton_vs_premium_wholesale_price",
+   "title": "Polo T Shirt Wholesale: Cotton Polo ₹187, Premium Polo ₹249 Website Rate (10+ Piece)",
+   "fact_ids": [
+    "rate_cotton_polo",
+    "rate_premium_polo",
+    "order_from_one_piece",
+    "courier_all_india"
+   ],
+   "also_matches": [
+    "polo t shirt wholesale price",
+    "polo t shirt wholesale market"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": "w_UTw5Kbjbw",
+   "instagram": "18435822085149194",
+   "facebook": "1631088964837786",
+   "telegram": true,
+   "seconds": 34.46,
+   "pictures": [
+    "premium-polo/premium-polo-white.mp4",
+    "cotton-polo/cotton-polo.mp4",
+    "cotton-polo/1.webp",
+    "premium-polo/1.webp",
+    "screen/order_from_one_piece",
+    "premium-polo/premium-polo-white.mp4",
+    "cotton-polo/cotton-polo.mp4"
+   ]
   }
  ],
  "refused": []

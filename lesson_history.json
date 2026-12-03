@@ -263,5 +263,19 @@
     "buyer_decision": "Aapko Black chahiye ya Off-white?",
     "video_id": "ccCYBYU8HCQ",
     "published_on": "2026-12-02"
+  },
+  {
+    "topic": "Polo T Shirt Wholesale: Cotton Polo ₹187, Premium Polo ₹249 Website Rate (10+ Piece)",
+    "intent_key": "polo_tshirt_cotton_vs_premium_wholesale_price",
+    "fact_ids": [
+      "rate_cotton_polo",
+      "rate_premium_polo",
+      "order_from_one_piece",
+      "courier_all_india"
+    ],
+    "lesson": "Polo T-shirt wholesale, aaj ka website rate ₹187 ya ₹249? Dono bulk rate hain, 10 piece se, size 36 se 44. ₹187 wala Cotton Polo hai: matty, 88% cotton, 12% polyester. ₹249 wala Premium Polo hai: honeycomb, 100% cotton. Sample rate pe 1 piece bhi order kar sakte ho. Pehle dono ka sample mangao, courier se usually 2 se 5 din. Uniform chahiye ya apna brand?",
+    "buyer_decision": "Uniform chahiye ya apna brand?",
+    "video_id": "w_UTw5Kbjbw",
+    "published_on": "2026-12-03"
   }
 ]
