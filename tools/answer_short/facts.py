@@ -27,7 +27,9 @@ CLOSED = re.compile(r'varsity|boxy', re.I)
 # Gallery clips kept out of the Shorts: a car number plate can be read in them (seen 25-Nov-2026). They stay on the
 # website gallery; a new clip with a plate goes here too (the final look also refuses a readable plate).
 BLOCKED_CLIPS = {'true-bio-rneck-navy.mp4', 'true-bio-rneck-grey.mp4', 'kids-polo-sale.mp4', 'kids-hoodie-black.mp4',
-                 'sale-pant-black.mp4'}
+                 'sale-pant-black.mp4',
+                 # 4-Dec-2026: Ketu talks on camera in this one; under the Short's own voice his lips would not match.
+                 'non-bio-rneck-5-colours.mp4'}
 # The rate rule as the answer Short's fact checker reads it. The shared wording ("call it the current website
 # rate") was read as "say those words with every amount", which a script with two rates cannot do inside its
 # other limits (27-Nov-2026: no plan passed in 4 attempts). One spoken label covers the amounts after it.
