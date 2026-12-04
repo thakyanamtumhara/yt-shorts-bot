@@ -208,6 +208,42 @@
     "premium-polo/premium-polo-white.mp4",
     "cotton-polo/cotton-polo.mp4"
    ]
+  },
+  {
+   "date": "2026-12-04",
+   "search_phrase": "plain t shirt wholesale market in delhi",
+   "intent_key": "where_to_buy_plain_tshirt_wholesale_delhi_godown_pickup_delivery",
+   "title": "Plain T Shirt Wholesale Market in Delhi: Godown Ready Stock, 1 Piece Se Order",
+   "fact_ids": [
+    "made_tiruppur_stock_delhi",
+    "delhi_bike_delivery",
+    "godown_hours",
+    "courier_all_india",
+    "order_from_one_piece"
+   ],
+   "also_matches": [
+    "t shirt wholesale market",
+    "plain t shirt wholesale delhi",
+    "t shirt wholesale market delhi",
+    "plain t shirt for printing wholesale delhi"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": "plUNb8r56dc",
+   "instagram": "18103361717208134",
+   "facebook": "1774715476925973",
+   "telegram": true,
+   "seconds": 31.82,
+   "pictures": [
+    "true-bio-rneck/true-bio-vs-bio-rneck-white.mp4",
+    "bio-rneck/bio-rneck-white.mp4",
+    "true-bio-rneck/true-bio-rneck-mustardyellow.mp4",
+    "non-bio-rneck/non-bio-rneck-5-colours.mp4",
+    "bio-rneck/true-bio-vs-bio-rneck-white.mp4",
+    "screen/order_from_one_piece",
+    "bio-rneck/7.webp"
+   ]
   }
  ],
  "refused": []

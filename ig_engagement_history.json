@@ -3017,5 +3017,25 @@
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"
+  },
+  {
+    "media_id": "18103361717208134",
+    "title": "Delhi mein plain T-shirt wholesale market? Seedha godown se lo, 1 piece sample se",
+    "topic": "Plain T Shirt Wholesale Market in Delhi: Godown Ready Stock, 1 Piece Se Order",
+    "published_at": "2026-12-04T14:40:29.876130+05:30",
+    "checked": false,
+    "bot_youtube_id": "plUNb8r56dc",
+    "workflow_run_id": "47302505471",
+    "source_repository": "thakyanamtumhara/yt-shorts-bot",
+    "cover_text": "PLAIN T-SHIRT DELHI Wholesale market kahan hai?",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18356962918266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
   }
 ]

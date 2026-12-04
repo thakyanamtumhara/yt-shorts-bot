@@ -277,5 +277,20 @@
     "buyer_decision": "Uniform chahiye ya apna brand?",
     "video_id": "w_UTw5Kbjbw",
     "published_on": "2026-12-03"
+  },
+  {
+    "topic": "Plain T Shirt Wholesale Market in Delhi: Godown Ready Stock, 1 Piece Se Order",
+    "intent_key": "where_to_buy_plain_tshirt_wholesale_delhi_godown_pickup_delivery",
+    "fact_ids": [
+      "made_tiruppur_stock_delhi",
+      "delhi_bike_delivery",
+      "godown_hours",
+      "courier_all_india",
+      "order_from_one_piece"
+    ],
+    "lesson": "Delhi mein plain T-shirt ki wholesale market dhoondh rahe ho? Hamare Delhi godown se lo, Tiruppur ka bana plain T-shirt ready stock hai. Delhi NCR mein godown time pe same-day bike delivery ya self pickup hai. Godown Monday se Saturday subah 10 se 6, Sunday 12 se 4 khulta hai. Delhi ke bahar courier pure India jaata hai, usually 2 se 5 din. Pehle website se 1 piece sample rate pe mangao, 10 piece se bulk rate. Aapko maal kis sheher mein chahiye?",
+    "buyer_decision": "Aapko maal kis sheher mein chahiye?",
+    "video_id": "plUNb8r56dc",
+    "published_on": "2026-12-04"
   }
 ]
