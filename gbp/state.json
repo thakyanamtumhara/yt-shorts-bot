@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-03",
+ "last_upload": "2026-12-04",
  "old_note": "2026-11-30",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -338,8 +338,10 @@
    "s": "baseline"
   },
   "/ph/hoodie-320gsm/9.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-04",
+   "id": "CIABIhBe0nkr0ncWHrsko7lpGPej",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-430gsm/1.webp": {
    "at": "2026-11-20",
@@ -356,8 +358,10 @@
    "s": "baseline"
   },
   "/ph/hoodie-430gsm/12.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-04",
+   "id": "CIABIhBJ8fyN1FtBvctsa4BVUrhV",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-430gsm/13.webp": {
    "at": "2026-11-19",
@@ -890,8 +894,10 @@
    "s": "baseline"
   },
   "/ph/sweatshirt/18.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-04",
+   "id": "CIABIhCHgMB54sf5T6UN9WtZ9pmN",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/sweatshirt/19.webp": {
    "at": "2026-11-19",
@@ -1101,8 +1107,10 @@
    "src": "old"
   },
   "/ph/vid/premium-polo-white.mp4": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-04",
+   "id": "CIABIhBT90y5xeD9apvFNlN-xdV7",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/vid/sale-pant-black.mp4": {
    "at": "2026-11-19",
