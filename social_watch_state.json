@@ -387,6 +387,10 @@
   "bDYVCtrC5Mc": {
    "title": "Main Margin Pe Kaam Nahi Karta: Seva Aur Turnover | Ketu, sale91.com",
    "published": "2026-11-30T11:45:32+00:00"
+  },
+  "D7mgn_yIpdY": {
+   "title": "Itna Stock Dekha Hai Kabhi? Hamara Delhi Godown | Plain T-Shirt, Hoodie Wholesale | sale91.com",
+   "published": "2026-12-03T11:45:28+00:00"
   }
  },
  "instagram": {
@@ -1181,6 +1185,14 @@
   "17932352814185746": {
    "permalink": "https://www.instagram.com/reel/DgcMvXXKJ1M/",
    "ts": "2026-12-02T09:10:14+0000"
+  },
+  "18120733883012494": {
+   "permalink": "https://www.instagram.com/reel/DgfFdXlyQ1e/",
+   "ts": "2026-12-03T12:04:19+0000"
+  },
+  "18435822085149194": {
+   "permalink": "https://www.instagram.com/reel/DgexoEYzqzM/",
+   "ts": "2026-12-03T09:11:03+0000"
   }
  },
  "facebook": {
@@ -1522,11 +1534,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-08-18T10:56:44+05:30",
-   "alerts": 1,
-   "new": 0
-  },
   {
    "at": "2026-08-18T20:01:37+05:30",
    "alerts": 1,
@@ -2521,8 +2528,13 @@
    "at": "2026-12-03T10:05:22+05:30",
    "alerts": 0,
    "new": 1
+  },
+  {
+   "at": "2026-12-04T11:13:10+05:30",
+   "alerts": 0,
+   "new": 3
   }
  ],
- "last_green_date": "2026-12-03",
- "last_run_ist": "2026-12-03T10:05:22+05:30"
+ "last_green_date": "2026-12-04",
+ "last_run_ist": "2026-12-04T11:13:10+05:30"
 }
