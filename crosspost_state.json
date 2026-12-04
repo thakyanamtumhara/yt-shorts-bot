@@ -1126,5 +1126,18 @@
  "raw20261202-g1-godown-v5-facebook": {
   "resolved": true,
   "url": "https://www.facebook.com/reel/1326544836272990/"
+ },
+ "raw20261202-g1-godown-v5-linkedin": {
+  "nudged": true
+ },
+ "raw20261202nb-s1-closelook-v6-youtube": {
+  "nudged": true
+ },
+ "raw20261202nb-s1-closelook-v6-instagram": {
+  "resolved": true,
+  "url": "https://www.instagram.com/reel/DghqSrMh2Vw/"
+ },
+ "raw20261202nb-s1-closelook-v6-x": {
+  "nudged": true
  }
 }
