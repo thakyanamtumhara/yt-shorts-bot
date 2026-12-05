@@ -11,5 +11,7 @@
   "ticked_at": "2026-12-02T17:55:16.804Z",
   "this_file": "the same edit at 1920x1080 (PSNR 46 dB vs the ticked 2560x1440 file)"
  },
- "note": "Full video of the 2-Dec Non Bio batch on Instagram (the reviewed rail takes only 9:16 up to 180 s). Held by publish_at until Sat 5-Dec 17:30 IST; the session starts publish_queue.yml once by hand then, since the queue crons start 8-9 h late."
+ "note": "Full video of the 2-Dec Non Bio batch on Instagram (the reviewed rail takes only 9:16 up to 180 s). Held by publish_at until Sat 5-Dec 17:30 IST; the session starts publish_queue.yml once by hand then, since the queue crons start 8-9 h late.",
+ "published_permalink": "https://www.instagram.com/reel/DgkOwlhopKD/",
+ "published_media_id": "17919391401500746"
 }
