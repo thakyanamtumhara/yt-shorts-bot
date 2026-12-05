@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-04",
+ "last_upload": "2026-12-05",
  "old_note": "2026-11-30",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -471,6 +471,24 @@
    "s": "uploaded",
    "src": "old"
   },
+  "/ph/non-bio-rneck/10.webp": {
+   "at": "2026-12-05",
+   "id": "CIABIhAKOg37B4_A9dEYXyg4dN-m",
+   "s": "uploaded",
+   "src": "new"
+  },
+  "/ph/non-bio-rneck/11.webp": {
+   "at": "2026-12-05",
+   "id": "CIABIhApifu4HrNdMRvIgZU9l66h",
+   "s": "uploaded",
+   "src": "new"
+  },
+  "/ph/non-bio-rneck/12.webp": {
+   "at": "2026-12-05",
+   "id": "CIABIhDsfFJmm97Q15PkUkUHYTZN",
+   "s": "uploaded",
+   "src": "new"
+  },
   "/ph/non-bio-rneck/2.webp": {
    "at": "2026-11-19",
    "s": "baseline"
@@ -490,6 +508,24 @@
   "/ph/non-bio-rneck/6.webp": {
    "at": "2026-11-19",
    "s": "baseline"
+  },
+  "/ph/non-bio-rneck/7.webp": {
+   "at": "2026-12-05",
+   "id": "CIABIhDUtXVkZSFWdT9inuXlzhqf",
+   "s": "uploaded",
+   "src": "new"
+  },
+  "/ph/non-bio-rneck/8.webp": {
+   "at": "2026-12-05",
+   "id": "CIABIhDuZMCUwKusY2bKgv4yi0_n",
+   "s": "uploaded",
+   "src": "new"
+  },
+  "/ph/non-bio-rneck/9.webp": {
+   "at": "2026-12-05",
+   "id": "CIABIhDZOe30T9YnYLVwKwpZEziO",
+   "s": "uploaded",
+   "src": "new"
   },
   "/ph/oversize-180gsm/1.webp": {
    "at": "2026-11-25",
@@ -1081,6 +1117,10 @@
   "/ph/vid/kids-polo-sale.mp4": {
    "at": "2026-11-19",
    "s": "baseline"
+  },
+  "/ph/vid/non-bio-rneck-5-colours.mp4": {
+   "at": "2026-12-05",
+   "s": "skipped: longer than 30 seconds (37 s)"
   },
   "/ph/vid/non-bio-rneck-sale-charcoal-navy.mp4": {
    "at": "2026-11-19",
