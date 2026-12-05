@@ -395,6 +395,10 @@
   "JNBseB9gMcg": {
    "title": "₹107 Ki T-Shirt Mein Rooye Aate Hain? Close Look: Rib, Label, Silai | Non Bio | sale91.com",
    "published": "2026-12-04T11:45:19+00:00"
+  },
+  "9ZBtpKHknWY": {
+   "title": "₹107 Wali T-Shirt Kaisi Hai? Close Look + Pehen Ke Dekha | Non Bio, 5 Colours | sale91.com",
+   "published": "2026-12-05T13:30:30+00:00"
   }
  },
  "instagram": {
@@ -1205,6 +1209,14 @@
   "18103361717208134": {
    "permalink": "https://www.instagram.com/reel/DghWT94KWws/",
    "ts": "2026-12-04T09:09:59+0000"
+  },
+  "17919391401500746": {
+   "permalink": "https://www.instagram.com/reel/DgkOwlhopKD/",
+   "ts": "2026-12-05T12:02:10+0000"
+  },
+  "18092278829271356": {
+   "permalink": "https://www.instagram.com/reel/Dgj6-Rrv1iY/",
+   "ts": "2026-12-05T09:08:54+0000"
   }
  },
  "facebook": {
@@ -1546,11 +1558,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-08-19T10:57:38+05:30",
-   "alerts": 1,
-   "new": 0
-  },
   {
    "at": "2026-08-19T20:01:19+05:30",
    "alerts": 1,
@@ -2545,8 +2552,13 @@
    "at": "2026-12-05T03:18:37+05:30",
    "alerts": 0,
    "new": 3
+  },
+  {
+   "at": "2026-12-05T19:29:36+05:30",
+   "alerts": 0,
+   "new": 3
   }
  ],
  "last_green_date": "2026-12-05",
- "last_run_ist": "2026-12-05T03:18:37+05:30"
+ "last_run_ist": "2026-12-05T19:29:36+05:30"
 }
