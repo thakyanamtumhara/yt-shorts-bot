@@ -292,5 +292,19 @@
     "buyer_decision": "Aapko maal kis sheher mein chahiye?",
     "video_id": "plUNb8r56dc",
     "published_on": "2026-12-04"
+  },
+  {
+    "topic": "Acid Wash T Shirt Wholesale: 240 GSM Oversized ₹250 Website Rate (10+ Piece)",
+    "intent_key": "acid_wash_oversized_240gsm_wholesale_price",
+    "fact_ids": [
+      "rate_acidwash_os",
+      "order_from_one_piece",
+      "made_tiruppur_stock_delhi",
+      "courier_all_india"
+    ],
+    "lesson": "240 GSM acid wash T-shirt wholesale mein kitne ki milti hai? Website pe aaj ka rate ₹250 per piece hai, 10 ya zyada piece pe. 10 se kam pe sample rate ₹300, dono pe 5% GST aur delivery alag. Oversized fit hai, 100% cotton biowash French terry, XS se XXL ek hi rate. Maal Tiruppur mein bana hai, hamare Delhi godown se poore India courier hota hai. Pehle website pe 1 piece sample order karo, phir bulk lo. Aapke customer sabse zyada kaunsa size mangte hain?",
+    "buyer_decision": "Aapke customer sabse zyada kaunsa size mangte hain?",
+    "video_id": "6ck6ioPXOH4",
+    "published_on": "2026-12-05"
   }
 ]

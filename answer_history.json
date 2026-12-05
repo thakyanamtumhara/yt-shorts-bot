@@ -244,6 +244,39 @@
     "screen/order_from_one_piece",
     "bio-rneck/7.webp"
    ]
+  },
+  {
+   "date": "2026-12-05",
+   "search_phrase": "acid wash t shirt wholesale",
+   "intent_key": "acid_wash_oversized_240gsm_wholesale_price",
+   "title": "Acid Wash T Shirt Wholesale: 240 GSM Oversized ₹250 Website Rate (10+ Piece)",
+   "fact_ids": [
+    "rate_acidwash_os",
+    "order_from_one_piece",
+    "made_tiruppur_stock_delhi",
+    "courier_all_india"
+   ],
+   "also_matches": [
+    "acid wash t shirt wholesale delhi",
+    "acid wash t shirt wholesale tirupur"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": "6ck6ioPXOH4",
+   "instagram": "18092278829271356",
+   "facebook": "1642997016812582",
+   "telegram": false,
+   "seconds": 37.62,
+   "pictures": [
+    "acidwash-os/acidwash-os.mp4",
+    "acidwash-os/acidwash-os-brown.mp4",
+    "acidwash-os/acidwash-os-navy.mp4",
+    "acidwash-os/acidwash-os-maroon.mp4",
+    "acidwash-os/acidwash-os-armygreen-v2.mp4",
+    "screen/order_from_one_piece",
+    "acidwash-os/acidwash-os-red-v2.mp4"
+   ]
   }
  ],
  "refused": []
