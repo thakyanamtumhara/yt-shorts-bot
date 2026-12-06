@@ -9,13 +9,13 @@
    "title": "एक ही प्रिंट — अलग ब्राइटनेस? Yarn Lustre का खेल समझो"
   },
   "elevenlabs": {
-   "ok": false,
+   "ok": true,
    "severity": "CRITICAL",
-   "detail": "plan 'creator' ok but only 0 characters left of 363,000 — roughly 0 videos before it silently falls back",
+   "detail": "creator · PVC allowed · 62,497/425,500 chars left",
    "tier": "creator",
    "can_use_pvc": true,
-   "chars_left": 0,
-   "char_limit": 363000,
+   "chars_left": 62497,
+   "char_limit": 425500,
    "sub_status": "active",
    "quota_resets": "14 Dec 2026",
    "has_open_invoices": true,
@@ -76,12 +76,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-08-28T03:59:20+05:30",
-   "down": [
-    "sarvam"
-   ]
-  },
   {
    "at": "2026-08-28T21:04:10+05:30",
    "down": [
@@ -1316,9 +1310,15 @@
     "elevenlabs",
     "sarvam"
    ]
+  },
+  {
+   "at": "2026-12-06T09:37:04+05:30",
+   "down": [
+    "sarvam"
+   ]
   }
  ],
- "last_run_ist": "2026-12-06T02:17:57+05:30",
+ "last_run_ist": "2026-12-06T09:37:04+05:30",
  "last_green_date": "2026-12-05",
  "last_still_down_date": "2026-10-06"
 }
