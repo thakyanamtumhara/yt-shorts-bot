@@ -22,7 +22,7 @@ ACTIONS = {
                          'Reels go out without background music, and blogs and Instagram carousels get no images. '
                          'Log in with "Sign in with GitHub" (thakyanamtumhara).',
                          'https://replicate.com/account/billing'),
-    'elevenlabs': ('ElevenLabs (ankitgupta780): voice credits or plan',
+    'elevenlabs': ('ElevenLabs credits (ankitgupta780)',
                    'Your cloned voice is stopped everywhere it is used: the daily Short, the AI phone line '
                    '(IndiaMART calls, call-backs, HOLD check calls) and the website voice. '
                    'Credits: Billing -> Add credits (₹160 = 10,000).',
