@@ -22,9 +22,11 @@ ACTIONS = {
                          'Reels go out without background music, and blogs and Instagram carousels get no images. '
                          'Log in with "Sign in with GitHub" (thakyanamtumhara).',
                          'https://replicate.com/account/billing'),
-    'elevenlabs': ('Fix the ElevenLabs voice plan',
-                   'The daily Short cannot be voiced in your cloned voice, so no video goes out.',
-                   'https://elevenlabs.io/app/subscription'),
+    'elevenlabs': ('ElevenLabs (ankitgupta780): voice credits or plan',
+                   'Your cloned voice is stopped everywhere it is used: the daily Short, the AI phone line '
+                   '(IndiaMART calls, call-backs, HOLD check calls) and the website voice. '
+                   'Credits: Billing -> Add credits (₹160 = 10,000).',
+                   'https://elevenlabs.io/app/subscription?manage-subscription=true'),
     'anthropic': ('Top up Claude (Anthropic) credit',
                   'Topics and scripts cannot be written, so no video goes out.',
                   'https://console.anthropic.com/settings/billing'),

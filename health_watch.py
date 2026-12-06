@@ -33,6 +33,10 @@ KNOWN_OLD_OPEN_INVOICES = 1
 
 # two videos of headroom — enough time to notice and top up before a run dies
 MIN_TTS_CHARS_LEFT = 6000
+# The same credits pay the AI phone line (IndiaMART calls, call-backs, HOLD check calls) and the website voice, which
+# stop dead at 0. 6-Dec-2026: 33,152 left read "ok" at 17:55 IST, 0 at 02:17 (agent tests had used 325,588 in 5 days).
+LOW_CREDITS_WARN = 60000
+FAST_DROP_WARN = 40000
 TOKEN_EXPIRY_WARN_DAYS = 21
 
 CRITICAL, WARN, INFO = "CRITICAL", "WARN", "INFO"
@@ -182,6 +186,19 @@ def check_elevenlabs():
         return Result(key, label, sev, False,
                       f"plan '{tier}' ok but only {left:,} characters left of {limit:,} — "
                       f"roughly {left // 1500} videos before it silently falls back", extra)
+
+    try:
+        before = load_state().get("checks", {}).get("elevenlabs", {})
+        prev_left = int(before.get("chars_left")) if before.get("quota_resets") == extra.get("quota_resets") else None
+    except Exception:
+        prev_left = None
+    drop = (prev_left - left) if prev_left is not None else 0
+    if left < LOW_CREDITS_WARN or drop > FAST_DROP_WARN:
+        why = (f"{drop:,} used since the last check" if drop > FAST_DROP_WARN else "running low")
+        return Result(key, label, WARN, False,
+                      f"only {left:,} of {limit:,} credits left ({why}; refill {extra.get('quota_resets', '?')}). "
+                      f"The AI phone line, call-backs, HOLD check calls and website voice share them and stop at 0. "
+                      f"Check what is using them (phone-agent tests?). Top up: Billing -> Add credits, ₹160 = 10,000", extra)
 
     if extra["open_invoices"] > KNOWN_OLD_OPEN_INVOICES:
         return Result(key, label, WARN, False,
