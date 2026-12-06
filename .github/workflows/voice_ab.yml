@@ -14,6 +14,10 @@ on:
         description: 'Voice id'
         required: false
         default: 'cejtKjfE9sHUZ1FnUYEV'
+      judge:
+        description: 'Optional question for a Gemini audio judge; clips with names starting judge_ go to it as letters A, B, C... (empty = no judge)'
+        required: false
+        default: ''
 
 jobs:
   clips:
@@ -53,7 +57,36 @@ jobs:
           json.dump(manifest, open('clips/manifest.json', 'w'), indent=1)
           PY
 
+      - name: Gemini audio judge
+        if: ${{ inputs.judge != '' }}
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          JUDGE: ${{ inputs.judge }}
+        run: |
+          python3 - << 'PY'
+          import base64, json, os, random, requests
+          rows = [r for r in json.load(open('clips/manifest.json')) if r['status'] == 200 and r['name'].startswith('judge_')]
+          random.shuffle(rows)
+          letters = {chr(65 + i): r['name'] for i, r in enumerate(rows)}
+          parts = [{'text': os.environ['JUDGE'] + '\nClips: ' + ', '.join(letters) + '. Answer as JSON.'}]
+          for l, n in letters.items():
+              parts.append({'text': f'Clip {l}:'})
+              parts.append({'inline_data': {'mime_type': 'audio/mp3', 'data': base64.b64encode(open(f'clips/{n}.mp3', 'rb').read()).decode()}})
+          out = {'letters': letters}
+          for model in ('gemini-3.8-flash',):
+              r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+                                headers={'x-goog-api-key': os.environ['GOOGLE_API_KEY']},
+                                json={'contents': [{'parts': parts}], 'generationConfig': {'temperature': 0}}, timeout=180)
+              try:
+                  out[model] = r.json()['candidates'][0]['content']['parts'][0]['text']
+              except Exception:
+                  out[model] = f'HTTP {r.status_code}: {r.text[:300]}'
+          print(json.dumps(out, indent=1))
+          json.dump(out, open('clips/judge.json', 'w'), indent=1)
+          PY
+
       - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
         with:
           name: voice-ab
           path: clips/
