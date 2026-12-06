@@ -35,7 +35,7 @@ KNOWN_OLD_OPEN_INVOICES = 1
 MIN_TTS_CHARS_LEFT = 6000
 # The same credits pay the AI phone line (IndiaMART calls, call-backs, HOLD check calls) and the website voice, which
 # stop dead at 0. 6-Dec-2026: 33,152 left read "ok" at 17:55 IST, 0 at 02:17 (agent tests had used 325,588 in 5 days).
-LOW_CREDITS_WARN = 60000
+LOW_CREDITS_WARN = 25000  # about 5 days of live calls; the plan gives 121,000 a month and calls use ~115,000
 FAST_DROP_WARN = 40000
 TOKEN_EXPIRY_WARN_DAYS = 21
 
