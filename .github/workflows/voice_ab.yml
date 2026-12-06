@@ -60,7 +60,7 @@ jobs:
       - name: Gemini audio judge
         if: ${{ inputs.judge != '' }}
         env:
-          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GEMINI_PREPAY_KEY }}
           JUDGE: ${{ inputs.judge }}
         run: |
           python3 - << 'PY'
