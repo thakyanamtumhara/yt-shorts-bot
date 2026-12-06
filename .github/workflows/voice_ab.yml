@@ -14,6 +14,14 @@ on:
         description: 'Voice id'
         required: false
         default: 'cejtKjfE9sHUZ1FnUYEV'
+      dict_rules:
+        description: 'Optional JSON array of alias rules {string_to_replace, alias}: creates ONE pronunciation dictionary first; jobs with "use_dict": true use it'
+        required: false
+        default: ''
+      dict_name:
+        description: 'Name of that dictionary'
+        required: false
+        default: 'voice_ab dictionary'
       judge:
         description: 'Optional question for a Gemini audio judge; clips with names starting judge_ go to it as letters A, B, C... (empty = no judge)'
         required: false
@@ -29,6 +37,8 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           JOBS_JSON: ${{ inputs.jobs_json }}
           VOICE_ID: ${{ inputs.voice_id }}
+          DICT_RULES: ${{ inputs.dict_rules }}
+          DICT_NAME: ${{ inputs.dict_name }}
         run: |
           pip install -q requests
           python3 - << 'PY'
@@ -37,12 +47,24 @@ jobs:
           assert isinstance(jobs, list) and 0 < len(jobs) <= 12
           os.makedirs('clips', exist_ok=True)
           manifest = []
+          loc = None
+          if os.environ.get('DICT_RULES', '').strip():
+              rules = [{'type': 'alias', 'string_to_replace': x['string_to_replace'], 'alias': x['alias']} for x in json.loads(os.environ['DICT_RULES'])]
+              d = requests.post('https://api.elevenlabs.io/v1/pronunciation-dictionaries/add-from-rules',
+                                headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY']}, json={'name': os.environ.get('DICT_NAME') or 'voice_ab dictionary', 'rules': rules}, timeout=60)
+              dj = d.json() if d.headers.get('content-type', '').startswith('application/json') else {}
+              print(json.dumps({'dictionary_http': d.status_code, 'id': dj.get('id'), 'version_id': dj.get('version_id'), 'rules': len(rules), 'error': None if d.ok else d.text[:300]}))
+              if d.ok:
+                  loc = {'pronunciation_dictionary_id': dj['id'], 'version_id': dj['version_id']}
+                  json.dump(loc, open('clips/dictionary.json', 'w'))
           for j in jobs:
               name = re.sub(r'[^A-Za-z0-9_-]', '', j['name'])[:40]
               body = {'text': j['text'][:400], 'model_id': j['model_id']}
               for k in ('voice_settings', 'seed', 'language_code'):
                   if j.get(k) is not None:
                       body[k] = j[k]
+              if j.get('use_dict') and loc:
+                  body['pronunciation_dictionary_locators'] = [loc]
               r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{os.environ['VOICE_ID']}",
                                 params={'output_format': 'mp3_44100_64'},
                                 headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY']}, json=body, timeout=120)
