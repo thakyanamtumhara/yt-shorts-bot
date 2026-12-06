@@ -53,24 +53,42 @@ UNITS = ('shunya ek do teen chaar paanch chhe saat aath nau das gyarah barah ter
          'navaasi nabbe ikyaanve bayaanve tiraanve chauraanve pachaanve chhiyaanve sattaanve atthaanve ninyaanve').split()
 
 
-def hindi_words(n):
-    """Roman Hindi words for 1..99999 (the agent says prices in Hindi and once turned 337 into 'ek sau saintees')."""
+# Hindi-script words (the Shorts' table): an agent whose language is Hindi gets its price words in Hindi letters,
+# because the Hindi-trained voices read Hindi typed in English letters badly (Ketu 6-Dec-2026: "Pronunciation is way off").
+UNITS_DEV = ('शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अट्ठारह उन्नीस '
+             'बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस '
+             'पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चौवालीस पैंतालीस छियालीस '
+             'सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ '
+             'इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर '
+             'पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अठ्ठासी '
+             'नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पंचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे').split()
+
+
+def hindi_words(n, dev=False):
+    """Hindi words for 1..99999 (the agent says prices in Hindi and once turned 337 into 'ek sau saintees').
+    Roman letters by default; dev=True = Hindi letters for agents whose language is Hindi."""
     if not 0 < n < 100000:
         return ''
+    units, hazaar, sau = (UNITS_DEV, 'हज़ार', 'सौ') if dev else (UNITS, 'hazaar', 'sau')
     out = []
     if n >= 1000:
-        out += [UNITS[n // 1000], 'hazaar']
+        out += [units[n // 1000], hazaar]
         n %= 1000
     if n >= 100:
-        out += [UNITS[n // 100], 'sau']
+        out += [units[n // 100], sau]
         n %= 100
     if n:
-        out.append(UNITS[n])
+        out.append(units[n])
     return ' '.join(out)
 
 
-def with_words(line):
-    return re.sub(r'₹(\d+)', lambda m: f'₹{m.group(1)} ({hindi_words(int(m.group(1)))})' if hindi_words(int(m.group(1))) else m.group(0), line)
+def with_words(line, dev=False):
+    return re.sub(r'₹(\d+)', lambda m: f'₹{m.group(1)} ({hindi_words(int(m.group(1)), dev)})' if hindi_words(int(m.group(1)), dev) else m.group(0), line)
+
+
+def dev_lines(lines):
+    """The same block with the price words in Hindi letters (the Roman words in brackets are rebuilt from the figure)."""
+    return [with_words(re.sub(r'(₹\d+) \([^)]*\)', r'\1', x), True) for x in lines]
 
 
 def rate_lines():
@@ -136,6 +154,7 @@ def main():
         raise SystemExit(f'agent list HTTP {status}')
     ids = [a.get('agent_id') for a in json.loads(raw).get('agents', []) if isinstance(a, dict)]
 
+    fresh_roman, fresh_dev = fresh, dev_lines(fresh)
     touched = 0
     for n, agent_id in enumerate(ids, 1):
         status, raw = http('GET', API + 'convai/agents/' + urllib.parse.quote(agent_id, safe=''), headers=head)
@@ -146,6 +165,9 @@ def main():
         text = prompt_obj.get('prompt') or ''
         if START not in text or END not in text:
             continue
+        dev = ((agent.get('conversation_config') or {}).get('agent') or {}).get('language') == 'hi'
+        fresh = fresh_dev if dev else fresh_roman
+        block = '\n'.join([START, f'(live website prices as of {ist:%d %b %Y %H:%M} IST)', *fresh, END])
         before, rest = text.split(START, 1)
         old_block, after = rest.split(END, 1)
         if body_lines(old_block) == fresh and not force:
