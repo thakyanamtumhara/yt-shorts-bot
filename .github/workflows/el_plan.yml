@@ -33,6 +33,11 @@ on:
         required: false
         type: boolean
         default: false
+      usage:
+        description: 'Credits used per day and per product (voice, agents, tests) for the last N days (read-only, free); 0 = skip'
+        required: false
+        type: string
+        default: '0'
 
 permissions:
   contents: read
@@ -83,6 +88,46 @@ jobs:
               print(f"  {when}  model={model:<24} voice={item.get('voice_name')} ({item.get('voice_id')})  "
                     f"chars={chars}  source={item.get('source')}  text={str(item.get('text') or '')[:40]!r}")
           print('\nModels used in these generations:', counts)
+          PY
+
+      - name: Credits used per day and per product
+        if: ${{ always() && inputs.usage != '0' && inputs.usage != '' }}
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          DAYS: ${{ inputs.usage }}
+        run: |
+          python - <<'PY'
+          import datetime, json, os, time, urllib.error, urllib.request
+          def get(path):
+              request = urllib.request.Request('https://api.elevenlabs.io' + path,
+                                               headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY']})
+              try:
+                  return json.load(urllib.request.urlopen(request, timeout=30))
+              except urllib.error.HTTPError as error:
+                  return {'http_error': error.code, 'body': error.read().decode()[:300]}
+          sub = get('/v1/user/subscription')
+          for key in ('tier', 'status', 'character_count', 'character_limit', 'next_character_count_reset_unix',
+                      'can_extend_character_limit', 'allowed_to_extend_character_limit',
+                      'max_character_limit_extension', 'billing_period', 'character_refresh_period',
+                      'has_open_invoices', 'http_error', 'body'):
+              if key in sub:
+                  print(f'{key}: {sub[key]}')
+          end = int(time.time() * 1000)
+          start = end - int(os.environ['DAYS']) * 86400 * 1000
+          for breakdown in ('product_type', 'api_keys', 'voice'):
+              data = get(f'/v1/usage/character-stats?start_unix={start}&end_unix={end}'
+                         f'&breakdown_type={breakdown}&aggregation_interval=day')
+              print(f'\n== by {breakdown}')
+              if 'http_error' in data:
+                  print(data)
+                  continue
+              ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+              days = [datetime.datetime.fromtimestamp(t / 1000, ist).strftime('%d-%b') for t in data.get('time', [])]
+              for name, values in sorted(data.get('usage', {}).items(), key=lambda kv: -sum(kv[1])):
+                  if sum(values) <= 0:
+                      continue
+                  print(f'{str(name)[:40]:<40} total={int(sum(values)):>8}  ' +
+                        ' '.join(f'{d}:{int(v)}' for d, v in zip(days, values) if v))
           PY
 
       - name: Install topic diagnostic dependencies
