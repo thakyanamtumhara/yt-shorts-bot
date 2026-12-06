@@ -25,7 +25,7 @@ ACTIONS = {
     'elevenlabs': ('ElevenLabs credits (ankitgupta780)',
                    'Your cloned voice is stopped everywhere it is used: the daily Short, the AI phone line '
                    '(IndiaMART calls, call-backs, HOLD check calls) and the website voice. '
-                   'Credits: Billing -> Add credits (₹160 = 10,000).',
+                   'Fix: Billing -> Add credits.',
                    'https://elevenlabs.io/app/subscription?manage-subscription=true'),
     'anthropic': ('Top up Claude (Anthropic) credit',
                   'Topics and scripts cannot be written, so no video goes out.',
