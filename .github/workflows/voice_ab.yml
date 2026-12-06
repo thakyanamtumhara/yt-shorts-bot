@@ -1,0 +1,60 @@
+name: Voice A/B clips
+
+# Manual only. Speaks given lines in Ketu's clone with EXACT per-clip settings (model, voice
+# settings incl. clone_strength, seed, language_code) so a settings change can be heard blind
+# before it goes live. One generation per clip, no retries (credits are shared with live calls).
+
+on:
+  workflow_dispatch:
+    inputs:
+      jobs_json:
+        description: 'JSON array of {name, model_id, text, voice_settings?, seed?, language_code?}'
+        required: true
+      voice_id:
+        description: 'Voice id'
+        required: false
+        default: 'cejtKjfE9sHUZ1FnUYEV'
+
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate clips
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          JOBS_JSON: ${{ inputs.jobs_json }}
+          VOICE_ID: ${{ inputs.voice_id }}
+        run: |
+          pip install -q requests
+          python3 - << 'PY'
+          import json, os, re, requests
+          jobs = json.loads(os.environ['JOBS_JSON'])
+          assert isinstance(jobs, list) and 0 < len(jobs) <= 12
+          os.makedirs('clips', exist_ok=True)
+          manifest = []
+          for j in jobs:
+              name = re.sub(r'[^A-Za-z0-9_-]', '', j['name'])[:40]
+              body = {'text': j['text'][:400], 'model_id': j['model_id']}
+              for k in ('voice_settings', 'seed', 'language_code'):
+                  if j.get(k) is not None:
+                      body[k] = j[k]
+              r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{os.environ['VOICE_ID']}",
+                                params={'output_format': 'mp3_44100_64'},
+                                headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY']}, json=body, timeout=120)
+              row = {'name': name, 'status': r.status_code, 'cost': r.headers.get('character-cost'), 'chars': len(body['text'])}
+              if r.status_code == 200:
+                  open(f'clips/{name}.mp3', 'wb').write(r.content)
+                  row['bytes'] = len(r.content)
+              else:
+                  row['error'] = r.text[:300]
+              print(json.dumps(row))
+              manifest.append(row)
+          json.dump(manifest, open('clips/manifest.json', 'w'), indent=1)
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-ab
+          path: clips/
+          retention-days: 1
