@@ -470,5 +470,64 @@
         "impressions": 8
       }
     }
+  },
+  {
+    "pulled": "2026-12-07",
+    "window_28d": "2026-11-06..2026-12-04",
+    "india_28d": {
+      "clicks": 6572,
+      "impressions": 48500,
+      "ctr_pct": 13.55,
+      "avg_position": 7.1
+    },
+    "india_non_brand_28d": {
+      "clicks": 1343,
+      "impressions": 19173,
+      "distinct_queries": 2974
+    },
+    "india_brand_28d": {
+      "clicks": 2936
+    },
+    "dtf_site_28d": {
+      "clicks": 15,
+      "impressions": 303
+    },
+    "watched_queries": {
+      "bulk t shirts": {
+        "position": 7.6,
+        "clicks": 31,
+        "impressions": 197
+      },
+      "plain t shirt wholesale": {
+        "position": 5.4,
+        "clicks": 16,
+        "impressions": 189
+      },
+      "wholesale t shirts": {
+        "position": 6.4,
+        "clicks": 8,
+        "impressions": 308
+      },
+      "tshirt manufacturer": {
+        "position": 7.8,
+        "clicks": 3,
+        "impressions": 260
+      },
+      "320 gsm hoodie": {
+        "position": 7.2,
+        "clicks": 1,
+        "impressions": 582
+      },
+      "t shirt manufacturer in delhi": {
+        "position": 11.3,
+        "clicks": 1,
+        "impressions": 15
+      },
+      "240 gsm t shirt": {
+        "position": 13.8,
+        "clicks": 0,
+        "impressions": 98
+      }
+    }
   }
 ]
