@@ -403,6 +403,10 @@
   "X_b5z6rWKVE": {
    "title": "₹107 Wali T-Shirt Pehen Ke Dekho | 38 (M) Size Fitting, Gala, Back | Non Bio | sale91.com",
    "published": "2026-12-06T11:45:15+00:00"
+  },
+  "I7tCWuzDQmc": {
+   "title": "Non Bio T-Shirt Ab 5 Colours Mein! Pehle Sirf Black Kyun Tha? | ₹107, 10s Mein ₹103 | sale91.com",
+   "published": "2026-12-07T11:45:01+00:00"
   }
  },
  "instagram": {
@@ -1225,6 +1229,10 @@
   "17946470520383062": {
    "permalink": "https://www.instagram.com/reel/Dgmz7xJJGKY/",
    "ts": "2026-12-06T12:05:22+0000"
+  },
+  "18292434850289146": {
+   "permalink": "https://www.instagram.com/reel/DgpYpU-hEET/",
+   "ts": "2026-12-07T12:04:21+0000"
   }
  },
  "facebook": {
@@ -1566,11 +1574,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-08-20T20:04:10+05:30",
-   "alerts": 1,
-   "new": 3
-  },
   {
    "at": "2026-08-21T11:00:18+05:30",
    "alerts": 1,
@@ -2565,8 +2568,13 @@
    "at": "2026-12-06T19:40:49+05:30",
    "alerts": 0,
    "new": 2
+  },
+  {
+   "at": "2026-12-07T22:09:45+05:30",
+   "alerts": 0,
+   "new": 2
   }
  ],
- "last_green_date": "2026-12-06",
- "last_run_ist": "2026-12-06T19:40:49+05:30"
+ "last_green_date": "2026-12-07",
+ "last_run_ist": "2026-12-07T22:09:45+05:30"
 }
