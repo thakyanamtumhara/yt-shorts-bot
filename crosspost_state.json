@@ -1171,5 +1171,22 @@
  "raw20261202nb-s6-wear-v3-facebook": {
   "resolved": true,
   "url": "https://www.facebook.com/reel/1520538099996764/"
+ },
+ "raw20261202nb-s1-closelook-v6-linkedin": {
+  "nudged": true
+ },
+ "raw20261202nb-s4-story-v1-youtube": {
+  "nudged": true
+ },
+ "raw20261202nb-s4-story-v1-instagram": {
+  "resolved": true,
+  "url": "https://www.instagram.com/reel/DgpYpU-hEET/"
+ },
+ "raw20261202nb-s4-story-v1-facebook": {
+  "resolved": true,
+  "url": "https://www.facebook.com/reel/1701143521422678/"
+ },
+ "raw20261202nb-s4-story-v1-x": {
+  "nudged": true
  }
 }
