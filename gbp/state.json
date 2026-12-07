@@ -1,7 +1,7 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-06",
- "old_note": "2026-11-30",
+ "last_upload": "2026-12-07",
+ "old_note": "2026-12-07",
  "seen": {
   "/ph/acidwash-os/1.webp": {
    "at": "2026-11-22",
@@ -190,8 +190,10 @@
    "s": "baseline"
   },
   "/ph/cotton-polo/14.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-07",
+   "id": "CIABIhC4kUh74cSSpeE4xc2i0uhj",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/cotton-polo/15.webp": {
    "at": "2026-11-19",
@@ -254,8 +256,10 @@
    "s": "baseline"
   },
   "/ph/hoodie-320gsm/12.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-07",
+   "id": "CIABIhCMreHo-cx_sXmtF13N9b5M",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-320gsm/13.webp": {
    "at": "2026-11-19",
@@ -876,8 +880,10 @@
    "s": "baseline"
   },
   "/ph/shorts/7.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-07",
+   "id": "CIABIhAsOm4pL7_HIsBCIINWcotz",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/shorts/8.webp": {
    "at": "2026-11-19",
@@ -1078,8 +1084,10 @@
    "s": "baseline"
   },
   "/ph/vid/acidwash-os-navy.mp4": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-07",
+   "id": "CIABIhDt5xhooS7N_0labhJOWD5y",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/vid/acidwash-os-red-v2.mp4": {
    "at": "2026-11-19",
