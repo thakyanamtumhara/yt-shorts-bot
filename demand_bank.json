@@ -1,6 +1,6 @@
 {
 "format": "demand-bank-v1",
-"updated_on": "2026-11-30",
+"updated_on": "2026-12-07",
 "source": "YouTube and Google search suggestions for India (public autocomplete). Not search volume.",
 "queries": [
 {
@@ -28,12 +28,6 @@
 "rank": 0
 },
 {
-"q": "t shirt printing ka business kaise kare",
-"yt": 2,
-"google": 2,
-"rank": 2
-},
-{
 "q": "oversized t shirt size chart",
 "yt": 2,
 "google": 1,
@@ -52,10 +46,22 @@
 "rank": 0
 },
 {
+"q": "t shirt printing business profit margin",
+"yt": 1,
+"google": 2,
+"rank": 0
+},
+{
 "q": "plain t shirt wholesale market in delhi",
 "yt": 1,
 "google": 2,
 "rank": 1
+},
+{
+"q": "t shirt printing ka business kaise kare",
+"yt": 1,
+"google": 2,
+"rank": 2
 },
 {
 "q": "180 gsm t shirt",
@@ -250,12 +256,6 @@
 "rank": 0
 },
 {
-"q": "t shirt printing business profit margin",
-"yt": 1,
-"google": 1,
-"rank": 0
-},
-{
 "q": "t shirt size chart",
 "yt": 1,
 "google": 1,
@@ -436,6 +436,12 @@
 "rank": 3
 },
 {
+"q": "t shirt gsm meaning",
+"yt": 1,
+"google": 1,
+"rank": 3
+},
+{
 "q": "sweatshirt wholesale in delhi",
 "yt": 1,
 "google": 1,
@@ -454,16 +460,22 @@
 "rank": 5
 },
 {
+"q": "hoodie wholesale market in mumbai",
+"yt": 1,
+"google": 1,
+"rank": 5
+},
+{
 "q": "oversized t shirt wholesale bangalore",
 "yt": 1,
 "google": 1,
 "rank": 5
 },
 {
-"q": "t shirt gsm meaning",
+"q": "dtf sticker for blouse",
 "yt": 1,
 "google": 1,
-"rank": 6
+"rank": 9
 },
 {
 "q": "t shirt ka business kaise shuru kare",
@@ -694,12 +706,6 @@
 "rank": 1
 },
 {
-"q": "dtf print kaise karen",
-"yt": 1,
-"google": 0,
-"rank": 1
-},
-{
 "q": "dtf print price per meter",
 "yt": 0,
 "google": 1,
@@ -748,6 +754,12 @@
 "rank": 1
 },
 {
+"q": "normal printer se dtf print kaise kare",
+"yt": 1,
+"google": 0,
+"rank": 1
+},
+{
 "q": "oversized t shirt men 240 gsm",
 "yt": 0,
 "google": 1,
@@ -763,6 +775,12 @@
 "q": "oversized t shirt wholesale kolkata",
 "yt": 1,
 "google": 0,
+"rank": 1
+},
+{
+"q": "oversized t shirt wholesale price",
+"yt": 0,
+"google": 1,
 "rank": 1
 },
 {
@@ -868,7 +886,7 @@
 "rank": 1
 },
 {
-"q": "t- shirt ka business kaise shuru karen",
+"q": "t- shirt printing business kaise shuru karen",
 "yt": 1,
 "google": 0,
 "rank": 1
@@ -895,12 +913,6 @@
 "q": "180 gsm cotton t shirts",
 "yt": 1,
 "google": 0,
-"rank": 2
-},
-{
-"q": "180 gsm t shirt price",
-"yt": 0,
-"google": 1,
 "rank": 2
 },
 {
@@ -940,12 +952,6 @@
 "rank": 2
 },
 {
-"q": "apna clothing brand kaise start kare",
-"yt": 1,
-"google": 0,
-"rank": 2
-},
-{
 "q": "black zipper hoodie wholesale",
 "yt": 0,
 "google": 1,
@@ -965,6 +971,12 @@
 },
 {
 "q": "drop shoulder t shirt wholesale kolkata",
+"yt": 1,
+"google": 0,
+"rank": 2
+},
+{
+"q": "dtf print kaise remove kare",
 "yt": 1,
 "google": 0,
 "rank": 2
@@ -1012,19 +1024,13 @@
 "rank": 2
 },
 {
-"q": "normal printer se dtf print kaise kare",
+"q": "online clothing brand kaise start kare",
 "yt": 1,
 "google": 0,
 "rank": 2
 },
 {
-"q": "oversized t shirt size chart in cm",
-"yt": 0,
-"google": 1,
-"rank": 2
-},
-{
-"q": "oversized t shirt wholesale price",
+"q": "oversized t shirt size chart for female",
 "yt": 0,
 "google": 1,
 "rank": 2
@@ -1126,7 +1132,7 @@
 "rank": 2
 },
 {
-"q": "t- shirt printing business kaise shuru karen",
+"q": "t- shirt ka business kaise shuru karen",
 "yt": 1,
 "google": 0,
 "rank": 2
@@ -1141,6 +1147,12 @@
 "q": "180 gsm cotton t shirts wholesale",
 "yt": 1,
 "google": 0,
+"rank": 3
+},
+{
+"q": "180 gsm t shirt is good",
+"yt": 0,
+"google": 1,
 "rank": 3
 },
 {
@@ -1210,27 +1222,33 @@
 "rank": 3
 },
 {
-"q": "dtf print kaise remove kare",
-"yt": 1,
-"google": 0,
-"rank": 3
-},
-{
-"q": "dtf printer vs screen printing",
-"yt": 1,
-"google": 0,
-"rank": 3
-},
-{
 "q": "dtf sticker price",
 "yt": 1,
 "google": 0,
 "rank": 3
 },
 {
-"q": "hoodie gsm meaning",
+"q": "dtf sticker print kaise kare",
+"yt": 1,
+"google": 0,
+"rank": 3
+},
+{
+"q": "dtg vs dtf vs screen printing",
+"yt": 1,
+"google": 0,
+"rank": 3
+},
+{
+"q": "hoodie gsm 500",
 "yt": 0,
 "google": 1,
+"rank": 3
+},
+{
+"q": "khud ka clothing brand kaise start kare",
+"yt": 1,
+"google": 0,
 "rank": 3
 },
 {
@@ -1240,13 +1258,7 @@
 "rank": 3
 },
 {
-"q": "online clothing brand kaise start kare",
-"yt": 1,
-"google": 0,
-"rank": 3
-},
-{
-"q": "oversized t shirt size chart for female",
+"q": "oversized t shirt size chart unisex",
 "yt": 0,
 "google": 1,
 "rank": 3
@@ -1258,7 +1270,7 @@
 "rank": 3
 },
 {
-"q": "plain t shirt wholesale in surat",
+"q": "plain t shirt wholesale for printing",
 "yt": 0,
 "google": 1,
 "rank": 3
@@ -1324,12 +1336,6 @@
 "rank": 3
 },
 {
-"q": "t shirt gsm chart",
-"yt": 0,
-"google": 1,
-"rank": 3
-},
-{
 "q": "t shirt gsm comparison",
 "yt": 1,
 "google": 0,
@@ -1372,7 +1378,13 @@
 "rank": 3
 },
 {
-"q": "180 gsm t shirt is good",
+"q": "180 gsm cotton t shirt quality",
+"yt": 1,
+"google": 0,
+"rank": 4
+},
+{
+"q": "180 gsm t shirt meaning",
 "yt": 0,
 "google": 1,
 "rank": 4
@@ -1384,7 +1396,7 @@
 "rank": 4
 },
 {
-"q": "240 gsm t shirt price",
+"q": "240 gsm t shirt is good or bad",
 "yt": 0,
 "google": 1,
 "rank": 4
@@ -1456,27 +1468,27 @@
 "rank": 4
 },
 {
-"q": "dtf sticker print kaise kare",
-"yt": 1,
-"google": 0,
-"rank": 4
-},
-{
 "q": "dtf vs screen printing vs sublimation",
 "yt": 0,
 "google": 1,
 "rank": 4
 },
 {
-"q": "dtg vs dtf vs screen printing",
+"q": "dtf vs sublimation vs screen printing",
 "yt": 1,
 "google": 0,
 "rank": 4
 },
 {
-"q": "hoodie gsm chart",
+"q": "hoodie gsm meaning",
 "yt": 0,
 "google": 1,
+"rank": 4
+},
+{
+"q": "iron se dtf print kaise kare",
+"yt": 1,
+"google": 0,
 "rank": 4
 },
 {
@@ -1501,12 +1513,6 @@
 "q": "plain t shirt printing business",
 "yt": 1,
 "google": 0,
-"rank": 4
-},
-{
-"q": "plain t shirt wholesale for printing",
-"yt": 0,
-"google": 1,
 "rank": 4
 },
 {
@@ -1570,6 +1576,12 @@
 "rank": 4
 },
 {
+"q": "t shirt ka brand kaise banaye",
+"yt": 1,
+"google": 0,
+"rank": 4
+},
+{
 "q": "t shirt printing business is profitable",
 "yt": 0,
 "google": 1,
@@ -1600,12 +1612,6 @@
 "rank": 4
 },
 {
-"q": "t- shirt printing business kaise kare",
-"yt": 1,
-"google": 0,
-"rank": 4
-},
-{
 "q": "t-shirt ka business kaise start karen",
 "yt": 1,
 "google": 0,
@@ -1613,6 +1619,12 @@
 },
 {
 "q": "t-shirt lot ka maal mumbai",
+"yt": 1,
+"google": 0,
+"rank": 4
+},
+{
+"q": "t-shirt printing ka business kaise start kare",
 "yt": 1,
 "google": 0,
 "rank": 4
@@ -1630,13 +1642,19 @@
 "rank": 5
 },
 {
+"q": "180 gsm vs 200 gsm t shirt",
+"yt": 1,
+"google": 0,
+"rank": 5
+},
+{
 "q": "210 gsm t shirt price",
 "yt": 0,
 "google": 1,
 "rank": 5
 },
 {
-"q": "240 gsm t shirt oversized",
+"q": "240 gsm t shirt price",
 "yt": 0,
 "google": 1,
 "rank": 5
@@ -1657,6 +1675,12 @@
 "q": "acid wash oversized t shirt wholesale",
 "yt": 1,
 "google": 0,
+"rank": 5
+},
+{
+"q": "cotton t shirt wholesaler",
+"yt": 0,
+"google": 1,
 "rank": 5
 },
 {
@@ -1684,27 +1708,9 @@
 "rank": 5
 },
 {
-"q": "dtf vs sublimation vs screen printing",
-"yt": 1,
-"google": 0,
-"rank": 5
-},
-{
-"q": "hoodie gsm 500",
+"q": "hoodie gsm chart",
 "yt": 0,
 "google": 1,
-"rank": 5
-},
-{
-"q": "hoodie wholesale market in mumbai",
-"yt": 1,
-"google": 0,
-"rank": 5
-},
-{
-"q": "iron se dtf print kaise kare",
-"yt": 1,
-"google": 0,
 "rank": 5
 },
 {
@@ -1744,7 +1750,7 @@
 "rank": 5
 },
 {
-"q": "plain t shirt wholesale in pune",
+"q": "plain t shirt wholesale market",
 "yt": 0,
 "google": 1,
 "rank": 5
@@ -1757,12 +1763,6 @@
 },
 {
 "q": "polo t shirt wholesaler",
-"yt": 0,
-"google": 1,
-"rank": 5
-},
-{
-"q": "print on demand india thane",
 "yt": 0,
 "google": 1,
 "rank": 5
@@ -1792,7 +1792,7 @@
 "rank": 5
 },
 {
-"q": "t shirt gsm best",
+"q": "t shirt gsm chart",
 "yt": 0,
 "google": 1,
 "rank": 5
@@ -1828,19 +1828,25 @@
 "rank": 5
 },
 {
-"q": "t shirt wholesale market in delhi",
-"yt": 0,
-"google": 1,
-"rank": 5
-},
-{
 "q": "t shirt wholesale mumbai",
 "yt": 1,
 "google": 0,
 "rank": 5
 },
 {
-"q": "t- shirt ka business karna hai",
+"q": "t shirt wholesale tirupur",
+"yt": 0,
+"google": 1,
+"rank": 5
+},
+{
+"q": "t- shirt ka business kaise kholen",
+"yt": 1,
+"google": 0,
+"rank": 5
+},
+{
+"q": "t- shirt printing business kaise kare",
 "yt": 1,
 "google": 0,
 "rank": 5
@@ -1852,7 +1858,7 @@
 "rank": 5
 },
 {
-"q": "180 gsm t shirt meaning",
+"q": "180 gsm t shirt price",
 "yt": 0,
 "google": 1,
 "rank": 6
@@ -1864,15 +1870,15 @@
 "rank": 6
 },
 {
-"q": "240 gsm t shirt tirupur",
-"yt": 1,
-"google": 0,
+"q": "240 gsm t shirt oversized",
+"yt": 0,
+"google": 1,
 "rank": 6
 },
 {
-"q": "240 gsm t shirt wholesale price",
-"yt": 0,
-"google": 1,
+"q": "240 gsm t shirt tirupur",
+"yt": 1,
+"google": 0,
 "rank": 6
 },
 {
@@ -1891,12 +1897,6 @@
 "q": "cotton candy t shirt wholesale",
 "yt": 1,
 "google": 0,
-"rank": 6
-},
-{
-"q": "cotton t shirt wholesaler",
-"yt": 0,
-"google": 1,
 "rank": 6
 },
 {
@@ -1948,7 +1948,7 @@
 "rank": 6
 },
 {
-"q": "oversized t shirt size chart unisex",
+"q": "oversized t shirt size chart in cm",
 "yt": 0,
 "google": 1,
 "rank": 6
@@ -1963,6 +1963,12 @@
 "q": "polo t shirt wholesale ludhiana",
 "yt": 1,
 "google": 0,
+"rank": 6
+},
+{
+"q": "print on demand india thane",
+"yt": 0,
+"google": 1,
 "rank": 6
 },
 {
@@ -1990,7 +1996,13 @@
 "rank": 6
 },
 {
-"q": "t shirt printing business in hindi",
+"q": "t shirt gsm best",
+"yt": 0,
+"google": 1,
+"rank": 6
+},
+{
+"q": "t shirt printing business name ideas",
 "yt": 0,
 "google": 1,
 "rank": 6
@@ -2020,13 +2032,13 @@
 "rank": 6
 },
 {
-"q": "t shirt wholesale tirupur",
+"q": "t shirt wholesale market in delhi",
 "yt": 0,
 "google": 1,
 "rank": 6
 },
 {
-"q": "t- shirt ka business kaisa hai",
+"q": "t- shirt ka business karna hai",
 "yt": 1,
 "google": 0,
 "rank": 6
@@ -2068,7 +2080,7 @@
 "rank": 7
 },
 {
-"q": "240 gsm t shirt full sleeve",
+"q": "240 gsm t shirt wholesale price",
 "yt": 0,
 "google": 1,
 "rank": 7
@@ -2128,12 +2140,6 @@
 "rank": 7
 },
 {
-"q": "hoodie wholesale vendors",
-"yt": 0,
-"google": 1,
-"rank": 7
-},
-{
 "q": "kids oversized t shirt wholesale",
 "yt": 0,
 "google": 1,
@@ -2170,6 +2176,12 @@
 "rank": 7
 },
 {
+"q": "plain t shirt wholesale in surat",
+"yt": 0,
+"google": 1,
+"rank": 7
+},
+{
 "q": "plain white t shirt for printing wholesale",
 "yt": 0,
 "google": 1,
@@ -2182,7 +2194,7 @@
 "rank": 7
 },
 {
-"q": "print on demand dropshipping india",
+"q": "print on demand shopify india",
 "yt": 1,
 "google": 0,
 "rank": 7
@@ -2224,7 +2236,7 @@
 "rank": 7
 },
 {
-"q": "t shirt printing business name ideas",
+"q": "t shirt printing business start up cost in india",
 "yt": 0,
 "google": 1,
 "rank": 7
@@ -2242,19 +2254,13 @@
 "rank": 7
 },
 {
-"q": "t shirt wholesale price",
-"yt": 0,
-"google": 1,
-"rank": 7
-},
-{
-"q": "t- shirt ka business kahan se karen",
+"q": "t- shirt ka business kaisa hai",
 "yt": 1,
 "google": 0,
 "rank": 7
 },
 {
-"q": "180 gsm t shirt meaning in hindi",
+"q": "180 gsm t shirt thickness",
 "yt": 0,
 "google": 1,
 "rank": 8
@@ -2284,6 +2290,12 @@
 "rank": 8
 },
 {
+"q": "best t shirt gsm",
+"yt": 1,
+"google": 0,
+"rank": 8
+},
+{
 "q": "drop shoulder t shirt bulk",
 "yt": 0,
 "google": 1,
@@ -2308,7 +2320,7 @@
 "rank": 8
 },
 {
-"q": "dtf vs screen printing vs embroidery",
+"q": "dtf vs screen printing transfers",
 "yt": 0,
 "google": 1,
 "rank": 8
@@ -2329,6 +2341,12 @@
 "q": "hoodie wholesale mumbai",
 "yt": 1,
 "google": 0,
+"rank": 8
+},
+{
+"q": "hoodie wholesale vendors",
+"yt": 0,
+"google": 1,
 "rank": 8
 },
 {
@@ -2368,12 +2386,6 @@
 "rank": 8
 },
 {
-"q": "plain t shirt wholesale market",
-"yt": 0,
-"google": 1,
-"rank": 8
-},
-{
 "q": "plain white t shirt wholesale price",
 "yt": 0,
 "google": 1,
@@ -2386,7 +2398,7 @@
 "rank": 8
 },
 {
-"q": "print on demand shopify india",
+"q": "print on demand tshirt business india",
 "yt": 1,
 "google": 0,
 "rank": 8
@@ -2395,12 +2407,6 @@
 "q": "sublimation t shirts wholesale australia",
 "yt": 0,
 "google": 1,
-"rank": 8
-},
-{
-"q": "t shirt 220 gsm",
-"yt": 1,
-"google": 0,
 "rank": 8
 },
 {
@@ -2417,12 +2423,6 @@
 },
 {
 "q": "t shirt gsm 250",
-"yt": 0,
-"google": 1,
-"rank": 8
-},
-{
-"q": "t shirt printing business monthly income",
 "yt": 0,
 "google": 1,
 "rank": 8
@@ -2452,6 +2452,12 @@
 "rank": 8
 },
 {
+"q": "t- shirt ka business kahan se karen",
+"yt": 1,
+"google": 0,
+"rank": 8
+},
+{
 "q": "tirupur cotton t shirt wholesale market",
 "yt": 1,
 "google": 0,
@@ -2470,7 +2476,7 @@
 "rank": 9
 },
 {
-"q": "180 gsm t shirt thickness",
+"q": "180 gsm t shirt fabric price",
 "yt": 0,
 "google": 1,
 "rank": 9
@@ -2485,6 +2491,12 @@
 "q": "240 gsm plain t shirt wholesale",
 "yt": 1,
 "google": 0,
+"rank": 9
+},
+{
+"q": "240 gsm t shirt full sleeve",
+"yt": 0,
+"google": 1,
 "rank": 9
 },
 {
@@ -2524,21 +2536,15 @@
 "rank": 9
 },
 {
-"q": "dtf sticker for blouse",
+"q": "dtf vs screen printing vs embroidery",
+"yt": 0,
+"google": 1,
+"rank": 9
+},
+{
+"q": "hoodie 280 gsm",
 "yt": 1,
 "google": 0,
-"rank": 9
-},
-{
-"q": "dtf sticker for t shirt",
-"yt": 0,
-"google": 1,
-"rank": 9
-},
-{
-"q": "dtf vs screen printing transfers",
-"yt": 0,
-"google": 1,
 "rank": 9
 },
 {
@@ -2548,9 +2554,21 @@
 "rank": 9
 },
 {
+"q": "international print on demand from india",
+"yt": 1,
+"google": 0,
+"rank": 9
+},
+{
 "q": "kids white t shirt wholesale",
 "yt": 0,
 "google": 1,
+"rank": 9
+},
+{
+"q": "ludhiana sweatshirt wholesale market",
+"yt": 1,
+"google": 0,
 "rank": 9
 },
 {
@@ -2578,21 +2596,9 @@
 "rank": 9
 },
 {
-"q": "print on demand tshirt business india",
-"yt": 1,
-"google": 0,
-"rank": 9
-},
-{
 "q": "sublimation t shirt bulk",
 "yt": 0,
 "google": 1,
-"rank": 9
-},
-{
-"q": "sweatshirt hoodie wholesale market",
-"yt": 1,
-"google": 0,
 "rank": 9
 },
 {
@@ -2602,7 +2608,7 @@
 "rank": 9
 },
 {
-"q": "t shirt 240 gsm",
+"q": "t shirt 220 gsm",
 "yt": 1,
 "google": 0,
 "rank": 9
