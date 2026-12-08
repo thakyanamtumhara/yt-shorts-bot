@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261207bk3",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-08T14:09:57.048Z",
+  "videos": [
+    {
+      "id": "k3-limited-v3",
+      "version": "1",
+      "sha256": "61f0c9ef2fad4c0b9379991a6b7ccadd79c4de13d9d3e735abe4f964973e6354",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
