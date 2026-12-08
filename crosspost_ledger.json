@@ -5441,6 +5441,20 @@
    "booking_status": "accepted",
    "note": "Vizard accepted (code 2000); not proof of publication. Confirm after due time.",
    "url": "https://x.com/sale91_com"
+  },
+  {
+   "id": "raw20261207b-k-full-v2-youtube",
+   "label": "Raw 7-Dec kf: Full video: Kids Hoodie ₹200 — YouTube MAIN",
+   "platform": "youtube",
+   "rail": "api-scheduled",
+   "due_ist": "2026-12-12 19:00",
+   "verify": "manual",
+   "video_sha256": "b9c317848dc1658531e1517322380ead8fbc95b833181d0b24dacff796ad76a1",
+   "approved_version": "k-full-v2",
+   "native_ai": false,
+   "video_id": "YgINGP1EnyI",
+   "url": "https://youtu.be/YgINGP1EnyI",
+   "note": "MAIN owner API: private + exact publishAt read back at booking (Ketu ticked the exact file on the review page). Confirm public after due time."
   }
  ]
 }
