@@ -1,0 +1,14 @@
+{
+  "batch_id": "women20261208w1",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-08T09:19:06.214Z",
+  "videos": [
+    {
+      "id": "w1-launch-v1",
+      "version": "1",
+      "sha256": "1a35043fb9f8d6c4133ffd3628ba1b9bcbf6a6f39fe0ef1a7ab430360d8ec2d7",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
