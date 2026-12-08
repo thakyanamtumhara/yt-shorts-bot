@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261207ba1",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-08T16:26:10.803Z",
+  "videos": [
+    {
+      "id": "a1-real-vs-powder-v5",
+      "version": "1",
+      "sha256": "f2698c1aa921330375f5e8732430ebfb1a034189a2e3e9e594a21d45ced75074",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
