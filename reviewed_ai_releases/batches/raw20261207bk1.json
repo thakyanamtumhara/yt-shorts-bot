@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261207bk1",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-08T14:06:25.149Z",
+  "videos": [
+    {
+      "id": "k1-sizes-v2",
+      "version": "1",
+      "sha256": "ede1ec5476e05a78c1ec8006bb07e6f0b41b452bf334fcd97168223e06849c6a",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
