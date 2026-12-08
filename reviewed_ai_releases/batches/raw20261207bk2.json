@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261207bk2",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-08T14:06:30.099Z",
+  "videos": [
+    {
+      "id": "k2-closelook-v2",
+      "version": "1",
+      "sha256": "6658ae6fd44d2363e5b6c16f824135c63e4cf2dc9e0cc83ec9109bb906855263",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
