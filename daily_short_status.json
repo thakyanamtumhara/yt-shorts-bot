@@ -140,6 +140,13 @@
    "reason": "the final AI review refused the video",
    "detail": "AnswerHold: review: rejected by the final look; nothing was published",
    "run": "47785640088"
+  },
+  {
+   "date": "2026-12-08",
+   "published": true,
+   "reason": "",
+   "detail": "",
+   "run": "48024993848"
   }
  ]
 }

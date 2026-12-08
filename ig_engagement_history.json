@@ -2961,7 +2961,7 @@
     "title": "T shirt printing ka business kaise kare? Plain T-shirt, DTF print, khud press",
     "topic": "T Shirt Printing Ka Business Kaise Kare: Plain T-Shirt + DTF Print Se Shuru",
     "published_at": "2026-12-01T14:48:06.748398+05:30",
-    "checked": false,
+    "checked": true,
     "bot_youtube_id": "7IAvMZcohKE",
     "workflow_run_id": "46612229778",
     "source_repository": "thakyanamtumhara/yt-shorts-bot",
@@ -2975,7 +2975,16 @@
       "container_id": "18356633611266060",
       "verification": "create_accepted_native_label_unverified"
     },
-    "ig_api": "v24.0"
+    "ig_api": "v24.0",
+    "checked_at": "2026-12-08T14:36:42.008685+05:30",
+    "hours_since_publish": 167.8,
+    "views": 1024,
+    "reach": 855,
+    "likes": 12,
+    "comments": 1,
+    "shares": 9,
+    "saves": 14,
+    "avg_watch_time_ms": 9654
   },
   {
     "media_id": "17932352814185746",
@@ -3011,7 +3020,7 @@
     "title": "Polo wholesale ₹187 ya ₹249? Cotton Polo aur Premium Polo ka aaj ka website rate",
     "topic": "Polo T Shirt Wholesale: Cotton Polo ₹187, Premium Polo ₹249 Website Rate (10+ Piece)",
     "published_at": "2026-12-03T14:41:15.941169+05:30",
-    "checked": false,
+    "checked": true,
     "bot_youtube_id": "w_UTw5Kbjbw",
     "workflow_run_id": "47071775300",
     "source_repository": "thakyanamtumhara/yt-shorts-bot",
@@ -3025,14 +3034,23 @@
       "container_id": "18356858497266060",
       "verification": "create_accepted_native_label_unverified"
     },
-    "ig_api": "v24.0"
+    "ig_api": "v24.0",
+    "checked_at": "2026-12-08T14:36:42.008685+05:30",
+    "hours_since_publish": 119.9,
+    "views": 1338,
+    "reach": 1122,
+    "likes": 8,
+    "comments": 1,
+    "shares": 8,
+    "saves": 10,
+    "avg_watch_time_ms": 9667
   },
   {
     "media_id": "18103361717208134",
     "title": "Delhi mein plain T-shirt wholesale market? Seedha godown se lo, 1 piece sample se",
     "topic": "Plain T Shirt Wholesale Market in Delhi: Godown Ready Stock, 1 Piece Se Order",
     "published_at": "2026-12-04T14:40:29.876130+05:30",
-    "checked": false,
+    "checked": true,
     "bot_youtube_id": "plUNb8r56dc",
     "workflow_run_id": "47302505471",
     "source_repository": "thakyanamtumhara/yt-shorts-bot",
@@ -3045,14 +3063,23 @@
       "container_id": "18356962918266060",
       "verification": "create_accepted_native_label_unverified"
     },
-    "ig_api": "v24.0"
+    "ig_api": "v24.0",
+    "checked_at": "2026-12-08T14:36:42.008685+05:30",
+    "hours_since_publish": 95.9,
+    "views": 2290,
+    "reach": 1758,
+    "likes": 24,
+    "comments": 3,
+    "shares": 17,
+    "saves": 23,
+    "avg_watch_time_ms": 9041
   },
   {
     "media_id": "18092278829271356",
     "title": "Acid wash T-shirt wholesale rate? 240 GSM oversized ₹250 aaj ka rate, 10+ piece",
     "topic": "Acid Wash T Shirt Wholesale: 240 GSM Oversized ₹250 Website Rate (10+ Piece)",
     "published_at": "2026-12-05T14:39:22.880789+05:30",
-    "checked": false,
+    "checked": true,
     "bot_youtube_id": "6ck6ioPXOH4",
     "workflow_run_id": "47501960506",
     "source_repository": "thakyanamtumhara/yt-shorts-bot",
@@ -3063,6 +3090,36 @@
     "ai_disclosure": {
       "requested": true,
       "container_id": "18357062971266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0",
+    "checked_at": "2026-12-08T14:36:42.008685+05:30",
+    "hours_since_publish": 72.0,
+    "views": 1770,
+    "reach": 1424,
+    "likes": 26,
+    "comments": 3,
+    "shares": 12,
+    "saves": 14,
+    "avg_watch_time_ms": 10369
+  },
+  {
+    "media_id": "18166676824497925",
+    "title": "DTF print price kitna hai? ₹130 per metre website rate, 22.8 inch sheet, GST alag",
+    "topic": "DTF Print Price: ₹130 Per Metre Website Rate, 22.8 Inch Sheet (+18% GST)",
+    "published_at": "2026-12-08T14:39:11.938428+05:30",
+    "checked": false,
+    "bot_youtube_id": "MmlvrTaX-oM",
+    "workflow_run_id": "48024993848",
+    "source_repository": "thakyanamtumhara/yt-shorts-bot",
+    "cover_text": "DTF PRINT Price per metre kitna?",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "trial": true,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18357401344266060",
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"

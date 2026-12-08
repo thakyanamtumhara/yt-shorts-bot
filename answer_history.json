@@ -277,6 +277,41 @@
     "screen/order_from_one_piece",
     "acidwash-os/acidwash-os-red-v2.mp4"
    ]
+  },
+  {
+   "date": "2026-12-08",
+   "search_phrase": "dtf print price",
+   "intent_key": "dtf_print_price_per_metre",
+   "title": "DTF Print Price: ₹130 Per Metre Website Rate, 22.8 Inch Sheet (+18% GST)",
+   "fact_ids": [
+    "dtf_rate",
+    "dtf_how_it_works",
+    "dtf_wash_life",
+    "plain_garments_only"
+   ],
+   "also_matches": [
+    "dtf print price per meter",
+    "dtf print price in india",
+    "dtf printing",
+    "dtf sticker"
+   ],
+   "screens": [
+    "dtf_page"
+   ],
+   "youtube": "MmlvrTaX-oM",
+   "instagram": "18166676824497925",
+   "facebook": "1485501733559017",
+   "telegram": true,
+   "seconds": 35.98,
+   "pictures": [
+    "true-bio-rneck/true-bio-rneck-white.mp4",
+    "screen/dtf_page",
+    "oversize-240gsm/oversize-240gsm-royalblue-navy.mp4",
+    "screen/dtf_page",
+    "bio-rneck/bio-rneck-white.mp4",
+    "oversize-240gsm/oversize-240gsm-charcoal.mp4",
+    "true-bio-rneck/true-bio-vs-bio-rneck-white.mp4"
+   ]
   }
  ],
  "refused": [

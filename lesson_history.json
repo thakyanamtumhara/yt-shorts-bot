@@ -306,5 +306,19 @@
     "buyer_decision": "Aapke customer sabse zyada kaunsa size mangte hain?",
     "video_id": "6ck6ioPXOH4",
     "published_on": "2026-12-05"
+  },
+  {
+    "topic": "DTF Print Price: ₹130 Per Metre Website Rate, 22.8 Inch Sheet (+18% GST)",
+    "intent_key": "dtf_print_price_per_metre",
+    "fact_ids": [
+      "dtf_rate",
+      "dtf_how_it_works",
+      "dtf_wash_life",
+      "plain_garments_only"
+    ],
+    "lesson": "DTF print price kitna hai, website pe aaj ka rate ₹130 per metre? Haan, ₹130 ek metre ka hai, sheet 22.8 inch chaudi hoti hai. Is rate pe 18% GST aur delivery alag se lagti hai. Aap design PNG ya PDF mein upload karo, payment se pehle price dikhta hai. Print film roll mein aata hai, heat press aapko khud karna hai. Print kareeb 100 wash chalta hai, pehle 1 metre sample try karo. Aap abhi T-shirt pe kaunsa print karte ho, DTF ya screen?",
+    "buyer_decision": "Aap abhi T-shirt pe kaunsa print karte ho, DTF ya screen?",
+    "video_id": "MmlvrTaX-oM",
+    "published_on": "2026-12-08"
   }
 ]
