@@ -5720,6 +5720,20 @@
    "booking_status": "accepted",
    "note": "Vizard accepted (code 2000); not proof of publication. Confirm after due time.",
    "url": "https://x.com/sale91_com"
+  },
+  {
+   "id": "raw20261207b-a-full-v5-youtube",
+   "label": "Raw 7-Dec af: Full video: Premium acid wash preview — YouTube MAIN",
+   "platform": "youtube",
+   "rail": "api-scheduled",
+   "due_ist": "2027-01-30 19:00",
+   "verify": "manual",
+   "video_sha256": "a47776a6a26465cfd209453c58039ce8b2039ec7c31fedefccffb979a6248c87",
+   "approved_version": "a-full-v5",
+   "native_ai": false,
+   "video_id": "NDLwI45tOrQ",
+   "url": "https://youtu.be/NDLwI45tOrQ",
+   "note": "MAIN owner API: private + exact publishAt read back at booking (Ketu ticked the exact file on the review page). Confirm public after due time."
   }
  ]
 }
