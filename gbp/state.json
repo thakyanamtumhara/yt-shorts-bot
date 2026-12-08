@@ -1234,6 +1234,10 @@
    "s": "uploaded",
    "src": "new"
   },
+  "/ph/vid/women-rneck-4-colours-180gsm.mp4": {
+   "at": "2026-12-08",
+   "s": "skipped: same clip as /ph/vid/women-rneck-4-colours.mp4 (already uploaded), only 180 GSM added to the label"
+  },
   "/ph/vid/women-rneck-4-colours.mp4": {
    "at": "2026-12-08",
    "id": "CIABIhBVr5ltkim4BLZ_WNlsUB6Z",
