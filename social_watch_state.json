@@ -407,6 +407,10 @@
   "I7tCWuzDQmc": {
    "title": "Non Bio T-Shirt Ab 5 Colours Mein! Pehle Sirf Black Kyun Tha? | ₹107, 10s Mein ₹103 | sale91.com",
    "published": "2026-12-07T11:45:01+00:00"
+  },
+  "3c23ZYDWzsk": {
+   "title": "Amazon Pe ₹400-500 Wali Plain T-Shirt, Yahan ₹107? | Print Karke ₹1000 | sale91.com",
+   "published": "2026-12-08T11:45:16+00:00"
   }
  },
  "instagram": {
@@ -1233,6 +1237,14 @@
   "18292434850289146": {
    "permalink": "https://www.instagram.com/reel/DgpYpU-hEET/",
    "ts": "2026-12-07T12:04:21+0000"
+  },
+  "18122305520080273": {
+   "permalink": "https://www.instagram.com/reel/Dgr9dgZgJOa/",
+   "ts": "2026-12-08T12:04:17+0000"
+  },
+  "18166676824497925": {
+   "permalink": "https://www.instagram.com/reel/DgrpX2JxNlj/",
+   "ts": "2026-12-08T09:09:00+0000"
   }
  },
  "facebook": {
@@ -1574,11 +1586,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-08-21T11:00:18+05:30",
-   "alerts": 1,
-   "new": 0
-  },
   {
    "at": "2026-08-21T20:02:55+05:30",
    "alerts": 1,
@@ -2573,8 +2580,13 @@
    "at": "2026-12-07T22:09:45+05:30",
    "alerts": 0,
    "new": 2
+  },
+  {
+   "at": "2026-12-08T21:42:47+05:30",
+   "alerts": 0,
+   "new": 3
   }
  ],
- "last_green_date": "2026-12-07",
- "last_run_ist": "2026-12-07T22:09:45+05:30"
+ "last_green_date": "2026-12-08",
+ "last_run_ist": "2026-12-08T21:42:47+05:30"
 }
