@@ -1,0 +1,28 @@
+{
+ "job": "raw20261207b-k-full-v2-fb",
+ "video_id": "2448315395574766",
+ "publish_at_ist": "2026-12-12 20:00",
+ "scheduled_at_utc": "2026-12-08T14:45:34+00:00",
+ "read_back": {
+  "id": "2448315395574766",
+  "title": "Kids Hoodie ₹200 Close Look: Sizes 3-4 Se 11-12 Saal, Topi, Rib | Limited Stock | sale91.com",
+  "published": false,
+  "scheduled_publish_time": "2026-12-12T14:30:00+0000",
+  "status": {
+   "video_status": "ready",
+   "uploading_phase": {
+    "status": "complete"
+   },
+   "processing_phase": {
+    "status": "complete"
+   },
+   "publishing_phase": {
+    "status": "complete",
+    "publish_status": "scheduled",
+    "publish_time": "2026-12-12T14:30:00+0000"
+   }
+  },
+  "permalink_url": "/reel/2448315395574766/",
+  "length": 288.821
+ }
+}
