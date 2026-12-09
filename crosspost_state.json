@@ -1205,5 +1205,36 @@
  },
  "raw20261202nb-s3-market-v11-x": {
   "nudged": true
+ },
+ "raw20261202nb-s4-story-v1-linkedin": {
+  "nudged": true
+ },
+ "raw20261202nb-s5-colours-v1-youtube": {
+  "nudged": true
+ },
+ "raw20261202nb-s5-colours-v1-instagram": {
+  "resolved": true,
+  "url": "https://www.instagram.com/reel/DguiP0IhtG1/"
+ },
+ "raw20261202nb-s5-colours-v1-facebook": {
+  "resolved": true,
+  "url": "https://www.facebook.com/reel/1834971707549998/"
+ },
+ "raw20261202nb-s5-colours-v1-x": {
+  "nudged": true
+ },
+ "women20261208-w1-launch-v1-youtube": {
+  "nudged": true
+ },
+ "women20261208-w1-launch-v1-instagram": {
+  "resolved": true,
+  "url": "https://www.instagram.com/reel/Dgt9knsBSlb/"
+ },
+ "women20261208-w1-launch-v1-facebook": {
+  "resolved": true,
+  "url": "https://www.facebook.com/reel/1019044883973745/"
+ },
+ "women20261208-w1-launch-v1-x": {
+  "nudged": true
  }
 }
