@@ -3123,5 +3123,25 @@
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"
+  },
+  {
+    "media_id": "18181229836453099",
+    "title": "Sublimation T-shirt wholesale mein kitne ki? 200 GSM ₹120 aaj ka rate, 10+ piece",
+    "topic": "Sublimation T Shirt Wholesale: 200 GSM ₹120, ₹125 Website Rate (10+ Piece)",
+    "published_at": "2026-12-09T14:39:38.173292+05:30",
+    "checked": false,
+    "bot_youtube_id": "IYQuCZEz27E",
+    "workflow_run_id": "48266323441",
+    "source_repository": "thakyanamtumhara/yt-shorts-bot",
+    "cover_text": "SUBLIMATION T-SHIRT Wholesale rate kitna hai?",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18357521245266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
   }
 ]

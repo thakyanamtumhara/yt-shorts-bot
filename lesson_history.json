@@ -320,5 +320,19 @@
     "buyer_decision": "Aap abhi T-shirt pe kaunsa print karte ho, DTF ya screen?",
     "video_id": "MmlvrTaX-oM",
     "published_on": "2026-12-08"
+  },
+  {
+    "topic": "Sublimation T Shirt Wholesale: 200 GSM ₹120, ₹125 Website Rate (10+ Piece)",
+    "intent_key": "sublimation_tshirt_200gsm_wholesale_price",
+    "fact_ids": [
+      "rate_sublimation_tshirt",
+      "order_from_one_piece",
+      "made_tiruppur_stock_delhi",
+      "courier_all_india"
+    ],
+    "lesson": "200 GSM sublimation T-shirt wholesale mein kitne ki padti hai? Website pe aaj ka rate ₹120 per piece hai, 10 ya zyada piece pe. Ye size 36 se 42 ka hai, 44 aur 46 ka ₹125. 10 se kam piece pe sample rate ₹146 hai, 1 piece bhi milta hai. Fabric cotton feel polyester hai, 5% GST aur delivery alag. Pehle sample mangao, Delhi godown se courier pure India usually 2 se 5 din. Aap kis sheher mein sublimation printing karte ho?",
+    "buyer_decision": "Aap kis sheher mein sublimation printing karte ho?",
+    "video_id": "IYQuCZEz27E",
+    "published_on": "2026-12-09"
   }
 ]
