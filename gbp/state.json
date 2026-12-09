@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-08",
+ "last_upload": "2026-12-10",
  "old_note": "2026-12-07",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -202,8 +202,10 @@
    "s": "baseline"
   },
   "/ph/cotton-polo/16.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-10",
+   "id": "CIABIhD3DawVlMxTWY4829nKItNi",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/cotton-polo/17.webp": {
    "at": "2026-11-19",
@@ -314,8 +316,10 @@
    "src": "old"
   },
   "/ph/hoodie-320gsm/24.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-10",
+   "id": "CIABIhAXzPdoQ_G8c9McTyrkhZgK",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-320gsm/3.webp": {
    "at": "2026-11-19",
@@ -624,8 +628,10 @@
    "src": "old"
   },
   "/ph/oversize-240gsm/12.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-10",
+   "id": "CIABIhDsDry-QVw7L_sVJbJIe51Q",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-240gsm/13.webp": {
    "at": "2026-11-19",
@@ -1112,8 +1118,10 @@
    "s": "baseline"
   },
   "/ph/vid/cotton-polo.mp4": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-10",
+   "id": "CIABIhCi58444JxSoGSRPFHY-Zs7",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/vid/hoodie-320gsm-black-v2.mp4": {
    "at": "2026-11-21",
