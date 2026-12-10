@@ -1,0 +1,21 @@
+{
+  "format": "curated-feed-v1",
+  "mode": "publish",
+  "job_id": "women20261208-igcarousel",
+  "job_sha256": "f44925aee75e93e2bce61680f403d590243b9d71009adb44ac3173d4f8c29fae",
+  "account_id": "17841407981790313",
+  "phase": "published",
+  "child_ids": [
+    "18357650785266060",
+    "18357650803266060",
+    "18357650821266060",
+    "18357650842266060",
+    "18357650908266060"
+  ],
+  "pending": null,
+  "parent_id": "18357651166266060",
+  "publish_attempt_at": "2026-12-10T07:36:38.863777+00:00",
+  "media_id": "18139628578738969",
+  "published_at": "2026-12-10T07:36:38.863777+00:00",
+  "permalink": "https://www.instagram.com/p/DgwoXbhF89l/"
+}
