@@ -334,5 +334,19 @@
     "buyer_decision": "Aap kis sheher mein sublimation printing karte ho?",
     "video_id": "IYQuCZEz27E",
     "published_on": "2026-12-09"
+  },
+  {
+    "topic": "Oversized T Shirt Size Chart: Regular Fit Se Alag, S M L vs 36 Se 46 Chest Number",
+    "intent_key": "oversized_vs_regular_tshirt_size_chart_which_chart_to_check",
+    "fact_ids": [
+      "size_chart_on_site",
+      "order_from_one_piece",
+      "rate_oversize_240gsm",
+      "rate_true_bio_rneck"
+    ],
+    "lesson": "Oversized T-shirt ka size chart regular T-shirt jaisa hota hai kya? Nahi, dono ka chart alag hai aur size ke naam bhi alag hain. Oversized mein S, M, L jaise letter size chalte hain. Regular fit round neck mein chest number hota hai, 36 se 46 tak. Website pe har product ka apna chart hai, chest aur length inch mein. Pehle wahi chart kholo, phir 1 piece sample rate pe mangwa lo. Aapke yahan sabse zyada kaun sa size chalta hai, M ya L?",
+    "buyer_decision": "Aapke yahan sabse zyada kaun sa size chalta hai, M ya L?",
+    "video_id": "PWVH68fbJSI",
+    "published_on": "2026-12-10"
   }
 ]

@@ -346,6 +346,41 @@
     "sublimation/sublimation.mp4",
     "sublimation/3.webp"
    ]
+  },
+  {
+   "date": "2026-12-10",
+   "search_phrase": "oversized t shirt size chart",
+   "intent_key": "oversized_vs_regular_tshirt_size_chart_which_chart_to_check",
+   "title": "Oversized T Shirt Size Chart: Regular Fit Se Alag, S M L vs 36 Se 46 Chest Number",
+   "fact_ids": [
+    "size_chart_on_site",
+    "order_from_one_piece",
+    "rate_oversize_240gsm",
+    "rate_true_bio_rneck"
+   ],
+   "also_matches": [
+    "t shirt size chart",
+    "t shirt size chart for men",
+    "oversized t shirt size chart for male"
+   ],
+   "screens": [
+    "order_from_one_piece",
+    "size_chart_on_site@oversize-240gsm"
+   ],
+   "youtube": "PWVH68fbJSI",
+   "instagram": "18136386112666480",
+   "facebook": "1209826404946627",
+   "telegram": true,
+   "seconds": 31.9,
+   "pictures": [
+    "oversize-240gsm/oversize-240gsm-royalblue-navy.mp4",
+    "oversize-240gsm/oversize-240gsm-charcoal.mp4",
+    "oversize-240gsm/4.webp",
+    "true-bio-rneck/true-bio-rneck-mustardyellow.mp4",
+    "screen/size_chart_on_site@oversize-240gsm",
+    "screen/order_from_one_piece",
+    "true-bio-rneck/true-bio-rneck-white.mp4"
+   ]
   }
  ],
  "refused": [

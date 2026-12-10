@@ -3143,5 +3143,26 @@
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"
+  },
+  {
+    "media_id": "18136386112666480",
+    "title": "Oversized ka size chart regular T-shirt jaisa nahi hota: S M L alag, 36 se 46 alag",
+    "topic": "Oversized T Shirt Size Chart: Regular Fit Se Alag, S M L vs 36 Se 46 Chest Number",
+    "published_at": "2026-12-10T14:39:56.455453+05:30",
+    "checked": false,
+    "bot_youtube_id": "PWVH68fbJSI",
+    "workflow_run_id": "48510101596",
+    "source_repository": "thakyanamtumhara/yt-shorts-bot",
+    "cover_text": "OVERSIZED SIZE CHART Regular jaisa hai kya?",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "trial": true,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18357664903266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
   }
 ]
