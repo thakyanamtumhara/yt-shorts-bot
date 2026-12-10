@@ -11,10 +11,10 @@
   "elevenlabs": {
    "ok": false,
    "severity": "WARN",
-   "detail": "only 19,656 of 425,500 credits left (running low; refill 14 Dec 2026). The AI phone line, call-backs, HOLD check calls and website voice share them and stop at 0. Check what is using them (phone-agent tests?). Top up: Billing -> Add credits, ₹160 = 10,000",
+   "detail": "only 18,333 of 425,500 credits left (running low; refill 14 Dec 2026). The AI phone line, call-backs, HOLD check calls and website voice share them and stop at 0. Check what is using them (phone-agent tests?). Top up: Billing -> Add credits, ₹160 = 10,000",
    "tier": "creator",
    "can_use_pvc": true,
-   "chars_left": 19656,
+   "chars_left": 18333,
    "char_limit": 425500,
    "sub_status": "active",
    "quota_resets": "14 Dec 2026",
@@ -76,12 +76,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-09-01T14:20:27+05:30",
-   "down": [
-    "sarvam"
-   ]
-  },
   {
    "at": "2026-09-01T22:19:58+05:30",
    "down": [
@@ -1320,9 +1314,16 @@
     "elevenlabs",
     "sarvam"
    ]
+  },
+  {
+   "at": "2026-12-11T00:13:40+05:30",
+   "down": [
+    "elevenlabs",
+    "sarvam"
+   ]
   }
  ],
- "last_run_ist": "2026-12-10T08:58:23+05:30",
- "last_green_date": "2026-12-10",
+ "last_run_ist": "2026-12-11T00:13:40+05:30",
+ "last_green_date": "2026-12-11",
  "last_still_down_date": "2026-10-06"
 }
