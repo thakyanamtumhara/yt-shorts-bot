@@ -1239,5 +1239,19 @@
  },
  "raw20261202nb-s3-market-v11-linkedin": {
   "nudged": true
+ },
+ "raw20261202nb-s2-fitting-v4-youtube": {
+  "nudged": true
+ },
+ "raw20261202nb-s2-fitting-v4-instagram": {
+  "resolved": true,
+  "url": "https://www.instagram.com/reel/DgxG_xVTYMM/"
+ },
+ "raw20261202nb-s2-fitting-v4-facebook": {
+  "resolved": true,
+  "url": "https://www.facebook.com/reel/30256238113983631/"
+ },
+ "raw20261202nb-s2-fitting-v4-x": {
+  "nudged": true
  }
 }
