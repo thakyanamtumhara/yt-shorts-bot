@@ -3164,5 +3164,25 @@
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"
+  },
+  {
+    "media_id": "17942331315407664",
+    "title": "Delhi mein hoodie wholesale kahan se? Godown pickup, 320 GSM black ₹307 website rate",
+    "topic": "Hoodie Wholesale Market in Delhi: Godown Pickup, Black 320 GSM ₹307 Website Rate",
+    "published_at": "2026-12-11T14:39:54.099959+05:30",
+    "checked": false,
+    "bot_youtube_id": "l1A3qYI80s8",
+    "workflow_run_id": "48749987814",
+    "source_repository": "thakyanamtumhara/yt-shorts-bot",
+    "cover_text": "HOODIE WHOLESALE Delhi mein kahan se?",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18357810934266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
   }
 ]

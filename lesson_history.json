@@ -348,5 +348,20 @@
     "buyer_decision": "Aapke yahan sabse zyada kaun sa size chalta hai, M ya L?",
     "video_id": "PWVH68fbJSI",
     "published_on": "2026-12-10"
+  },
+  {
+    "topic": "Hoodie Wholesale Market in Delhi: Godown Pickup, Black 320 GSM ₹307 Website Rate",
+    "intent_key": "where_to_buy_plain_hoodie_wholesale_delhi_godown_pickup_delivery",
+    "fact_ids": [
+      "made_tiruppur_stock_delhi",
+      "rate_hoodie_320gsm_1",
+      "order_from_one_piece",
+      "delhi_bike_delivery",
+      "godown_hours"
+    ],
+    "lesson": "Delhi mein plain hoodie ka wholesale market dhoondh rahe ho? Seedha hamare Delhi godown se lo, Tiruppur mein bani hoodie ka ready stock hai. Website pe aaj ka rate, black 320 GSM hoodie S se XL ₹307. 10 piece se bulk rate, 1 piece pe sample rate ₹378, GST alag. Delhi NCR mein godown hours mein same day bike delivery hai, ya khud pickup. Aao Monday se Saturday subah 10 se shaam 6, Sunday 12 se 4. Aap pickup karoge ya bike delivery loge?",
+    "buyer_decision": "Aap pickup karoge ya bike delivery loge?",
+    "video_id": "l1A3qYI80s8",
+    "published_on": "2026-12-11"
   }
 ]

@@ -381,6 +381,42 @@
     "screen/order_from_one_piece",
     "true-bio-rneck/true-bio-rneck-white.mp4"
    ]
+  },
+  {
+   "date": "2026-12-11",
+   "search_phrase": "hoodie wholesale market in delhi",
+   "intent_key": "where_to_buy_plain_hoodie_wholesale_delhi_godown_pickup_delivery",
+   "title": "Hoodie Wholesale Market in Delhi: Godown Pickup, Black 320 GSM ₹307 Website Rate",
+   "fact_ids": [
+    "made_tiruppur_stock_delhi",
+    "rate_hoodie_320gsm_1",
+    "order_from_one_piece",
+    "delhi_bike_delivery",
+    "godown_hours"
+   ],
+   "also_matches": [
+    "plain hoodie wholesale market in delhi",
+    "hoodie wholesale market",
+    "hoodie wholesale",
+    "plain hoodie wholesale"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": "l1A3qYI80s8",
+   "instagram": "17942331315407664",
+   "facebook": "2357222411519259",
+   "telegram": true,
+   "seconds": 34.9,
+   "pictures": [
+    "hoodie-320gsm/hoodie-320gsm-navy.mp4",
+    "hoodie-320gsm/hoodie-320gsm-black-v2.mp4",
+    "hoodie-320gsm/hoodie-320gsm-black-v2.mp4",
+    "screen/order_from_one_piece",
+    "hoodie-320gsm/hoodie-320gsm-white.mp4",
+    "hoodie-320gsm/1.webp",
+    "hoodie-320gsm/hoodie-320gsm-navy.mp4"
+   ]
   }
  ],
  "refused": [
