@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-11",
+ "last_upload": "2026-12-12",
  "old_note": "2026-12-07",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -72,8 +72,10 @@
    "s": "baseline"
   },
   "/ph/bio-rneck/19.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-12",
+   "id": "CIABIhANI2BasWr7SOuI3JKNSK1g",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/bio-rneck/2.webp": {
    "at": "2026-11-19",
@@ -302,8 +304,10 @@
    "s": "baseline"
   },
   "/ph/hoodie-320gsm/20.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-12",
+   "id": "CIABIhBxuHE9X2p2ZfFcHdIhZVLy",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-320gsm/21.webp": {
    "at": "2026-11-19",
@@ -656,8 +660,10 @@
    "s": "baseline"
   },
   "/ph/oversize-240gsm/17.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-12",
+   "id": "CIABIhAh_6keDujDldOjGnttu511",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-240gsm/18.webp": {
    "at": "2026-11-19",
@@ -1231,8 +1237,10 @@
    "s": "baseline"
   },
   "/ph/vid/true-bio-rneck-mustardyellow.mp4": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-12",
+   "id": "CIABIhALjUkuAaozPoyH5jsSjqc-",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/vid/true-bio-rneck-navy.mp4": {
    "at": "2026-11-19",
