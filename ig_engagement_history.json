@@ -3129,7 +3129,7 @@
     "title": "Sublimation T-shirt wholesale mein kitne ki? 200 GSM ₹120 aaj ka rate, 10+ piece",
     "topic": "Sublimation T Shirt Wholesale: 200 GSM ₹120, ₹125 Website Rate (10+ Piece)",
     "published_at": "2026-12-09T14:39:38.173292+05:30",
-    "checked": false,
+    "checked": true,
     "bot_youtube_id": "IYQuCZEz27E",
     "workflow_run_id": "48266323441",
     "source_repository": "thakyanamtumhara/yt-shorts-bot",
@@ -3142,7 +3142,16 @@
       "container_id": "18357521245266060",
       "verification": "create_accepted_native_label_unverified"
     },
-    "ig_api": "v24.0"
+    "ig_api": "v24.0",
+    "checked_at": "2026-12-12T14:36:55.112537+05:30",
+    "hours_since_publish": 72.0,
+    "views": 2602,
+    "reach": 2101,
+    "likes": 31,
+    "comments": 3,
+    "shares": 16,
+    "saves": 34,
+    "avg_watch_time_ms": 13033
   },
   {
     "media_id": "18136386112666480",
@@ -3181,6 +3190,26 @@
     "ai_disclosure": {
       "requested": true,
       "container_id": "18357810934266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
+  },
+  {
+    "media_id": "17870392713677448",
+    "title": "Zipper hoodie wholesale rate? 320 GSM ₹337, XXL ₹347 aaj ka website rate, 10 piece se",
+    "topic": "Zipper Hoodies Wholesale: 320 GSM Zip Hoodie ₹337, XXL ₹347 Website Rate (10+ Piece)",
+    "published_at": "2026-12-12T14:40:26.013980+05:30",
+    "checked": false,
+    "bot_youtube_id": "DlKicnNOQLo",
+    "workflow_run_id": "48955296270",
+    "source_repository": "thakyanamtumhara/yt-shorts-bot",
+    "cover_text": "ZIPPER HOODIE Wholesale rate kitna hai?",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18357948319266060",
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"

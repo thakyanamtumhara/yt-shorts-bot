@@ -417,6 +417,40 @@
     "hoodie-320gsm/1.webp",
     "hoodie-320gsm/hoodie-320gsm-navy.mp4"
    ]
+  },
+  {
+   "date": "2026-12-12",
+   "search_phrase": "zipper hoodies wholesale",
+   "intent_key": "zipper_hoodie_320gsm_wholesale_price",
+   "title": "Zipper Hoodies Wholesale: 320 GSM Zip Hoodie ₹337, XXL ₹347 Website Rate (10+ Piece)",
+   "fact_ids": [
+    "rate_zip_hoodie",
+    "order_from_one_piece",
+    "courier_all_india",
+    "rate_hoodie_320gsm_1"
+   ],
+   "also_matches": [
+    "hoodie wholesale price",
+    "plain hoodies wholesale price",
+    "zipper hoodies for men"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": "DlKicnNOQLo",
+   "instagram": "17870392713677448",
+   "facebook": "3045358575820606",
+   "telegram": true,
+   "seconds": 36.86,
+   "pictures": [
+    "zip-hoodie/zip-hoodie-black.mp4",
+    "zip-hoodie/1.webp",
+    "zip-hoodie/zip-hoodie-black.mp4",
+    "zip-hoodie/2.webp",
+    "hoodie-320gsm/hoodie-320gsm-black-v2.mp4",
+    "screen/order_from_one_piece",
+    "hoodie-320gsm/hoodie-320gsm-white.mp4"
+   ]
   }
  ],
  "refused": [

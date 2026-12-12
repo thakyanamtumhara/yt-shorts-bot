@@ -363,5 +363,19 @@
     "buyer_decision": "Aap pickup karoge ya bike delivery loge?",
     "video_id": "l1A3qYI80s8",
     "published_on": "2026-12-11"
+  },
+  {
+    "topic": "Zipper Hoodies Wholesale: 320 GSM Zip Hoodie ₹337, XXL ₹347 Website Rate (10+ Piece)",
+    "intent_key": "zipper_hoodie_320gsm_wholesale_price",
+    "fact_ids": [
+      "rate_zip_hoodie",
+      "order_from_one_piece",
+      "courier_all_india",
+      "rate_hoodie_320gsm_1"
+    ],
+    "lesson": "Zipper hoodie wholesale mein 320 GSM ka rate kitna hai? Website pe aaj ka bulk rate ₹337 per piece hai, S se XL. XXL ₹347 ka hai, aur bulk rate 10 piece se lagta hai. Fabric cotton brushed loopknit hai, 88% cotton aur 12% polyester. 5% GST aur delivery alag hai, courier usually 2 se 5 din leta hai. Pehle 1 piece sample rate ₹402 par mangao, fabric dekho, phir bulk lo. Aapko zipper hoodie chahiye ya bina zip wali?",
+    "buyer_decision": "Aapko zipper hoodie chahiye ya bina zip wali?",
+    "video_id": "DlKicnNOQLo",
+    "published_on": "2026-12-12"
   }
 ]
