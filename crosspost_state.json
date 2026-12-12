@@ -1273,5 +1273,16 @@
  },
  "women20261208-w1-launch-v1-linkedin": {
   "nudged": true
+ },
+ "raw20261207b-k-full-v2-youtube": {
+  "nudged": true
+ },
+ "raw20261207b-k-full-v2-instagram": {
+  "resolved": true,
+  "url": "https://www.instagram.com/reel/Dg2QfVnINwp/"
+ },
+ "raw20261207b-k-full-v2-facebook": {
+  "resolved": true,
+  "url": "https://www.facebook.com/reel/2448315395574766/"
  }
 }
