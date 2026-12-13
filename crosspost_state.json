@@ -1284,5 +1284,19 @@
  "raw20261207b-k-full-v2-facebook": {
   "resolved": true,
   "url": "https://www.facebook.com/reel/2448315395574766/"
+ },
+ "raw20261207b-k2-closelook-v2-youtube": {
+  "nudged": true
+ },
+ "raw20261207b-k2-closelook-v2-instagram": {
+  "resolved": true,
+  "url": "https://www.instagram.com/reel/Dg41ZG7Bo01/"
+ },
+ "raw20261207b-k2-closelook-v2-facebook": {
+  "resolved": true,
+  "url": "https://www.facebook.com/reel/968126073048956/"
+ },
+ "raw20261207b-k2-closelook-v2-x": {
+  "nudged": true
  }
 }
