@@ -431,6 +431,10 @@
   "YgINGP1EnyI": {
    "title": "Kids Hoodie ₹200 Close Look: Sizes 3-4 Se 11-12 Saal, Topi, Rib | Limited Stock | sale91.com",
    "published": "2026-12-12T13:30:01+00:00"
+  },
+  "5w95asxmvtw": {
+   "title": "Kids Hoodie ₹200 Close Look: Topi Ke Andar Kapda, Double Stitch, Derby Rib | sale91.com",
+   "published": "2026-12-13T11:45:02+00:00"
   }
  },
  "instagram": {
@@ -1305,6 +1309,10 @@
   "17870392713677448": {
    "permalink": "https://www.instagram.com/reel/Dg18o3jtNPx/",
    "ts": "2026-12-12T09:10:03+0000"
+  },
+  "18360835750172018": {
+   "permalink": "https://www.instagram.com/reel/Dg41ZG7Bo01/",
+   "ts": "2026-12-13T12:04:12+0000"
   }
  },
  "facebook": {
@@ -1646,11 +1654,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-08-23T19:50:50+05:30",
-   "alerts": 1,
-   "new": 1
-  },
   {
    "at": "2026-08-24T11:06:00+05:30",
    "alerts": 1,
@@ -2645,8 +2648,13 @@
    "at": "2026-12-13T01:54:37+05:30",
    "alerts": 0,
    "new": 3
+  },
+  {
+   "at": "2026-12-14T01:13:14+05:30",
+   "alerts": 0,
+   "new": 2
   }
  ],
- "last_green_date": "2026-12-13",
- "last_run_ist": "2026-12-13T01:54:37+05:30"
+ "last_green_date": "2026-12-14",
+ "last_run_ist": "2026-12-14T01:13:14+05:30"
 }
