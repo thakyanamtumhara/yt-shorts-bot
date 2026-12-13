@@ -1,7 +1,7 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-13",
- "old_note": "2026-12-07",
+ "last_upload": "2026-12-14",
+ "old_note": "2026-12-14",
  "seen": {
   "/ph/acidwash-os/1.webp": {
    "at": "2026-11-22",
@@ -696,12 +696,16 @@
    "s": "baseline"
   },
   "/ph/oversize-240gsm/23.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-14",
+   "id": "CIABIhBsh32ku2orCTZWV-yiOfMW",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-240gsm/24.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-14",
+   "id": "CIABIhDTWNqCAfF2R8H1LjZuEBAJ",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-240gsm/25.webp": {
    "at": "2026-11-19",
@@ -712,8 +716,10 @@
    "s": "baseline"
   },
   "/ph/oversize-240gsm/27.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-14",
+   "id": "CIABIhDexIGusFRt1uXP1wA2fAOO",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-240gsm/3.webp": {
    "at": "2026-11-21",
@@ -1219,8 +1225,10 @@
    "s": "baseline"
   },
   "/ph/vid/sublimation.mp4": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-14",
+   "id": "CIABIhBwo5tClyzo5xBjQ5oqxrY0",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/vid/sweatshirt-grey.mp4": {
    "at": "2026-11-19",
