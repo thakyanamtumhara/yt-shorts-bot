@@ -77,12 +77,6 @@
  },
  "history": [
   {
-   "at": "2026-09-03T22:06:52+05:30",
-   "down": [
-    "sarvam"
-   ]
-  },
-  {
    "at": "2026-09-04T13:38:24+05:30",
    "down": [
     "sarvam"
@@ -1325,9 +1319,16 @@
     "elevenlabs",
     "sarvam"
    ]
+  },
+  {
+   "at": "2026-12-13T10:18:06+05:30",
+   "down": [
+    "elevenlabs",
+    "sarvam"
+   ]
   }
  ],
- "last_run_ist": "2026-12-13T00:14:09+05:30",
+ "last_run_ist": "2026-12-13T10:18:06+05:30",
  "last_green_date": "2026-12-13",
  "last_still_down_date": "2026-10-06"
 }
