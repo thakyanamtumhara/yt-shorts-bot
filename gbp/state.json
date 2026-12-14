@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-14",
+ "last_upload": "2026-12-15",
  "old_note": "2026-12-14",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -256,8 +256,10 @@
    "s": "baseline"
   },
   "/ph/hoodie-320gsm/1.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-15",
+   "id": "CIABIhALeR1fTunfUNxfU6gxE633",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-320gsm/10.webp": {
    "at": "2026-11-19",
@@ -396,8 +398,10 @@
    "s": "baseline"
   },
   "/ph/hoodie-430gsm/2.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-15",
+   "id": "CIABIhDRgwY5CuCO-lP5604ahKGi",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-430gsm/3.webp": {
    "at": "2026-11-19",
@@ -1128,8 +1132,10 @@
    "src": "old"
   },
   "/ph/vid/acidwash-os-red-v2.mp4": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-15",
+   "id": "CIABIhAQQmbYaer-OsWX80vCglzi",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/vid/acidwash-os.mp4": {
    "at": "2026-11-19",
@@ -1321,8 +1327,10 @@
    "src": "old"
   },
   "/ph/zip-hoodie/2.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-15",
+   "id": "CIABIhAYOupxNDoF3-S8cMJ95JZo",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/zip-hoodie/3.webp": {
    "at": "2026-11-19",
