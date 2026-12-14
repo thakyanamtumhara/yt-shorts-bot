@@ -9,15 +9,15 @@
    "title": "एक ही प्रिंट — अलग ब्राइटनेस? Yarn Lustre का खेल समझो"
   },
   "elevenlabs": {
-   "ok": false,
-   "severity": "WARN",
-   "detail": "only 12,716 of 425,500 credits left (running low; refill 14 Dec 2026). The AI phone line, call-backs, HOLD check calls and website voice share them and stop at 0. Check what is using them (phone-agent tests?). Top up: Billing -> Add credits, ₹160 = 10,000",
+   "ok": true,
+   "severity": "CRITICAL",
+   "detail": "creator · PVC allowed · 129,427/133,673 chars left",
    "tier": "creator",
    "can_use_pvc": true,
-   "chars_left": 12716,
-   "char_limit": 425500,
+   "chars_left": 129427,
+   "char_limit": 133673,
    "sub_status": "active",
-   "quota_resets": "14 Dec 2026",
+   "quota_resets": "14 Jan 2027",
    "has_open_invoices": true,
    "open_invoices": 1,
    "voice_name": "Ketu Original",
@@ -76,12 +76,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-09-05T13:17:48+05:30",
-   "down": [
-    "sarvam"
-   ]
-  },
   {
    "at": "2026-09-05T20:57:24+05:30",
    "down": [
@@ -1328,9 +1322,15 @@
     "elevenlabs",
     "sarvam"
    ]
+  },
+  {
+   "at": "2026-12-15T01:22:41+05:30",
+   "down": [
+    "sarvam"
+   ]
   }
  ],
- "last_run_ist": "2026-12-14T09:25:21+05:30",
+ "last_run_ist": "2026-12-15T01:22:41+05:30",
  "last_green_date": "2026-12-14",
  "last_still_down_date": "2026-10-06"
 }
