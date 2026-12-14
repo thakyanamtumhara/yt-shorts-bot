@@ -451,6 +451,39 @@
     "screen/order_from_one_piece",
     "hoodie-320gsm/hoodie-320gsm-white.mp4"
    ]
+  },
+  {
+   "date": "2026-12-14",
+   "search_phrase": "lot t-shirt wholesale",
+   "intent_key": "lot_sale_round_neck_tshirt_wholesale_price_and_why_lower",
+   "title": "Lot T-Shirt Wholesale: Non Bio ₹60, True Bio ₹80 Website Rate (10+ Piece)",
+   "fact_ids": [
+    "rate_sale_non_bio_rneck",
+    "rate_sale_true_bio_rneck",
+    "lot_sale_reason",
+    "order_from_one_piece"
+   ],
+   "also_matches": [
+    "sasti t shirt wholesale",
+    "sasti t-shirt wholesale",
+    "t shirt wholesale",
+    "plain t shirt wholesale"
+   ],
+   "screens": [],
+   "youtube": "8pKIPB1hPhE",
+   "instagram": "18140503990636981",
+   "facebook": "1711055630363117",
+   "telegram": false,
+   "seconds": 37.42,
+   "pictures": [
+    "non-bio-rneck-sale/non-bio-rneck-sale-charcoal-navy.mp4",
+    "true-bio-rneck-sale/true-bio-rneck-darksky.mp4",
+    "non-bio-rneck-sale/1.webp",
+    "true-bio-rneck-sale/true-bio-rneck-darksky.mp4",
+    "true-bio-rneck-sale/true-bio-rneck-darksky.mp4",
+    "non-bio-rneck-sale/non-bio-rneck-sale-charcoal-navy.mp4",
+    "non-bio-rneck-sale/2.webp"
+   ]
   }
  ],
  "refused": [

@@ -377,5 +377,19 @@
     "buyer_decision": "Aapko zipper hoodie chahiye ya bina zip wali?",
     "video_id": "DlKicnNOQLo",
     "published_on": "2026-12-12"
+  },
+  {
+    "topic": "Lot T-Shirt Wholesale: Non Bio ₹60, True Bio ₹80 Website Rate (10+ Piece)",
+    "intent_key": "lot_sale_round_neck_tshirt_wholesale_price_and_why_lower",
+    "fact_ids": [
+      "rate_sale_non_bio_rneck",
+      "rate_sale_true_bio_rneck",
+      "lot_sale_reason",
+      "order_from_one_piece"
+    ],
+    "lesson": "Website pe aaj ka rate ₹60, lot t-shirt wholesale itna kam kyun? Kyunki colour band hua ya kuch size hi bache, garment hamara regular hai. Lot ka Non Bio round neck 10 piece se ₹60, sample rate ₹90. Lot ka True Bio 10 piece se ₹80, sample rate ₹120, GST delivery alag. Size, colour utne hi jitne website pe dikhein, exact size ka promise nahi. Size 1 upar ya neeche aa sakta hai, pehle 1 piece sample mangao. Aap kaunsa loge, Non Bio ya True Bio?",
+    "buyer_decision": "Aap kaunsa loge, Non Bio ya True Bio?",
+    "video_id": "8pKIPB1hPhE",
+    "published_on": "2026-12-14"
   }
 ]
