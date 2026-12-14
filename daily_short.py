@@ -10490,7 +10490,7 @@ def build_sitemap_xml(new_post=None):
         "Dropshoulders", "plainhoodie", "430gsm-dropshoulder-hoodie",
         "b2b-dropshipping-guide", "next-day-train-delivery",
         "how-to-order", "third-party-printing-service",
-        "true-bio-rneck", "cloud-dancer-tshirts",
+        "true-bio-rneck",
     ]
     for slug in legacy_sitemap_posts:
         if slug not in seen_slugs and slug not in noindex_slugs:
@@ -10685,7 +10685,6 @@ def build_blog_index_html(new_post=None):
         ("/p/how-to-order.html", "How to Order"),
         ("/p/third-party-printing-service.html", "Third Party Printing Service"),
         ("/p/true-bio-rneck.html", "True Bio RNeck T Shirts"),
-        ("/p/cloud-dancer-tshirts.html", "Cloud Dancer T shirts"),
     ]
 
     # Safety net so this hardcoded list cannot rot again: drop any entry that a
