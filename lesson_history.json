@@ -391,5 +391,20 @@
     "buyer_decision": "Aap kaunsa loge, Non Bio ya True Bio?",
     "video_id": "8pKIPB1hPhE",
     "published_on": "2026-12-14"
+  },
+  {
+    "topic": "DTF Print Kaise Kare: Design Upload Karo, Film Roll Aayega, Heat Press Se Lagao",
+    "intent_key": "how_to_get_dtf_print_upload_design_film_roll_heat_press",
+    "fact_ids": [
+      "dtf_how_it_works",
+      "dtf_wash_life",
+      "plain_garments_only",
+      "rate_true_bio_rneck",
+      "rate_oversize_240gsm"
+    ],
+    "lesson": "DTF print kaise kare, jab apne paas DTF printer hi nahi hai? Design upload karo, print film roll mein aayega, aap heat press se lagao. Hamari DTF website pe PNG ya PDF daalo, file jaisi hai waisi chhapti hai. Sheet 22.8 inch chaudi hai, length ka price payment se pehle dikhta hai. Hum garment pe print nahi karte, press aapko khud karna hai. Print kareeb 100 wash chalta hai, pehle 1 metre ka sample try karo. Aapke paas heat press hai, ya abhi lena baaki hai?",
+    "buyer_decision": "Aapke paas heat press hai, ya abhi lena baaki hai?",
+    "video_id": "dM7-4E8k80U",
+    "published_on": "2026-12-15"
   }
 ]
