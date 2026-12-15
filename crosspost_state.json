@@ -1301,5 +1301,19 @@
  },
  "raw20261202nb-s2-fitting-v4-linkedin": {
   "nudged": true
+ },
+ "raw20261207b-k3-limited-v3-youtube": {
+  "nudged": true
+ },
+ "raw20261207b-k3-limited-v3-instagram": {
+  "resolved": true,
+  "url": "https://www.instagram.com/reel/Dg7aLaNhYBW/"
+ },
+ "raw20261207b-k3-limited-v3-facebook": {
+  "resolved": true,
+  "url": "https://www.facebook.com/reel/1194463059751622/"
+ },
+ "raw20261207b-k3-limited-v3-x": {
+  "nudged": true
  }
 }
