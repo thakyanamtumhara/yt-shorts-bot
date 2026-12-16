@@ -406,5 +406,20 @@
     "buyer_decision": "Aapke paas heat press hai, ya abhi lena baaki hai?",
     "video_id": "dM7-4E8k80U",
     "published_on": "2026-12-15"
+  },
+  {
+    "topic": "Kids T Shirt Wholesale: 180 GSM Cotton ₹122, ₹133 Website Rate (10+ Piece)",
+    "intent_key": "kids_round_neck_tshirt_180gsm_wholesale_price",
+    "fact_ids": [
+      "rate_kids_rneck",
+      "order_from_one_piece",
+      "made_tiruppur_stock_delhi",
+      "courier_all_india",
+      "size_chart_on_site"
+    ],
+    "lesson": "Kids T-shirt wholesale mein kitne ki padti hai, 180 GSM 100% cotton? Website pe aaj ka rate: 20 se 26 size ₹122, 28 se 34 ₹133. Yeh bulk rate 10 piece se hai, 5% GST aur delivery alag. 10 se kam pe sample rate ₹154, 1 piece bhi milta hai. Tiruppur mein bana maal, Delhi se poore India courier, usually 2 se 5 din. Order se pehle website pe kids ka size chart khol lo. Aapko kaunsa size chahiye, 20 se 26 ya 28 se 34?",
+    "buyer_decision": "Aapko kaunsa size chahiye, 20 se 26 ya 28 se 34?",
+    "video_id": "ex_s2wPi66g",
+    "published_on": "2026-12-16"
   }
 ]

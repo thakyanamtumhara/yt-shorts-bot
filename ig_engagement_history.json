@@ -3290,5 +3290,25 @@
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"
+  },
+  {
+    "media_id": "18120298217029942",
+    "title": "Kids T-shirt wholesale mein kitne ki? 180 GSM cotton ₹122, ₹133 aaj ka rate (10+ piece)",
+    "topic": "Kids T Shirt Wholesale: 180 GSM Cotton ₹122, ₹133 Website Rate (10+ Piece)",
+    "published_at": "2026-12-16T14:40:55.057725+05:30",
+    "checked": false,
+    "bot_youtube_id": "ex_s2wPi66g",
+    "workflow_run_id": "49759068575",
+    "source_repository": "thakyanamtumhara/yt-shorts-bot",
+    "cover_text": "KIDS T-SHIRT Wholesale mein kitne ki?",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18358454863266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
   }
 ]
