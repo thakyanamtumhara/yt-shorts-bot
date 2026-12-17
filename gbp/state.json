@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-16",
+ "last_upload": "2026-12-17",
  "old_note": "2026-12-14",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -10,8 +10,10 @@
    "src": "old"
   },
   "/ph/acidwash-os/2.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-17",
+   "id": "CIABIhC7JBhSuqzPk-tKzPiMrITn",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/acidwash-os/3.webp": {
    "at": "2026-11-19",
@@ -78,8 +80,10 @@
    "src": "old"
   },
   "/ph/bio-rneck/2.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-17",
+   "id": "CIABIhC-VWyGyqO-Ke4qOy8S1KF3",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/bio-rneck/20.webp": {
    "at": "2026-11-19",
@@ -858,8 +862,10 @@
    "s": "baseline"
   },
   "/ph/premium-polo/2.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-17",
+   "id": "CIABIhCeuGMKw6xoxhzsXlvF8GY4",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/premium-polo/3.webp": {
    "at": "2026-11-19",
