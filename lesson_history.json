@@ -421,5 +421,19 @@
     "buyer_decision": "Aapko kaunsa size chahiye, 20 se 26 ya 28 se 34?",
     "video_id": "ex_s2wPi66g",
     "published_on": "2026-12-16"
+  },
+  {
+    "topic": "T Shirt Wholesale COD: Part Advance Website Pe, Baaki Delivery Pe Courier Ko",
+    "intent_key": "tshirt_wholesale_cod_part_advance_availability",
+    "fact_ids": [
+      "cod_part_advance",
+      "dropship_prepaid",
+      "order_from_one_piece",
+      "rate_true_bio_rneck"
+    ],
+    "lesson": "T-shirt wholesale mein COD milta hai kya, ya pura payment pehle dena padega? Haan, hamare courier order pe COD hai, par part advance ke saath. Ek hissa website pe advance dete ho, baaki delivery pe courier wale ko. Par COD har pincode pe nahi hai, checkout pe option dikhe tabhi milega. Drop-shipping order pe COD nahi hai, wo sirf prepaid hota hai. Pehle 1 piece sample rate pe mangao, 10 piece se bulk rate lagta hai. Aap COD pe mangwate ho ya prepaid?",
+    "buyer_decision": "Aap COD pe mangwate ho ya prepaid?",
+    "video_id": "BNEzJIjZ1Yw",
+    "published_on": "2026-12-17"
   }
 ]

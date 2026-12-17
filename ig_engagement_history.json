@@ -3255,7 +3255,7 @@
     "title": "Lot T-Shirt ₹60 Mein Kyun? Non Bio ₹60, True Bio ₹80 Website Rate (10+ Piece)",
     "topic": "Lot T-Shirt Wholesale: Non Bio ₹60, True Bio ₹80 Website Rate (10+ Piece)",
     "published_at": "2026-12-14T14:40:54.637021+05:30",
-    "checked": false,
+    "checked": true,
     "bot_youtube_id": "8pKIPB1hPhE",
     "workflow_run_id": "49249664172",
     "source_repository": "thakyanamtumhara/yt-shorts-bot",
@@ -3268,7 +3268,16 @@
       "container_id": "18358210141266060",
       "verification": "create_accepted_native_label_unverified"
     },
-    "ig_api": "v24.0"
+    "ig_api": "v24.0",
+    "checked_at": "2026-12-17T14:36:46.890901+05:30",
+    "hours_since_publish": 71.9,
+    "views": 1418,
+    "reach": 1093,
+    "likes": 17,
+    "comments": 3,
+    "shares": 5,
+    "saves": 3,
+    "avg_watch_time_ms": 9925
   },
   {
     "media_id": "17985161673137909",
@@ -3307,6 +3316,27 @@
     "ai_disclosure": {
       "requested": true,
       "container_id": "18358454863266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
+  },
+  {
+    "media_id": "18012750851794662",
+    "title": "T-Shirt Wholesale Mein COD Milta Hai? Haan, Part Advance Ke Saath, Pincode Pe Depend",
+    "topic": "T Shirt Wholesale COD: Part Advance Website Pe, Baaki Delivery Pe Courier Ko",
+    "published_at": "2026-12-17T14:39:04.829350+05:30",
+    "checked": false,
+    "bot_youtube_id": "BNEzJIjZ1Yw",
+    "workflow_run_id": "50015807012",
+    "source_repository": "thakyanamtumhara/yt-shorts-bot",
+    "cover_text": "WHOLESALE COD COD milta hai kya?",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "trial": true,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18358571563266060",
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"
