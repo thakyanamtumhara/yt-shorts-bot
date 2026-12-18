@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-17",
+ "last_upload": "2026-12-18",
  "old_note": "2026-12-14",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -256,8 +256,10 @@
    "s": "baseline"
   },
   "/ph/cotton-polo/9.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-18",
+   "id": "CIABIhBZ4J2TtDWMGPqMuobWth7I",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-320gsm/1.webp": {
    "at": "2026-12-15",
@@ -534,8 +536,10 @@
    "src": "new"
   },
   "/ph/non-bio-rneck/2.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-18",
+   "id": "CIABIhDlyGO61_mbLbfE1NN1DS2a",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/non-bio-rneck/3.webp": {
    "at": "2026-11-19",
@@ -944,8 +948,10 @@
    "src": "old"
   },
   "/ph/sublimation/2.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-18",
+   "id": "CIABIhBhvHLN2BwcEmNQBAxcQWLG",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/sublimation/3.webp": {
    "at": "2026-11-19",
