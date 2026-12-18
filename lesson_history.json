@@ -435,5 +435,20 @@
     "buyer_decision": "Aap COD pe mangwate ho ya prepaid?",
     "video_id": "BNEzJIjZ1Yw",
     "published_on": "2026-12-17"
+  },
+  {
+    "topic": "Sweatshirt Wholesale Market in Delhi: Godown Pickup, 320 GSM ₹235 Website Rate",
+    "intent_key": "where_to_buy_plain_sweatshirt_wholesale_delhi_godown_pickup_delivery",
+    "fact_ids": [
+      "made_tiruppur_stock_delhi",
+      "rate_sweatshirt",
+      "order_from_one_piece",
+      "delhi_bike_delivery",
+      "godown_hours"
+    ],
+    "lesson": "Delhi mein sweatshirt wholesale market dhoondh rahe ho, 320 GSM plain sweatshirt chahiye? Seedha hamare Delhi godown se lo, ready stock yahin rehta hai. Website pe aaj ka rate: Black, Navy, Grey 10 piece se ₹235, XXL ₹245. 10 se kam piece pe sample rate ₹286 per piece, GST aur delivery alag. Delhi NCR mein self pickup ya godown hours mein same day bike delivery hai. Godown Monday se Saturday 10 se 6, Sunday 12 se 4 khula hai. Aapko kaunsa colour chahiye, Black, Navy ya Grey?",
+    "buyer_decision": "Aapko kaunsa colour chahiye, Black, Navy ya Grey?",
+    "video_id": "i2rPwls-aGk",
+    "published_on": "2026-12-18"
   }
 ]
