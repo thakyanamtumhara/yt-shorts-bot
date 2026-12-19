@@ -624,6 +624,38 @@
     "sweatshirt/1.webp",
     "sweatshirt/1.webp"
    ]
+  },
+  {
+   "date": "2026-12-19",
+   "search_phrase": "kids hoodie wholesale",
+   "intent_key": "kids_hoodie_320gsm_wholesale_price",
+   "title": "Kids Hoodie Wholesale: 320 GSM ₹200, ₹210 Website Rate (10+ Piece)",
+   "fact_ids": [
+    "rate_kids_hoodie",
+    "order_from_one_piece",
+    "courier_all_india"
+   ],
+   "also_matches": [
+    "kids zip up hoodie wholesale",
+    "hoodie gsm"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": "sX6uBX-xK-g",
+   "instagram": "18365647708222467",
+   "facebook": "4768828390065355",
+   "telegram": true,
+   "seconds": 38.7,
+   "pictures": [
+    "kids-hoodie/1.webp",
+    "kids-hoodie/2.webp",
+    "kids-hoodie/3.webp",
+    "kids-hoodie/4.webp",
+    "hoodie-320gsm/hoodie-320gsm-navy.mp4",
+    "screen/order_from_one_piece",
+    "hoodie-320gsm/hoodie-320gsm-black-v2.mp4"
+   ]
   }
  ],
  "refused": [

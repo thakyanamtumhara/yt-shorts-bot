@@ -450,5 +450,18 @@
     "buyer_decision": "Aapko kaunsa colour chahiye, Black, Navy ya Grey?",
     "video_id": "i2rPwls-aGk",
     "published_on": "2026-12-18"
+  },
+  {
+    "topic": "Kids Hoodie Wholesale: 320 GSM ₹200, ₹210 Website Rate (10+ Piece)",
+    "intent_key": "kids_hoodie_320gsm_wholesale_price",
+    "fact_ids": [
+      "rate_kids_hoodie",
+      "order_from_one_piece",
+      "courier_all_india"
+    ],
+    "lesson": "Kids hoodie wholesale mein 320 GSM ka rate kya chal raha hai? Website pe aaj ka rate ₹200 per piece hai, 10 ya zyada piece pe. Yeh 3-4 se 7-8 saal ka size hai, 9-10 aur 11-12 ka ₹210. Non-zipper hoodie hai, cotton brushed loopknit, 88% cotton aur 12% polyester. 5% GST aur delivery alag hai, courier usually 2 se 5 din leta hai. Pehle 1 piece sample rate ₹250 pe mangao, phir 10 piece se bulk rate. Aapko kaun sa size sabse zyada chahiye?",
+    "buyer_decision": "Aapko kaun sa size sabse zyada chahiye?",
+    "video_id": "sX6uBX-xK-g",
+    "published_on": "2026-12-19"
   }
 ]
