@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-19",
+ "last_upload": "2026-12-20",
  "old_note": "2026-12-14",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -412,8 +412,10 @@
    "src": "old"
   },
   "/ph/hoodie-430gsm/3.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-20",
+   "id": "CIABIhDgP3LpimMAhFkzSCgqr8Rj",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-430gsm/4.webp": {
    "at": "2026-11-19",
@@ -1038,8 +1040,10 @@
    "src": "old"
   },
   "/ph/sweatshirt/5.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-20",
+   "id": "CIABIhCFG7J3-BdRtnSzbcJ6aJHY",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/sweatshirt/6.webp": {
    "at": "2026-11-21",
@@ -1359,8 +1363,10 @@
    "src": "old"
   },
   "/ph/zip-hoodie/3.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-20",
+   "id": "CIABIhCJtgHQykGm5ccw5OcYCBoJ",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/zip-hoodie/4.webp": {
    "at": "2026-11-19",
