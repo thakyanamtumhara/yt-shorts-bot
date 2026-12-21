@@ -2,13 +2,6 @@
  "format": "daily-short-status-v1",
  "runs": [
   {
-   "date": "2026-11-16",
-   "published": false,
-   "reason": "no new topic passed the checks",
-   "detail": "TopicHold (read from the run log on 25-Nov-2026)",
-   "run": "43835915375"
-  },
-  {
    "date": "2026-11-17",
    "published": false,
    "reason": "no new topic passed the checks",
@@ -210,6 +203,13 @@
    "reason": "",
    "detail": "",
    "run": "50468217209"
+  },
+  {
+   "date": "2026-12-21",
+   "published": false,
+   "reason": "the voice could not be made",
+   "detail": "VoiceHold: caption words and timed words differ in number",
+   "run": "50765371282"
   }
  ]
 }
