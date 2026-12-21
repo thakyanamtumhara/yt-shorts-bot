@@ -1,7 +1,7 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-20",
- "old_note": "2026-12-14",
+ "last_upload": "2026-12-21",
+ "old_note": "2026-12-21",
  "seen": {
   "/ph/acidwash-os/1.webp": {
    "at": "2026-11-22",
@@ -16,8 +16,10 @@
    "src": "old"
   },
   "/ph/acidwash-os/3.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-21",
+   "id": "CIABIhDHK06aAFTAjonOeb5GO_sn",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/acidwash-os/4.webp": {
    "at": "2026-11-27",
@@ -698,8 +700,10 @@
    "s": "baseline"
   },
   "/ph/oversize-240gsm/2.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-21",
+   "id": "CIABIhBFchYhgUdtnqv0Mf-ZZo9Y",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-240gsm/20.webp": {
    "at": "2026-12-13",
@@ -790,8 +794,10 @@
    "src": "old"
   },
   "/ph/oversize-260gsm/3b.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-21",
+   "id": "CIABIhBD4sveHeXrP6TtBkHsKNGg",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-260gsm/4b.webp": {
    "at": "2026-11-19",
