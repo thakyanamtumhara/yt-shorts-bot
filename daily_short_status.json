@@ -2,13 +2,6 @@
  "format": "daily-short-status-v1",
  "runs": [
   {
-   "date": "2026-11-17",
-   "published": false,
-   "reason": "no new topic passed the checks",
-   "detail": "TopicHold (read from the run log on 25-Nov-2026)",
-   "run": "44051600316"
-  },
-  {
    "date": "2026-11-18",
    "published": false,
    "reason": "no new topic passed the checks",
@@ -210,6 +203,13 @@
    "reason": "the voice could not be made",
    "detail": "VoiceHold: caption words and timed words differ in number",
    "run": "50765371282"
+  },
+  {
+   "date": "2026-12-22",
+   "published": false,
+   "reason": "the final AI review refused the video",
+   "detail": "AnswerHold: review: rejected by the final look; nothing was published",
+   "run": "51016874880"
   }
  ]
 }

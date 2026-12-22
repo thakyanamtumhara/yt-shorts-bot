@@ -679,6 +679,25 @@
     "order_from_one_piece"
    ],
    "why": "13.7s: the product video is shrunk to a small inset floating on an empty dark canvas, so the frame looks broken, and its 'OVERSIZE WHITE · 260 GSM' label is too small to read comfortably.; 5.66s: the label 'MODEL WEARING SMALL SIZE' sits on the bottom edge of the frame and is cut off; the same clipp"
+  },
+  {
+   "date": "2026-12-22",
+   "search_phrase": "260 gsm t shirt wholesale",
+   "intent_key": "oversized_260gsm_tshirt_wholesale_price_by_size",
+   "title": "260 GSM T Shirt Wholesale: Oversized S ₹205, M ₹220, L ₹225 Website Rate (10+ Piece)",
+   "fact_ids": [
+    "rate_oversize_260gsm",
+    "order_from_one_piece"
+   ],
+   "also_matches": [
+    "260 gsm t shirt",
+    "260 gsm t shirt price",
+    "260 gsm oversized t shirt"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "why": "5.54s: a label pill at the very bottom edge reading 'MODEL WEARING SMALL SIZE' is cut off by the bottom of the frame, with only the top half of the letters visible.; 8.7s: the same bottom label pill is still pushed off the bottom edge and cannot be read.; 17.98s: a dark label pill is again cut off a"
   }
  ]
 }
