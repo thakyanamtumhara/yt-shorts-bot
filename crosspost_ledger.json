@@ -6156,6 +6156,34 @@
    "booking_status": "accepted",
    "note": "Vizard accepted (code 2000); not proof of publication. Confirm after due time.",
    "url": "https://x.com/sale91_com"
+  },
+  {
+   "id": "raw20261207b-f-full-v4-instagram",
+   "label": "Raw 7-Dec ff: Full video: Full sleeve T-shirt — Instagram",
+   "platform": "instagram",
+   "rail": "publish-queue",
+   "due_ist": "2026-12-26 22:30",
+   "verify": "api",
+   "video_sha256": "f7fafbff37e1bbbb8857230f93dc4d3d225ed7d3e993a2ec869afcc2cb391144",
+   "approved_version": "f-full-v4",
+   "native_ai": false,
+   "match": "Full sleeve T-shirt aa rahi hai! 🙌",
+   "queue_file": "publish_queue/raw20261207b-f-full-v4.json",
+   "note": "Same edit at 1080p as the ticked f-full-v4 (sha f96e5810...). Held by publish_at 17:30; goes at the first publish_queue cron run after that, so it is checked from 22:30."
+  },
+  {
+   "id": "raw20261207b-f-full-v4-facebook",
+   "label": "Raw 7-Dec ff: Full video: Full sleeve T-shirt — Facebook Page",
+   "platform": "facebook",
+   "rail": "fb-page-api",
+   "due_ist": "2026-12-26 20:00",
+   "verify": "api",
+   "video_sha256": "f7fafbff37e1bbbb8857230f93dc4d3d225ed7d3e993a2ec869afcc2cb391144",
+   "approved_version": "f-full-v4",
+   "native_ai": false,
+   "match": "Full sleeve T-shirt aa rahi hai: 170 GSM bio wash, pehle Bla",
+   "fb_video_id": "2185971348668869",
+   "note": "Scheduled by Facebook itself (published=false + scheduled_publish_time 14:30Z), read back at booking (fb_page_video.yml run 51098342766)."
   }
  ]
 }
