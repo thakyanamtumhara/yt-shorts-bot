@@ -1,0 +1,28 @@
+{
+ "job": "raw20261207b-f-full-v4-fb",
+ "video_id": "2185971348668869",
+ "publish_at_ist": "2026-12-26 20:00",
+ "scheduled_at_utc": "2026-12-22T15:39:20+00:00",
+ "read_back": {
+  "id": "2185971348668869",
+  "title": "Full Sleeve T-Shirt Aa Rahi Hai! 170 GSM, Black | Pehen Ke Dekha, Size S | sale91.com",
+  "published": false,
+  "scheduled_publish_time": "2026-12-26T14:30:00+0000",
+  "status": {
+   "video_status": "ready",
+   "uploading_phase": {
+    "status": "complete"
+   },
+   "processing_phase": {
+    "status": "complete"
+   },
+   "publishing_phase": {
+    "status": "complete",
+    "publish_status": "scheduled",
+    "publish_time": "2026-12-26T14:30:00+0000"
+   }
+  },
+  "permalink_url": "/reel/2185971348668869/",
+  "length": 266.232
+ }
+}
