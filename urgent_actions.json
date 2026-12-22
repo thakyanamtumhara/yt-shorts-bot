@@ -1,5 +1,16 @@
 {
  "format": "urgent-actions-v1",
- "updated_at": "2026-12-06T09:37:03+05:30",
- "items": []
+ "updated_at": "2026-12-23T01:03:00+05:30",
+ "items": [
+  {
+   "id": "auto_short_stopped",
+   "owner": "content_watch",
+   "title": "Auto Short stopped: last one 19 Dec",
+   "detail": "No automatic Short for 2 working days. Why: the final AI review refused the video and the voice could not be made. Nothing to pay and no login. Tell any AI session: fix the daily Short.",
+   "action_url": "https://github.com/thakyanamtumhara/yt-shorts-bot/actions/runs/51016874880",
+   "evidence": "last 2026-12-19; missed 2; the final AI review refused the video and the voice could not be made",
+   "since": "2026-12-23T01:03:00+05:30",
+   "last_seen": "2026-12-23T01:03:00+05:30"
+  }
+ ]
 }
