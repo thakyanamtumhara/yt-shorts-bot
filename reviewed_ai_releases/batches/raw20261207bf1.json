@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261207bf1",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-22T14:52:52.796Z",
+  "videos": [
+    {
+      "id": "f1-launch-v3",
+      "version": "1",
+      "sha256": "e13c5f03df049245623b452680451d38bcb5469f46eafbbb92b26a4dbb550916",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
