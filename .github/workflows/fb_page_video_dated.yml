@@ -1,0 +1,63 @@
+name: Facebook Page video, dated booking (one run)
+
+# Facebook refused to book raw20261207b-a-full-v6 39 days ahead (HTTP 400 "scheduled publish time is invalid"
+# on 22-Dec-2026), so this books it once, 7 days before its Sat 30-Jan-2027 20:00 IST slot.
+# One run on 23-Jan (cron) only in 2027; it does nothing if the job already has its result file (that file is the
+# only guard against a second Facebook video). Telegram either way. Delete this workflow after 30-Jan-2027.
+
+on:
+  schedule:
+    - cron: '30 4 23 1 *'   # 23 Jan 04:30 UTC = 10:00 IST
+  workflow_dispatch:
+
+concurrency:
+  group: fb-page-video
+  cancel-in-progress: false
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      JOB: raw20261207b-a-full-v6.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Decide
+        id: go
+        run: |
+          if [ "$(date -u +%Y)" != "2027" ]; then echo "run=no" >> "$GITHUB_OUTPUT"; echo "not 2027: nothing to do"; exit 0; fi
+          if [ -f "fb_page_videos/${JOB%.json}.result.json" ]; then echo "run=no" >> "$GITHUB_OUTPUT"; echo "already booked"; exit 0; fi
+          echo "run=yes" >> "$GITHUB_OUTPUT"
+      - name: Schedule on the Page
+        if: steps.go.outputs.run == 'yes'
+        env:
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+        run: python3 tools/fb_page_video.py "fb_page_videos/${JOB}" --execute
+      - name: Keep the answer so a second run never posts twice
+        if: always() && steps.go.outputs.run == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add fb_page_videos/*.result.json || true
+          git commit -m "Facebook Page video scheduled: ${JOB} [skip ci]" || true
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+      - name: Telegram
+        if: always() && steps.go.outputs.run == 'yes'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "$OUTCOME" = "success" ]; then
+            TEXT="✅ Facebook Page: full premium acid wash video booked for Sat 30 Jan 8:00 PM IST (Facebook schedules it)."
+          else
+            TEXT="❌ Facebook Page booking of the full premium acid wash video FAILED. Tell any AI session: run fb_page_video.yml for ${JOB}. Logs: ${RUN_URL}"
+          fi
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_ALERT_CHAT_ID" ] && curl -s -m 20 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_ALERT_CHAT_ID}" --data-urlencode "text=${TEXT}" > /dev/null || true
