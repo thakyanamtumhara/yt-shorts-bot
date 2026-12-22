@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261207ba3",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-22T08:49:23.935Z",
+  "videos": [
+    {
+      "id": "a3-sell-it-v5",
+      "version": "1",
+      "sha256": "5a0b8ae537cf4e393aa1a1793dda206c624e16ac784c26850fc6ccd2a3e06ff4",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
