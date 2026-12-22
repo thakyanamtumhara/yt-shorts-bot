@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-21",
+ "last_upload": "2026-12-22",
  "old_note": "2026-12-21",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -124,8 +124,10 @@
    "s": "baseline"
   },
   "/ph/bio-rneck/3.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-22",
+   "id": "CIABIhAs-0oiv5XZIXa0ukMzLwhB",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/bio-rneck/4.webp": {
    "at": "2026-11-28",
@@ -198,8 +200,10 @@
    "src": "old"
   },
   "/ph/cotton-polo/10.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-22",
+   "id": "CIABIhBw-dXqkE4Vbzf284oLdOoJ",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/cotton-polo/13.webp": {
    "at": "2026-11-19",
@@ -884,8 +888,10 @@
    "src": "old"
   },
   "/ph/premium-polo/3.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-22",
+   "id": "CIABIhCtzTHKYCTvEzVpYGi6tHKB",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/premium-polo/4.webp": {
    "at": "2026-11-19",
