@@ -1,0 +1,35 @@
+name: Phone voice add
+# Adds voices of the ElevenLabs library to our account, so the phone agents can use them. Input: owner:voice:name, comma separated.
+on:
+  workflow_dispatch:
+    inputs:
+      voices:
+        description: 'public_owner_id:voice_id:our name, ...'
+        type: string
+        required: true
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          VOICES: ${{ inputs.voices }}
+          KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.error, urllib.request
+          bad = 0
+          for item in os.environ['VOICES'].split(','):
+              owner, voice, name = [x.strip() for x in item.split(':', 2)]
+              if not (owner.isalnum() and voice.isalnum()):
+                  sys.exit('bad id')
+              r = urllib.request.Request(f'https://api.elevenlabs.io/v1/voices/add/{owner}/{voice}',
+                                         data=json.dumps({'new_name': name}).encode(),
+                                         headers={'xi-api-key': os.environ['KEY'], 'Content-Type': 'application/json'})
+              try:
+                  print(name, 'added', json.loads(urllib.request.urlopen(r, timeout=30).read()).get('voice_id'))
+              except urllib.error.HTTPError as e:
+                  bad += 1
+                  print(name, 'HTTP', e.code, e.read().decode()[:200])
+          sys.exit(1 if bad else 0)
+          PY
