@@ -5905,6 +5905,20 @@
    "native_ai": false,
    "match": "Premium acid wash aa raha hai: real acid wash, powder nahi, ",
    "note": "Facebook refused the booking 39 days ahead (22-Dec, nothing posted); fb_page_video_dated.yml books it once on 23-Jan-2027 10:00 IST (Telegram either way)."
+  },
+  {
+   "id": "raw20261207b-a-full-v6-youtube",
+   "label": "Raw 7-Dec af: Full video: Premium acid wash preview — YouTube MAIN",
+   "platform": "youtube",
+   "rail": "api-scheduled",
+   "due_ist": "2027-01-30 19:00",
+   "verify": "manual",
+   "video_sha256": "2b56ce09b8fd4f9beeb509602dd7ec70abe2c124d73f354eb5ac9d2daaca3182",
+   "approved_version": "a-full-v6",
+   "native_ai": false,
+   "video_id": "BMPDFKJj_YI",
+   "url": "https://youtu.be/BMPDFKJj_YI",
+   "note": "MAIN owner API: private + exact publishAt read back at booking (Ketu ticked the exact file on the review page). Confirm public after due time."
   }
  ]
 }
