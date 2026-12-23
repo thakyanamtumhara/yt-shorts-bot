@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261221n2",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-23T09:51:58.611Z",
+  "videos": [
+    {
+      "id": "n2-colours-v4",
+      "version": "1",
+      "sha256": "459485a6006a79caaa6a8c2f6ff3c654f49651ec80e5eea2331551a2a2627f54",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
