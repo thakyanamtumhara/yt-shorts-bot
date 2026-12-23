@@ -3,7 +3,8 @@
     python -m tools.story_short.cut episode.json scene.mp4 out.mp4
 
 episode.json: {"cover": {"image", "lines": [...]}, "speakers": {"bhai": {"colour": "#..."}}, "question": "...",
-"captions": [{"who", "text", "start", "end"}], "music": {"file", "db"}, "trim": [start, end], "sounds": [{"file", "at", "db"}]}
+"lines": [see dub.py] or "captions": [{"who", "text", "start", "end"}], "tags": [{"text", "x", "y", "start", "end", "colour"}],
+"scene_mute": [[start, end]], "music": {"file", "db", "from"}, "trim": [start, end], "sounds": [{"file", "at", "db"}]}
 Caption times are the scene's own seconds. A caption shows up to three words at a time; the speaker's colour marks the
 word being said. Every caption sits above the buttons of YouTube and Instagram and never on the top badge.
 """
@@ -141,8 +142,29 @@ def question_image(text, small='Comment mein likho'):
     return image
 
 
+def tag_image(text, tint):
+    """A small name plate that pops up beside a character: "180 GSM"."""
+    face, width, height, box = fit(text, 460, 66, 44)
+    image = Image.new('RGBA', (width + 60, height + 44), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((0, 0, image.width - 1, image.height - 1), radius=24, fill=(12, 10, 22, 225), outline=colour(tint), width=5)
+    draw.text((30 - box[0], 22 - box[1]), text, font=face, fill=colour(tint))
+    return image
+
+
+def pop(layer, age):
+    """A quick grow with a small overshoot: 0.18 s."""
+    scale = min(1.0, 0.35 + age / 0.12 * 0.75) if age < 0.12 else 1.1 - 0.1 * min(1.0, (age - 0.12) / 0.08)
+    return layer if abs(scale - 1) < 0.01 else layer.resize((max(1, int(layer.width * scale)), max(1, int(layer.height * scale))), Image.LANCZOS)
+
+
 def finish(episode, scene, out, folder=None):
     folder = Path(folder or Path(scene).parent)
+    voices = None
+    if episode.get('lines'):
+        from tools.story_short.dub import lay
+        voices = Path(out).with_suffix('.voices.wav')
+        episode = {**episode, 'captions': lay(episode['lines'], folder, voices)}
     length, sound = probe(scene)
     first, last = (episode.get('trim') or [0, length])
     last = min(last, length)
@@ -154,6 +176,7 @@ def finish(episode, scene, out, folder=None):
     cover_path = Path(out).with_name(Path(out).stem + '-cover.png')
     cover.save(cover_path)
     states = [(start - first, end - first, image) for start, end, image in caption_states(episode['captions'], episode['speakers'])]
+    tags = [{**tag, 'image': tag_image(tag['text'], tag['colour']), 'start': tag['start'] - first, 'end': tag['end'] - first} for tag in episode.get('tags') or []]
     ask = question_image(episode['question']) if episode.get('question') else None
     ask_from = body - float(episode.get('question_seconds', 2.6))
     reader = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{first:.3f}', '-t', f'{body:.3f}', '-i', str(scene), '-vf',
@@ -177,6 +200,10 @@ def finish(episode, scene, out, folder=None):
             if start <= at < end:
                 image.alpha_composite(layer, ((W - layer.width) // 2, CAPTION_Y - layer.height // 2))
                 break
+        for tag in tags:
+            if tag['start'] <= at < tag['end']:
+                layer = pop(tag['image'], at - tag['start'])
+                image.alpha_composite(layer, (max(0, min(W - layer.width, int(tag['x'] - layer.width / 2))), max(0, int(tag['y'] - layer.height / 2))))
         if ask is not None and at >= ask_from:
             image.alpha_composite(with_alpha(ask, min(1.0, (at - ask_from) / QUESTION_FADE)), ((W - ask.width) // 2, 300))
         image.alpha_composite(badge, BADGE_XY)
@@ -186,19 +213,34 @@ def finish(episode, scene, out, folder=None):
     reader.terminate()
     if writer.wait() != 0:
         raise RuntimeError('video encode failed')
+    # Sound: the scene's own noises (its voices muted where ours speak), our voices, the hits, and the music that
+    # makes room for the voices by itself.
     given, filters, names = [], [], []
-    delay = int(COVER_HOLD * 1000)
+    delay, layout = int(COVER_HOLD * 1000), 'aresample=48000,aformat=channel_layouts=stereo'
     if sound and not episode.get('mute_scene'):
+        quiet = ''.join(f",volume=0:enable='between(t,{start - first:.3f},{end - first:.3f})'" for start, end in episode.get('scene_mute') or [])
         given += ['-ss', f'{first:.3f}', '-t', f'{body:.3f}', '-i', str(scene)]
-        filters.append(f"[{len(names)}:a]aresample=48000,aformat=channel_layouts=stereo,volume={episode.get('scene_db', 0)}dB,adelay={delay}:all=1[a0]")
-        names.append('[a0]')
-    for extra in [*(episode.get('sounds') or []), *([dict(episode['music'], at=0, music=True)] if episode.get('music') else [])]:
+        filters.append(f"[{len(names)}:a]{layout},volume={episode.get('scene_db', 0)}dB{quiet},adelay={delay}:all=1[a{len(names)}]")
+        names.append(f'[a{len(names)}]')
+    for extra in episode.get('sounds') or []:
         index = len(names)
         given += ['-i', str(folder / extra['file'])]
-        tail = f",atrim=0:{body:.3f},afade=t=out:st={max(0, body - 1.2):.3f}:d=1.2" if extra.get('music') else ''
-        filters.append(f"[{index}:a]aresample=48000,aformat=channel_layouts=stereo,volume={extra.get('db', 0)}dB{tail},"
-                       f"adelay={delay + int(max(0, extra['at'] - first) * 1000)}:all=1[a{index}]")
+        filters.append(f"[{index}:a]{layout},volume={extra.get('db', 0)}dB,adelay={delay + int(max(0, extra['at'] - first) * 1000)}:all=1[a{index}]")
         names.append(f'[a{index}]')
+    if voices:
+        index = len(names)
+        given += ['-ss', f'{first:.3f}', '-i', str(voices)]
+        filters.append(f"[{index}:a]{layout},apad,atrim=0:{body:.3f},adelay={delay}:all=1,asplit=2[a{index}][key]")
+        names.append(f'[a{index}]')
+    if episode.get('music'):
+        index, bed = len(names), episode['music']
+        given += ['-ss', f"{bed.get('from', 0):.3f}", '-i', str(folder / bed['file'])]
+        duck = '[key]sidechaincompress=threshold=0.03:ratio=6:attack=30:release=350' if voices else ''
+        filters.append(f"[{index}:a]{layout},atrim=0:{total:.3f},volume={bed.get('db', -14)}dB,afade=t=in:d=0.15,afade=t=out:st={total - 0.8:.3f}:d=0.8[bed]")
+        filters.append(f"[bed]{duck}[a{index}]" if duck else f'[bed]anull[a{index}]')
+        names.append(f'[a{index}]')
+    elif voices:
+        filters.append('[key]anullsink')
     mix = Path(out).with_suffix('.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *given, '-filter_complex', ';'.join(filters) + ';' + ''.join(names) +
                     f'amix=inputs={len(names)}:duration=longest:normalize=0,apad,atrim=0:{total:.3f}[a]', '-map', '[a]', '-c:a', 'pcm_s16le', str(mix)], check=True)
@@ -211,6 +253,8 @@ def finish(episode, scene, out, folder=None):
                     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-shortest', str(out)], check=True)
     silent.unlink()
     mix.unlink()
+    if voices:
+        voices.unlink()
     return {'final': str(out), 'cover': str(cover_path), 'seconds': round(total, 2)}
 
 
