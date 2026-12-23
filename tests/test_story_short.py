@@ -72,6 +72,32 @@ class Captions(unittest.TestCase):
         for current, following in zip(states, states[1:]):
             self.assertLessEqual(current[1], following[0] + 1e-6)
 
+    def test_a_phrase_starts_and_ends_where_the_voice_does(self):
+        loud = [0] * 10 + [900] * 30 + [0] * 10 + [900] * 5 + [0] * 20
+        self.assertEqual(dub.heard(0.3, 1.0, 0.0, 1.0, loud), (0.2, 0.8))
+        self.assertEqual(dub.heard(0.3, 0.7, 0.26, 0.72, loud), (0.26, 0.72))
+        self.assertEqual(dub.heard(0.56, 0.7, 0.0, 1.0, []), (0.56, 0.7))
+        self.assertAlmostEqual(dub.next_sound(0.8, 1.3, loud), 1.0)
+
+    def test_word_times_come_from_what_was_heard(self):
+        text = '[sad] सौ piece!'
+        take = {'segments': [{'dialogue_input_index': 0, 'character_start_index': 0, 'character_end_index': len(text)}],
+                'alignment': {'characters': list(text), 'character_start_times_seconds': [n / 10 for n in range(len(text))],
+                              'character_end_times_seconds': [(n + 1) / 10 for n in range(len(text))]}}
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'a.json').write_text(json.dumps(take))
+            own = dub.spoken_words(dub.open_take(folder, 'a'), 0)[0]
+            word = {'type': 'word', 'text': 'Piece.', 'start': own[1][1] + 0.4, 'end': own[1][2] + 0.4}
+            (Path(folder) / 'a-heard.json').write_text(json.dumps({'words': [{'type': 'word', 'text': '100', 'start': 1.1, 'end': 1.2}, word]}))
+            with self.assertRaises(ValueError):
+                dub.open_take(folder, 'a')
+            word['start'], word['end'] = own[1][1] + 0.4, own[1][2] + 0.4
+            (Path(folder) / 'a-heard.json').write_text(json.dumps({'words': [{'type': 'word', 'text': 'सौ', 'start': 1.0, 'end': 1.2}, word]}))
+            moved = dub.spoken_words(dub.open_take(folder, 'a'), 0)[0]
+        self.assertEqual([item[0] for item in moved], [item[0] for item in own])
+        self.assertAlmostEqual(moved[1][1], own[1][1] + 0.4)
+        self.assertAlmostEqual(moved[0][1], 1.0)
+
     def test_ink_is_there_only_while_its_thing_is(self):
         ink = [{'text': 'L', 'size': 80, 'colour': '#2A1B12', 'keys': [[1, 300, 500], [2, 300, 600]]}]
         for at, seen in ((0.9, False), (1.5, True), (2.0, False)):
