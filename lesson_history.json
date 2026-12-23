@@ -463,5 +463,20 @@
     "buyer_decision": "Aapko kaun sa size sabse zyada chahiye?",
     "video_id": "sX6uBX-xK-g",
     "published_on": "2026-12-19"
+  },
+  {
+    "topic": "Polo T Shirt Wholesale Market: Delhi Godown, 220 GSM ₹187, ₹249 Website Rate",
+    "intent_key": "where_to_buy_plain_polo_wholesale_delhi_godown_pickup_delivery",
+    "fact_ids": [
+      "made_tiruppur_stock_delhi",
+      "rate_cotton_polo",
+      "rate_premium_polo",
+      "delhi_bike_delivery",
+      "order_from_one_piece"
+    ],
+    "lesson": "220 GSM polo T shirt wholesale market Delhi mein dhoondh rahe ho? Hamara polo Tiruppur mein banta hai, ready stock Delhi ke apne godown mein hai. Website pe aaj ka rate: Cotton Matty Polo ₹187, 10 piece ya zyada pe. Premium Polo, honeycomb 100% cotton, ₹249; dono rate size 36 se 44 ke. Delhi NCR mein godown hours mein pickup ya same-day bike delivery milti hai. Pehle website se 1 piece sample rate pe mangao; GST aur delivery alag. Aapko Cotton Polo chahiye ya Premium Polo?",
+    "buyer_decision": "Hamara polo Tiruppur mein banta hai, ready stock Delhi ke apne godown mein hai.\nAapko Cotton Polo chahiye ya Premium Polo?",
+    "video_id": "12T8HbIx0JU",
+    "published_on": "2026-12-23"
   }
 ]

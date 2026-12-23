@@ -2,13 +2,6 @@
  "format": "daily-short-status-v1",
  "runs": [
   {
-   "date": "2026-11-18",
-   "published": false,
-   "reason": "no new topic passed the checks",
-   "detail": "TopicHold (read from the run log on 25-Nov-2026)",
-   "run": "44271889152"
-  },
-  {
    "date": "2026-11-19",
    "published": false,
    "reason": "the final AI review refused the video",
@@ -210,6 +203,13 @@
    "reason": "the final AI review refused the video",
    "detail": "AnswerHold: review: rejected by the final look; nothing was published",
    "run": "51016874880"
+  },
+  {
+   "date": "2026-12-23",
+   "published": true,
+   "reason": "",
+   "detail": "",
+   "run": "51292673967"
   }
  ]
 }

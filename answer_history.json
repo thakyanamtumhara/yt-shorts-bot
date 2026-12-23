@@ -656,6 +656,41 @@
     "screen/order_from_one_piece",
     "hoodie-320gsm/hoodie-320gsm-black-v2.mp4"
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "search_phrase": "polo t shirt wholesale market",
+   "intent_key": "where_to_buy_plain_polo_wholesale_delhi_godown_pickup_delivery",
+   "title": "Polo T Shirt Wholesale Market: Delhi Godown, 220 GSM ₹187, ₹249 Website Rate",
+   "fact_ids": [
+    "made_tiruppur_stock_delhi",
+    "rate_cotton_polo",
+    "rate_premium_polo",
+    "delhi_bike_delivery",
+    "order_from_one_piece"
+   ],
+   "also_matches": [
+    "polo t shirt wholesale market in delhi",
+    "polo t shirt wholesale price",
+    "polo t shirt wholesale"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": "12T8HbIx0JU",
+   "instagram": "18056456489816984",
+   "facebook": "29317130907957858",
+   "telegram": true,
+   "seconds": 37.26,
+   "pictures": [
+    "cotton-polo/cotton-polo.mp4",
+    "premium-polo/premium-polo-white.mp4",
+    "cotton-polo/1.webp",
+    "premium-polo/1.webp",
+    "cotton-polo/cotton-polo.mp4",
+    "screen/order_from_one_piece",
+    "cotton-polo/2.webp"
+   ]
   }
  ],
  "refused": [
