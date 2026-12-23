@@ -14,6 +14,9 @@ kinds
   dialogue   {"turns": [{"voice_id", "text"}], "stability", "seed", "model"}  → mp3 + timings
   judge      {"prompt", "files": ["clip.mp4", "voice.mp3"], "model"}  → what a watching and listening model says
   add_voice  {"voice_id", "public_owner_id", "name"}: a shared voice into our own list (needed before it can speak)
+  transcribe {"file"}: every word with its time (Hindi), for the captions and to prove what was really said
+  revoice    {"file", "voice_id", "model"}: the same performance in another voice, timing kept, so lips stay in sync
+  isolate    {"file"}: only the voices of a clip
   sfx        {"prompt", "seconds", "influence"}
   music      {"prompt", "seconds"}
 Files are looked for in story_in/ (an earlier run's artifact) and in assets/story/.
@@ -26,6 +29,7 @@ import mimetypes
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -266,6 +270,58 @@ def job_judge(job):
         raise JobError('no answer: ' + clean(json.dumps(reply)[:500]))
     (OUT / f"{job['id']}.txt").write_text(text)
     return {'files': [f"{job['id']}.txt"], 'model': model, 'says': text[:1500]}
+
+
+def sound_of(name):
+    """The file itself, or the sound track of a clip as mp3."""
+    path = find(name)
+    if path.suffix != '.mp4':
+        return path
+    out = OUT / (path.stem + '-sound.mp3')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(path), '-vn', '-b:a', '192k', str(out)], check=True)
+    return out
+
+
+def job_transcribe(job):
+    path = sound_of(job['file'])
+    with GATES['eleven']:
+        reply = requests.post(ELEVEN + '/speech-to-text', headers={'xi-api-key': secret('ELEVENLABS_API_KEY')}, timeout=600,
+                              data={'model_id': job.get('model', 'scribe_v2'), 'language_code': job.get('language', 'hi'), 'diarize': 'true',
+                                    'tag_audio_events': 'true', 'timestamps_granularity': 'word'},
+                              files={'file': (path.name, path.read_bytes(), 'audio/mpeg')})
+    if not reply.ok:
+        raise JobError(f'HTTP {reply.status_code}: {clean(reply.text)}')
+    data = reply.json()
+    (OUT / f"{job['id']}.json").write_text(json.dumps(data, ensure_ascii=False))
+    return {'files': [f"{job['id']}.json"], 'text': data.get('text')}
+
+
+def job_revoice(job):
+    need_credit()
+    path = sound_of(job['file'])
+    with GATES['eleven']:
+        reply = requests.post(f"{ELEVEN}/speech-to-speech/{job['voice_id']}", params={'output_format': 'mp3_44100_192'}, timeout=600,
+                              headers={'xi-api-key': secret('ELEVENLABS_API_KEY')},
+                              data={'model_id': job.get('model', 'eleven_multilingual_sts_v2'),
+                                    'remove_background_noise': 'true' if job.get('clean') else 'false',
+                                    'voice_settings': json.dumps(job.get('settings') or {'stability': 0.4, 'similarity_boost': 0.8, 'style': 0.3})},
+                              files={'audio': (path.name, path.read_bytes(), 'audio/mpeg')})
+    if not reply.ok:
+        raise JobError(f'HTTP {reply.status_code}: {clean(reply.text)}')
+    (OUT / f"{job['id']}.mp3").write_bytes(reply.content)
+    return {'files': [f"{job['id']}.mp3"]}
+
+
+def job_isolate(job):
+    need_credit()
+    path = sound_of(job['file'])
+    with GATES['eleven']:
+        reply = requests.post(ELEVEN + '/audio-isolation', headers={'xi-api-key': secret('ELEVENLABS_API_KEY')}, timeout=600,
+                              files={'audio': (path.name, path.read_bytes(), 'audio/mpeg')})
+    if not reply.ok:
+        raise JobError(f'HTTP {reply.status_code}: {clean(reply.text)}')
+    (OUT / f"{job['id']}.mp3").write_bytes(reply.content)
+    return {'files': [f"{job['id']}.mp3"]}
 
 
 def job_sfx(job):

@@ -26,6 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q requests
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Bring earlier pieces
         if: ${{ inputs.from_runs != '' }}
         env:
