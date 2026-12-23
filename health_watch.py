@@ -287,7 +287,7 @@ def check_google():
 
 
 def check_replicate():
-    key, label, sev = "replicate", "Replicate (background music)", WARN
+    key, label, sev = "replicate", "Replicate (AI scenes for the story Shorts)", WARN
     tok = _env("REPLICATE_API_TOKEN")
     if not tok:
         return Result(key, label, sev, True, "not configured — skipped")

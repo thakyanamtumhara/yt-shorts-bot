@@ -11,7 +11,7 @@ on:
 
 concurrency:
   group: replicate-credit
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -45,7 +45,8 @@ jobs:
           done
           exit 1
       - name: Tell Ketu when the check itself is broken
-        if: failure()
+        # A story morning can run this 30 times: only the two daily checks may write to Telegram.
+        if: failure() && github.event_name == 'schedule'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
