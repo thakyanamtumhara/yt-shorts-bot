@@ -4,7 +4,7 @@
 
 episode.json: {"cover": {"image", "lines": [...]}, "speakers": {"bhai": {"colour": "#..."}}, "question": "...",
 "lines": [see dub.py] or "captions": [{"who", "text", "start", "end"}], "tags": [{"text", "x", "y", "start", "end", "colour"}],
-"scene_mute": [[start, end]], "hold": seconds, "music": {"file", "db", "from"}, "trim": [start, end], "sounds": [{"file", "at", "db"}]}
+"scene_mute": [[start, end]], "hold": seconds, "music": {"file", "db", "from"} or a list of them with "at", "trim": [start, end], "sounds": [{"file", "at", "db"}]}
 Caption times are the scene's own seconds. A caption shows up to three words at a time; the speaker's colour marks the
 word being said. Every caption sits above the buttons of YouTube and Instagram and never on the top badge.
 """
@@ -238,13 +238,23 @@ def finish(episode, scene, out, folder=None):
         given += ['-ss', f'{first:.3f}', '-i', str(voices)]
         filters.append(f"[{index}:a]{layout},apad,atrim=0:{body:.3f},adelay={delay}:all=1,asplit=2[a{index}][key]")
         names.append(f'[a{index}]')
-    if episode.get('music'):
-        index, bed = len(names), episode['music']
-        given += ['-ss', f"{bed.get('from', 0):.3f}", '-i', str(folder / bed['file'])]
-        duck = '[key]sidechaincompress=threshold=0.03:ratio=6:attack=30:release=350' if voices else ''
-        filters.append(f"[{index}:a]{layout},atrim=0:{total:.3f},volume={bed.get('db', -14)}dB,afade=t=in:d=0.15,afade=t=out:st={total - 0.8:.3f}:d=0.8[bed]")
-        filters.append(f"[bed]{duck}[a{index}]" if duck else f'[bed]anull[a{index}]')
-        names.append(f'[a{index}]')
+    beds = episode.get('music') or []
+    beds = beds if isinstance(beds, list) else [beds]
+    if beds:
+        # One piece or several: each starts at its scene second ("at") from its own second ("from") and ends where the next begins.
+        parts = []
+        for number, bed in enumerate(beds):
+            begin = COVER_HOLD + bed['at'] - first if 'at' in bed else 0.0
+            end = COVER_HOLD + beds[number + 1]['at'] - first if number + 1 < len(beds) else total
+            fade = 0.8 if number + 1 == len(beds) else 0.12
+            index = len(names) + number
+            given += ['-ss', f"{bed.get('from', 0):.3f}", '-i', str(folder / bed['file'])]
+            filters.append(f"[{index}:a]{layout},atrim=0:{end - begin:.3f},volume={bed.get('db', -14)}dB,afade=t=in:d=0.04,"
+                           f"afade=t=out:st={end - begin - fade:.3f}:d={fade},adelay={int(begin * 1000)}:all=1[m{number}]")
+            parts.append(f'[m{number}]')
+        filters.append(f"{''.join(parts)}amix=inputs={len(parts)}:duration=longest:normalize=0[bed]")
+        filters.append('[bed][key]sidechaincompress=threshold=0.03:ratio=6:attack=30:release=350[music]' if voices else '[bed]anull[music]')
+        names.append('[music]')
     elif voices:
         filters.append('[key]anullsink')
     mix = Path(out).with_suffix('.wav')
