@@ -18,7 +18,7 @@ kinds
   revoice    {"file", "voice_id", "model"}: the same performance in another voice, timing kept, so lips stay in sync
   isolate    {"file"}: only the voices of a clip
   sfx        {"prompt", "seconds", "influence"}
-  music      {"prompt", "seconds"}
+  music      {"prompt"}
 Files are looked for in story_in/ (an earlier run's artifact) and in assets/story/.
 """
 
@@ -335,12 +335,16 @@ def job_sfx(job):
 
 
 def job_music(job):
-    need_credit()
-    body = {'prompt': job['prompt'], 'music_length_ms': int(float(job.get('seconds', 40)) * 1000), 'model_id': job.get('model', 'music_v2_5'),
-            'force_instrumental': True}
-    reply = post(ELEVEN + '/music', 'eleven', headers={'xi-api-key': secret('ELEVENLABS_API_KEY')}, json=body)
-    (OUT / f"{job['id']}.mp3").write_bytes(reply.content)
-    return {'files': [f"{job['id']}.mp3"]}
+    """Lyria 4: one request makes 45 s or more of 48 kHz stereo; the cutter trims it."""
+    model = job.get('model', 'lyria-4')
+    reply = post(GOOGLE + '/interactions', 'google', headers={'x-goog-api-key': secret('GEMINI_PREPAY_KEY', 'GOOGLE_API_KEY'), 'Api-Revision': '2026-05-20'},
+                 json={'model': model, 'input': job['prompt'], 'store': False}).json()
+    sounds = [node for node in walk(reply, lambda node: node.get('type') == 'audio' and node.get('data'))]
+    if not sounds:
+        raise JobError('no music came back: ' + clean(json.dumps(reply)[:500]))
+    name = job['id'] + ('.wav' if 'wav' in str(sounds[-1].get('mime_type')) else '.mp3')
+    (OUT / name).write_bytes(base64.b64decode(sounds[-1]['data']))
+    return {'files': [name], 'model': model, 'usd': 0.10}
 
 
 KINDS = {name[4:]: function for name, function in list(globals().items()) if name.startswith('job_')}
@@ -365,7 +369,7 @@ def main():
     with ThreadPoolExecutor(max_workers=10) as pool:
         results = list(pool.map(one, jobs))
     (OUT / 'report.json').write_text(json.dumps(results, ensure_ascii=False, indent=1))
-    print(f"{sum(item['ok'] for item in results)} of {len(results)} made, about ${sum(item.get('usd') or 0 for item in results):.2f} of clips")
+    print(f"{sum(item['ok'] for item in results)} of {len(results)} made, about ${sum(item.get('usd') or 0 for item in results):.2f} on Google")
     return 0 if any(item['ok'] for item in results) else 1
 
 
