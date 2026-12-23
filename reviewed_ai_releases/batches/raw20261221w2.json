@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261221w2",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-23T09:39:17.635Z",
+  "videos": [
+    {
+      "id": "w2-plan-v4",
+      "version": "1",
+      "sha256": "283fc6973fa8e5ae39425968db5f28c2c4249c72cdbad8a04840e55dbac9fb74",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
