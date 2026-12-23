@@ -2,8 +2,9 @@
 
 Only real, owner-fixable problems belong here (billing, expired logins). Each
 writer owns its items: health_watch (critical dependency checks) and
-replicate (actual Replicate results from the daily run and the weekly image
-self-test; health_watch's account ping cannot see billing refusals). A writer can only add or clear its own items, so one check
+replicate (tools/replicate_credit.py, twice a day and after every story job, the
+old daily run and the weekly image self-test; health_watch's account ping cannot
+see billing refusals). A writer can only add or clear its own items, so one check
 never erases another's evidence. The repo is public: no secrets, amounts or
 account numbers in the text.
 """
@@ -19,7 +20,8 @@ IST = timezone(timedelta(hours=5, minutes=30))
 FORMAT = 'urgent-actions-v1'
 ACTIONS = {
     'replicate_credit': ('Recharge Replicate',
-                         'Reels go out without background music, and blogs and Instagram carousels get no images. '
+                         'The credit is finished, so new AI story videos (Godam Ke Kisse) cannot be made. '
+                         'The normal daily Short still goes out. '
                          'Log in with "Sign in with GitHub" (thakyanamtumhara).',
                          'https://replicate.com/account/billing'),
     'elevenlabs': ('ElevenLabs credits (ankitgupta780)',

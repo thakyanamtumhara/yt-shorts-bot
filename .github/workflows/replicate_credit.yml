@@ -1,0 +1,55 @@
+name: Replicate credit check
+# Puts "Recharge Replicate" on the WWbun top bar when the credit is finished, and takes it off after a recharge.
+on:
+  schedule:
+    - cron: '10 3 * * *'     # 08:40 IST
+    - cron: '10 11 * * *'    # 16:40 IST
+  workflow_run:
+    workflows: ['Story Short pieces']
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: replicate-credit
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - name: Ask Replicate for one tiny job
+        env:
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+        run: python -m tools.replicate_credit
+      - name: Save the WWbun to-do list
+        run: |
+          git config user.name "YT Shorts Bot"
+          git config user.email "bot@sale91.com"
+          git add urgent_actions.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Replicate credit check [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || git rebase --abort || true
+            git push origin HEAD:main && exit 0
+            sleep $((i*10))
+          done
+          exit 1
+      - name: Tell Ketu when the check itself is broken
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          curl -s -m 20 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_ALERT_CHAT_ID}" \
+            --data-urlencode "text=⚠️ The Replicate credit check could not get an answer, so WWbun may not warn about an empty balance. It tries again by itself. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" -o /dev/null
