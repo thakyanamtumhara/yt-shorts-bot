@@ -1,0 +1,53 @@
+name: Story Short pieces
+# Makes pictures, clips, voices, sounds and music for a story Short (tools/story_short/gen.py). Publishes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: 'JSON list of jobs (see tools/story_short/gen.py)'
+        required: true
+      from_runs:
+        description: 'Run ids whose pieces these jobs use (space separated)'
+        default: ''
+      label:
+        description: 'Short name shown in the run list'
+        default: ''
+run-name: Story Short pieces ${{ inputs.label }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - name: Bring earlier pieces
+        if: ${{ inputs.from_runs != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ inputs.from_runs }}
+        run: |
+          mkdir -p story_in
+          for id in $RUNS; do
+            [[ "$id" =~ ^[0-9]+$ ]] || exit 1
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -n story-pieces -D "story_in/$id"
+          done
+      - name: Make the pieces
+        env:
+          STORY_JOBS: ${{ inputs.jobs }}
+          GEMINI_PREPAY_KEY: ${{ secrets.GEMINI_PREPAY_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+        run: python -m tools.story_short.gen
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: story-pieces
+          path: story_out/
+          retention-days: 14

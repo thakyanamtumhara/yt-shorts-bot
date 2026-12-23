@@ -5,3 +5,5 @@ client_secret.json
 new_youtube_token.json
 *.env
 answer_out/
+story_out/
+story_in/
