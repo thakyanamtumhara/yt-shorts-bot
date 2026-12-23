@@ -128,6 +128,11 @@ class Queue(unittest.TestCase):
         with mock.patch.object(waiting, 'QUEUE', self.path), mock.patch.object(waiting, 'due', side_effect=RuntimeError('x')):
             self.assertIsNone(run.story_for(self.today, {'published': []}, log=lambda *_: None))
 
+    def test_the_series_name_wins_over_a_word_in_the_title(self):
+        source = (run.ROOT / 'daily_short.py').read_text(encoding='utf-8')
+        for name in ('TOPIC_SERIES_TAGS', 'SERIES_PLAYLISTS', 'IG_NICHE_HASHTAGS'):
+            self.assertRegex(source, name + r' = \{\n(    #.*\n)?    "godam_ke_kisse"')
+
     def test_a_story_never_rests_an_answer(self):
         history = {'published': [{'date': '2026-12-25', 'kind': 'story', 'intent_key': 's', 'youtube': 'x'}], 'refused': []}
         self.assertEqual(run.taken(history, self.today), [])

@@ -567,6 +567,11 @@ BASE_TAGS = [
 
 # Series-specific tags — matched by keywords in the topic string
 TOPIC_SERIES_TAGS = {
+    # The puppet series: first, so its own name wins over a word like "gsm" in the title.
+    "godam_ke_kisse": {
+        "keywords": ["godam ke kisse"],
+        "tags": ["godam ke kisse", "t shirt cartoon hindi", "stop motion hindi", "hindi comedy short", "t shirt business india"],
+    },
     "fabric_gsm": {
         "keywords": ["gsm", "fabric", "cotton", "yarn", "knit", "jersey", "fleece",
                       "interlock", "pique", "rib", "slub", "organic", "bamboo",
@@ -680,6 +685,7 @@ def get_topic_hashtags(topic):
         "business_tips": ["#BusinessTips", "#PrintingBusiness", "#SmallBusiness", "#Startup"],
         "quality_checks": ["#QualityCheck", "#FabricTesting", "#Biowash", "#CottonQuality"],
         "product_style": ["#OversizedTshirt", "#PoloTshirt", "#HoodieBlank", "#Streetwear"],
+        "godam_ke_kisse": ["#GodamKeKisse", "#HindiComedy", "#StopMotion"],
         "myth_busters": ["#MythBusted", "#TshirtMyths", "#FactCheck", "#CommonMistakes"],
     }
 
@@ -703,6 +709,7 @@ def get_topic_hashtags(topic):
 # a keyword-rich first caption line (IG search indexes captions), and an
 # explicit send/save CTA. Kept separate from the YouTube pools above.
 IG_NICHE_HASHTAGS = {
+    "godam_ke_kisse": ["#godamkekisse", "#clothingbrandindia", "#hindicomedy"],
     "fabric_gsm": ["#fabricquality", "#cottontshirt", "#gsmfabric"],
     "customer_stories": ["#b2bindia", "#businesslessons", "#tshirtmanufacturer"],
     "printing_methods": ["#dtfprinting", "#screenprinting", "#customtshirts"],
@@ -1751,6 +1758,10 @@ def pin_comment(youtube, video_id, comment_text=None):
 
 # Map topic series → playlist title + description
 SERIES_PLAYLISTS = {
+    "godam_ke_kisse": {
+        "title": "Godam Ke Kisse | T-shirts ki raat wali baatein",
+        "description": "Raat ko godam band hota hai, tab T-shirts baat karti hain. Chhote funny kisse, har ek mein ek kaam ki baat. AI se banaye gaye cotton puppets.",
+    },
     "fabric_gsm": {
         "title": "Fabric & GSM Knowledge | Sale91.com",
         "description": "Plain t-shirt ka fabric samjho — GSM, cotton types, yarn count, shrinkage sab kuch. B2B textile knowledge for printing businesses.",
