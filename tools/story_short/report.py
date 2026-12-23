@@ -81,7 +81,9 @@ def message(shorts, youtube, instagram, stories, today):
     ahead = sorted((story['day'], story['title_instagram']) for story in stories if story['day'] >= today.isoformat())
     told = sum(item['kind'] == 'story' for item in shorts)
     text = ['🎭 Godam Ke Kisse, last 30 days (middle Short of each kind):']
-    text += lines_for(shorts, youtube, 'youtube', 'YouTube', ('views', 'likes', 'comments'))
+    names = ('views', 'likes', 'comments')
+    text += [line for line in lines_for(shorts, youtube, 'youtube', 'YouTube @sale91_com', names) if 'Stories (0)' not in line]
+    text += lines_for(shorts, youtube, 'main_youtube', 'Main YouTube', names)[:1]
     text += lines_for(shorts, instagram, 'instagram', 'Instagram', ('views', 'likes', 'comments', 'shares', 'saved'))
     if told < ENOUGH:
         text.append(f'Only {told} stories counted so far; {ENOUGH} are needed to judge.')
@@ -105,7 +107,7 @@ def main():
     shorts = counted(published, today)
     if not shorts:
         raise RuntimeError('no published Short to count; the history file may be broken')
-    youtube = youtube_numbers([item['youtube'] for item in shorts if item.get('youtube')])
+    youtube = youtube_numbers([item[key] for item in shorts for key in ('youtube', 'main_youtube') if item.get(key)])
     instagram = instagram_numbers([item['instagram'] for item in shorts if item.get('instagram')])
     if not youtube or not instagram:
         raise RuntimeError('YouTube or Instagram gave no numbers')

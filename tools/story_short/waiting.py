@@ -2,7 +2,8 @@
 
     story_queue/<id>.json: {"format": "story-short-v1", "id", "day": "2026-12-26", "approved_sha256", "video_url", "cover_url",
     "cover_sha256", "seconds", "title_youtube", "title_instagram", "description", "tags", "cover": [...], "comment_question",
-    "owner_comment", "ig_caption", "search_phrase", "intent_key", "lines": [{"say"}], "fact_ids": []}
+    "owner_comment", "ig_caption", "search_phrase", "intent_key", "lines": [{"say"}], "fact_ids": [],
+    "main_youtube": its video id when it is already booked on MAIN (then the run makes no second YouTube upload)}
 
 On its day the daily run posts the story in place of an answer Short, through the same upload code. The file that goes out
 is byte for byte the file that was watched and approved: `approved_sha256` is checked after the download. A story that
@@ -40,6 +41,8 @@ def read(path):
         raise StoryHold(f'{Path(path).name}: day or fingerprint is not written correctly')
     if not (data['video_url'].startswith(HOME) and data['cover_url'].startswith(HOME)):
         raise StoryHold(f'{Path(path).name}: the files must be on our own website')
+    if 'main_youtube' in data and not re.fullmatch(r'[A-Za-z0-9_-]{11}', str(data['main_youtube'])):
+        raise StoryHold(f'{Path(path).name}: main_youtube is not a video id')
     if len(data['title_youtube']) > 100:
         raise StoryHold(f'{Path(path).name}: the YouTube title is over 100 characters')
     return data
@@ -92,5 +95,6 @@ def bring(story, folder, today=None):
     plan = {**story, 'evidence': {}}
     report = {'final': final, 'cover': cover, 'seconds': story['seconds'], 'pictures': []}
     entry = {'date': today.isoformat() if today else story['day'], 'kind': 'story', 'story': story['id'], 'search_phrase': story['search_phrase'],
-             'intent_key': story['intent_key'], 'title': story['title_youtube'], 'fact_ids': story['fact_ids']}
+             'intent_key': story['intent_key'], 'title': story['title_youtube'], 'fact_ids': story['fact_ids'],
+             **({'main_youtube': story['main_youtube']} if story.get('main_youtube') else {})}
     return plan, report, entry

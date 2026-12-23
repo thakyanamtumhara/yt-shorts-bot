@@ -2,10 +2,12 @@ from datetime import date
 import hashlib
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest import mock
 
+from tools import content_watch
 from tools.answer_short import run
 from tools.story_short import cut, dub, report, waiting
 
@@ -121,7 +123,7 @@ class Captions(unittest.TestCase):
         self.assertEqual([(item['youtube'], item['kind']) for item in shorts], [('s', 'story'), ('a', 'answer')])
         youtube = {'s': {'views': 900, 'likes': 9, 'comments': 3}, 'a': {'views': 100, 'likes': 1, 'comments': 0}}
         text = report.message(shorts, youtube, {'S': {'views': 5}}, [], today)
-        self.assertIn('YouTube · Stories (1): 900 views, 9 likes, 3 comments', text)
+        self.assertIn('YouTube @sale91_com · Stories (1): 900 views, 9 likes, 3 comments', text)
         self.assertIn('Instagram · Normal (0): none yet', text)
         self.assertIn('No story is waiting', text)
         text = report.message(shorts, youtube, {}, [{'day': '2027-01-06', 'title_instagram': 'X'}], today)
@@ -188,6 +190,52 @@ class Queue(unittest.TestCase):
             self.video = b'another video'
             with self.assertRaises(waiting.StoryHold):
                 waiting.bring(self.story, self.path)
+
+    def published(self, **more):
+        """What publish() does with this story when every place answers yes."""
+        self.story.update(more)
+        self.write()
+        with mock.patch.object(waiting.requests, 'get', self.get):
+            plan, report, entry = waiting.bring(self.due(), self.path)
+        ds = mock.MagicMock(COVER_META={}, SCHEDULE_PUBLISH=True, TOPIC_HISTORY_FILE='none')
+        ds.upload_to_youtube.return_value = ('A' * 11, 'link')
+        ds.cross_post_to_instagram.return_value = '123'
+        ds.publish_fb_reel.return_value = '456'
+        with mock.patch.dict(sys.modules, {'daily_short': ds}), mock.patch('tools.daily_topic_selection.consume_uploaded_topic'), \
+                mock.patch('tools.youtube_status.post_daily_ai_comment'):
+            went = run.publish(plan, report, log=lambda *_: None)
+        return ds, went, entry
+
+    def test_a_story_booked_on_main_is_not_uploaded_a_second_time(self):
+        ds, went, entry = self.published(main_youtube='M' * 11)
+        ds.upload_to_youtube.assert_not_called()
+        self.assertEqual(went, {'youtube': None, 'instagram': '123', 'facebook': '456', 'telegram': True})
+        self.assertEqual(entry['main_youtube'], 'M' * 11)
+        history = {'published': [{**entry, **went, 'date': '2026-12-26'}], 'refused': []}
+        self.assertTrue(run.out_today(history, self.today))
+        self.assertIsNone(self.due(history['published']))
+        (self.path / 'answer_history.json').write_text(json.dumps(history))
+        self.assertEqual(content_watch.last_short(self.path), self.today)
+
+    def test_without_a_main_video_a_story_still_goes_to_youtube(self):
+        ds, went, entry = self.published()
+        ds.upload_to_youtube.assert_called_once()
+        self.assertEqual(went['youtube'], 'A' * 11)
+        self.assertNotIn('main_youtube', entry)
+
+    def test_a_wrong_main_id_stops_the_story(self):
+        self.story['main_youtube'] = 'booked'
+        self.write()
+        self.assertIsNone(self.due())
+
+    def test_the_monday_report_reads_a_story_from_main(self):
+        shorts = report.counted([{'date': '2026-12-25', 'kind': 'story', 'youtube': None, 'main_youtube': 'm', 'instagram': 'S'},
+                                 {'date': '2026-12-26', 'youtube': 'a', 'instagram': 'A'}], date(2027, 1, 4))
+        numbers = {'m': {'views': 4000, 'likes': 40, 'comments': 7}, 'a': {'views': 100, 'likes': 1, 'comments': 0}}
+        text = report.message(shorts, numbers, {}, [], date(2027, 1, 4))
+        self.assertIn('Main YouTube · Stories (1): 4,000 views, 40 likes, 7 comments', text)
+        self.assertIn('YouTube @sale91_com · Normal (1): 100 views', text)
+        self.assertNotIn('YouTube @sale91_com · Stories', text)
 
     def test_a_story_that_missed_its_day_goes_out_soon_after(self):
         day = self.today

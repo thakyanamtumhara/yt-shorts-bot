@@ -192,7 +192,9 @@ def publish(plan, report, log=print):
             job()
         except Exception as error:
             log(f'   ⚠️ {label} not refreshed ({type(error).__name__})')
-    if youtube:
+    if plan.get('main_youtube'):
+        log(f"   YouTube: already booked on MAIN ({plan['main_youtube']}); no second upload")
+    elif youtube:
         try:
             video_id, url = ds.upload_to_youtube(youtube, final, plan['title_youtube'], description, plan['tags'], topic=topic)
             if re.fullmatch(r'[A-Za-z0-9_-]{11}', str(video_id)):
