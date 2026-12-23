@@ -35,10 +35,21 @@ REST_DAYS = 120
 RESTING_MAX = 8
 REFUSED_MAX = 4
 RELEASE_KEEP = 4
+# A voice, video or final-look stop used to cost the whole day, and the same question could take the next day too
+# (21 and 22-Dec-2026). Now that question rests and the same run makes another one, up to this many Shorts.
+SHORTS_TRIED = 3
 
 
 class AnswerHold(RuntimeError):
     pass
+
+
+class ShortStopped(RuntimeError):
+    """This question's Short cannot go out (voice, video or final look); another question may."""
+
+    def __init__(self, reason, entry):
+        super().__init__(reason)
+        self.entry = entry
 
 
 def flag(name):
@@ -113,11 +124,26 @@ def out_today(history, today):
                for item in history['published'])
 
 
+CAPTION_END = 'Plain T-shirts, hoodies, DTF print · 1 piece sample bhi · sale91.com (link in bio)'
+
+
+def owner_comment(plan):
+    """The first comment under the video: the answer in one line, then the question a buyer can reply to."""
+    return plan['lines'][1]['say'].strip() + '\n' + plan['comment_question'].strip()
+
+
+def instagram_caption(plan):
+    """The hook alone on the first line (it is all a viewer sees before "more"), the answer, the question, the shop."""
+    answer = ' '.join(line['say'].strip() for line in plan['lines'][1:3])
+    return '\n\n'.join([plan['title_instagram'].strip(), answer, plan['comment_question'].strip() + ' 👇', CAPTION_END])
+
+
 def topic_for(plan):
     from tools.daily_topic_selection import SelectedTopic
     return SelectedTopic({'topic': plan['title_youtube'], 'buyer_question': plan['search_phrase'],
                           'intent_key': plan['intent_key'], 'lesson': ' '.join(line['say'] for line in plan['lines']),
-                          'buyer_decision': plan['comment_question'], 'fact_ids': plan['fact_ids'],
+                          'buyer_decision': owner_comment(plan), 'ig_caption': instagram_caption(plan),
+                          'fact_ids': plan['fact_ids'],
                           'evidence': plan['evidence']})
 
 
@@ -168,8 +194,8 @@ def publish(plan, report, log=print):
                 consume_uploaded_topic(ds.TOPIC_HISTORY_FILE, topic, video_id)
                 for label, job in (
                         ('owner comment', lambda: post_daily_ai_comment(
-                            youtube, video_id, plan['comment_question'],
-                            lambda: ds.pin_comment(youtube, video_id, comment_text=plan['comment_question']),
+                            youtube, video_id, owner_comment(plan),
+                            lambda: ds.pin_comment(youtube, video_id, comment_text=owner_comment(plan)),
                             scheduled=ds.SCHEDULE_PUBLISH)),
                         ('cover', lambda: ds.upload_thumbnail(youtube, video_id, cover)),
                         ('playlist', lambda: ds.add_to_playlist(youtube, video_id, topic))):
@@ -193,7 +219,7 @@ def publish(plan, report, log=print):
                                      bot_youtube_id=went['youtube'])
     except Exception as error:
         log(f'   ❌ Instagram post failed ({type(error).__name__}: {str(error)[:160]})')
-    caption = f"{plan['title_instagram']}\n\n{plan['description'].strip()}\n\n📦 Order: Sale91.com"
+    caption = instagram_caption(plan).replace(' (link in bio)', '')
     try:
         went['facebook'] = ds.publish_fb_reel(final, caption, cover_path=cover) or None
     except Exception as error:
@@ -207,7 +233,7 @@ def publish(plan, report, log=print):
 
 def main(log=print):
     from tools import voice_runtime
-    from tools.answer_short import demand, facts, render, review, screens, voice, write
+    from tools.answer_short import demand, facts
     now = datetime.now(IST)
     today = now.date()
     dry = flag('ANSWER_DRY')
@@ -232,6 +258,36 @@ def main(log=print):
         return 0
     import anthropic
     client = anthropic.Anthropic()
+    pinned = os.environ.get('ANSWER_PLAN', '').strip() or os.environ.get('ANSWER_QUESTION', '').strip()
+    for attempt in range(1, SHORTS_TRIED + 1):
+        try:
+            plan, report, entry = make_short(client, sheet, bank, history, today, dry, log)
+            break
+        except ShortStopped as stop:
+            history['refused'] = (history['refused'] + [{**stop.entry, 'why': str(stop)[:300]}])[-40:]
+            if not dry:
+                save_history(history)
+            if pinned or attempt == SHORTS_TRIED:
+                raise AnswerHold(f'{stop}; nothing was published') from stop
+            log(f"   \"{stop.entry['search_phrase']}\" stopped ({stop}); making another question's Short")
+    if dry:
+        publish_check(plan, log=log)
+        log(f"   DRY run complete: {report['final']}")
+        return 0
+    went = publish(plan, report, log=log)
+    log(f'   published: {json.dumps(went)}')
+    if not (went['youtube'] or went['instagram']):
+        raise AnswerHold('the video was made and approved but neither YouTube nor Instagram took it')
+    history['published'].append({**entry, **went, 'seconds': report['seconds'],
+                                 'pictures': [item['key'] for item in report['pictures']]})
+    save_history(history)
+    log('✅ Answer Short published')
+    return 0
+
+
+def make_short(client, sheet, bank, history, today, dry, log=print):
+    """One finished, approved Short: (plan, report, history entry). ShortStopped = this question cannot go out."""
+    from tools.answer_short import render, review, screens, voice, write
     plan_file = os.environ.get('ANSWER_PLAN', '').strip()
     if plan_file:
         plan = json.loads(Path(plan_file).read_text(encoding='utf-8'))
@@ -259,41 +315,29 @@ def main(log=print):
     key = os.environ.get('ELEVENLABS_API_KEY', '').strip()
     if not key:
         raise AnswerHold('no ElevenLabs key: the voice cannot be made')
-    spoken = voice.speak(plan, OUT, key, sheet['normalize'])
-    log(f"   voice: {spoken['duration']:.1f} s on {spoken['model_id']}, every word timed")
-    slug = re.sub(r'[^a-z0-9]+', '-', plan['search_phrase'].lower()).strip('-')[:60]
-    # Pictures of the last 12 published Shorts, oldest first: the render shows the least recently used ones first.
-    recent = [key for item in history['published'][-12:] for key in item.get('pictures') or []]
-    report = render.render(plan, sheet, spoken, OUT, OUT / f'{today.isoformat()}-{slug}.mp4', recent=recent)
-    log(f"   video: {report['seconds']} s, {sum(item['kind'] == 'video' for item in report['pictures'])} real clips + "
-        f"{sum(item['kind'] == 'photo' for item in report['pictures'])} real photos + "
-        f"{sum(item['kind'] == 'screen' for item in report['pictures'])} website screens, music {'on' if report['music'] else 'OFF'}")
-    model = plan['model'] if plan['model'].startswith('claude-') else write.pick_model(client)
-    verdict = review.check(client, model, plan, report, spoken, OUT)
-    log(f"   final look: {verdict['decision']} — {verdict['notes']}")
-    for problem in verdict['problems']:
-        log(f'      - {problem}')
     entry = {'date': today.isoformat(), 'search_phrase': plan['search_phrase'], 'intent_key': plan['intent_key'],
              'title': plan['title_youtube'], 'fact_ids': plan['fact_ids'], 'also_matches': plan.get('also_matches') or [],
              'screens': sorted(sheet['screen_files'])}
+    try:
+        spoken = voice.speak(plan, OUT, key, sheet['normalize'])
+        log(f"   voice: {spoken['duration']:.1f} s on {spoken['model_id']}, every word timed")
+        slug = re.sub(r'[^a-z0-9]+', '-', plan['search_phrase'].lower()).strip('-')[:60]
+        # Pictures of the last 12 published Shorts, oldest first: the render shows the least recently used ones first.
+        recent = [key for item in history['published'][-12:] for key in item.get('pictures') or []]
+        report = render.render(plan, sheet, spoken, OUT, OUT / f'{today.isoformat()}-{slug}.mp4', recent=recent)
+        log(f"   video: {report['seconds']} s, {sum(item['kind'] == 'video' for item in report['pictures'])} real clips + "
+            f"{sum(item['kind'] == 'photo' for item in report['pictures'])} real photos + "
+            f"{sum(item['kind'] == 'screen' for item in report['pictures'])} website screens, music {'on' if report['music'] else 'OFF'}")
+        model = plan['model'] if plan['model'].startswith('claude-') else write.pick_model(client)
+        verdict = review.check(client, model, plan, report, spoken, OUT)
+    except (voice.VoiceHold, render.RenderHold, review.ReviewHold) as error:
+        raise ShortStopped(f'{type(error).__name__}: {error}', entry) from error
+    log(f"   final look: {verdict['decision']} — {verdict['notes']}")
+    for problem in verdict['problems']:
+        log(f'      - {problem}')
     if verdict['decision'] != 'approve':
-        if not dry:
-            history['refused'] = (history['refused'] + [{**entry, 'why': '; '.join(map(str, verdict['problems']))[:300]}])[-40:]
-            save_history(history)
-        raise AnswerHold('review: rejected by the final look; nothing was published')
-    if dry:
-        publish_check(plan, log=log)
-        log(f"   DRY run complete: {report['final']}")
-        return 0
-    went = publish(plan, report, log=log)
-    log(f'   published: {json.dumps(went)}')
-    if not (went['youtube'] or went['instagram']):
-        raise AnswerHold('the video was made and approved but neither YouTube nor Instagram took it')
-    history['published'].append({**entry, **went, 'seconds': report['seconds'],
-                                 'pictures': [item['key'] for item in report['pictures']]})
-    save_history(history)
-    log('✅ Answer Short published')
-    return 0
+        raise ShortStopped('review: rejected by the final look: ' + '; '.join(map(str, verdict['problems'])), entry)
+    return plan, report, entry
 
 
 if __name__ == '__main__':

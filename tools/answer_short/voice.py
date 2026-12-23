@@ -47,10 +47,15 @@ def speak(plan, out_dir, key, normalize=None, synth=tts_alignment.speech_with_ti
     if not info.get('highlight_verified'):
         raise VoiceHold(f'caption words could not be timed from the voice ({info})')
     kept = [token for token, shown in zip(raw, display) if shown.strip() and tts_alignment.UNIT.findall(normalize(token))]
-    if len(kept) != len(words):
-        raise VoiceHold('caption words and timed words differ in number')
-    for word, token in zip(words, kept):
-        word['raw'] = token
+    # Two written words read as one number are timed as one caption word, so each timed word takes as many written
+    # words as it shows.
+    taken = 0
+    for word in words:
+        size = len(word['text'].split())
+        word['raw'] = ' '.join(kept[taken:taken + size])
+        taken += size
+    if taken != len(kept) or not all(word['raw'] for word in words):
+        raise VoiceHold('caption words and timed words do not match')
     timed = [{'text': say, 'start': span['start'], 'end': span['end']} for say, span in zip(says, spans)]
     result = {'duration': duration, 'model_id': config['model_id'], 'voice_id': config['voice_id'], 'request_id': request_id,
               'spoken_text': text, 'sentences': timed, 'words': words}

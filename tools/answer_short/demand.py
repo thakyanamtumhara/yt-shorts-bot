@@ -25,7 +25,7 @@ SEEDS = [
     'plain t shirt wholesale', 'plain t shirt wholesale price', 'plain t shirt wholesale delhi',
     'blank t shirt wholesale', 'plain t shirt for printing', 'oversized t shirt wholesale',
     'oversized t shirt 240 gsm', 'drop shoulder t shirt wholesale', 'acid wash t shirt wholesale',
-    't shirt gsm', '180 gsm t shirt', '210 gsm t shirt', '240 gsm t shirt', '260 gsm t shirt',
+    't shirt gsm', '180 gsm t shirt', '210 gsm t shirt', '240 gsm t shirt',
     'hoodie wholesale', 'plain hoodie wholesale', 'zipper hoodie wholesale', 'sweatshirt wholesale',
     'polo t shirt wholesale', 'kids t shirt wholesale', 'kids hoodie wholesale',
     'sublimation t shirt wholesale', 't shirt printing business', 't shirt printing business kaise start kare',
@@ -42,7 +42,7 @@ SKIP = re.compile(
     r'\b(bangladesh|bd|pakistan|karachi|lahore|sri lanka|sinhala|nepal|uk|usa|us|kenya|nigeria|africa|johannesburg|'
     r'china|europe|los angeles|canada|philippines|dhaka|dubai|tamil|telugu|malayalam|kannada|bangla|marathi|'
     r'machine|printer price|h&m|flipkart|amazon|meesho|myntra|indiamart|reddit|salem|painting|roblox|drawing|'
-    r'near me|women|ladies|girls|lower|jeans|shirt wholesale market in (?!delhi))\b', re.I)
+    r'near me|260 gsm|women|ladies|girls|lower|jeans|shirt wholesale market in (?!delhi))\b', re.I)
 
 
 def suggestions(query, source, opener=urllib.request.urlopen):

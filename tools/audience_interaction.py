@@ -60,5 +60,6 @@ def interaction_copy(topic):
     question = QUESTIONS.get(brief.get('intent_key'))
     if not question and len(fact_ids) == 1:
         question = FACT_QUESTIONS.get(fact_ids[0])
-    question = question or 'Which part of this buying check would you like explained on a sample?'
-    return decision.strip() + '\n\n' + question
+    # No stock question when the topic has none of its own: an English "Which part of this buying check would you like
+    # explained on a sample?" stood under every answer Short and nobody ever replied to it (Dec-2026 audit).
+    return decision.strip() + ('\n\n' + question if question else '')

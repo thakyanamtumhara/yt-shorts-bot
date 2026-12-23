@@ -528,7 +528,7 @@ class ReaderTest(unittest.TestCase):
 
     def test_repo_file_is_valid_and_the_reader_agrees_with_it(self):
         saved = json.loads((ROOT/'voice_models.json').read_text())
-        self.assertEqual(set(saved), {'flagship', 'realtime', 'previous', 'known', 'pending', 'log'})
+        self.assertEqual(set(saved) - {'heartbeat'}, {'flagship', 'realtime', 'previous', 'known', 'pending', 'log'})
         self.assertEqual((voice_model.flagship(), voice_model.realtime()), (saved['flagship'], saved['realtime']))
         self.assertEqual(watch.load_state(), {**saved, 'known': sorted(saved['known'])})
 

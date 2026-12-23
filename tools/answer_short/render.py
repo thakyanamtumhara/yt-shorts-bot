@@ -24,6 +24,7 @@ CAPTION_Y, CAPTION_MAX_W, CAPTION_SIZE, CAPTION_STROKE = 1250, 860, 78, 7
 CARD_Y, CARD_W, CARD_FADE = 236, 936, 0.25
 BADGE_XY = (48, 168)
 PHOTO_W, PHOTO_TOP = 1240, 370   # a square photo, shown wider than the screen
+PHOTO_BOTTOM, PHOTO_ZOOM = 24, 0.06
 UNDER_CARD_GAP, UNDER_CARD_BOTTOM = 14, 36
 # A website screen: a rounded card with an address bar, always above the captions so no page text sits under
 # them. A short page part is centred there; a long one scrolls slowly inside it.
@@ -463,6 +464,13 @@ class Shot:
             self.photo, self.need = photo, need
             # A square photo is shown a little wider than the screen; a tall one (bars cut off) fills its width.
             self.wide = PHOTO_W if photo.height <= photo.width * 1.15 else W
+            # Many gallery photos carry their own label near the bottom ("MODEL WEARING SMALL SIZE"). Under a tall
+            # rate card such a photo ran past the bottom edge and the label was cut in half (7 and 22-Dec-2026), so
+            # a photo is never taller than the room below its top, zoom included.
+            room = H - (shot.get('top') or PHOTO_TOP) - PHOTO_BOTTOM
+            tallest = self.wide * photo.height / photo.width * (1 + PHOTO_ZOOM / 2)
+            if tallest > room:
+                self.wide = int(self.wide * room / tallest)
         # While a rate card is up, the picture sits below it (a clip is shown smaller on a dark ground), so the card
         # never covers a face, a collar or the hands holding the garment.
         self.under = shot.get('top')
@@ -490,10 +498,12 @@ class Shot:
                 return image
             height = H - self.under - UNDER_CARD_BOTTOM
             width = int(W * height / H)
-            ground = Image.new('RGB', (W, H), INK)
+            # The clip's own picture, blurred, fills the sides: on an empty dark ground the small clip looked broken.
+            ground = (image.resize((W // 10, H // 10), Image.BOX).filter(ImageFilter.GaussianBlur(5))
+                      .resize((W, H), Image.BICUBIC).point(lambda value: int(value * 0.5)))
             ground.paste(image.resize((width, height), Image.LANCZOS), ((W - width) // 2, self.under))
             return ground
-        zoom = 1.0 + 0.06 * min(1.0, max(0.0, (t - self.start) / self.need))
+        zoom = 1.0 + PHOTO_ZOOM * min(1.0, max(0.0, (t - self.start) / self.need))
         width = int(self.wide * zoom)
         size = (width, int(width * self.photo.height / self.photo.width))
         shown = self.photo.resize(size, Image.LANCZOS)

@@ -257,6 +257,9 @@ def code_problems(plan, sheet, questions, history):
     length = voice_text_feedback(script, spoken)
     if length:
         problems.append(length)
+    if re.search('लाख|करोड़', spoken) and not re.search(r'\b(?:lakh|lac|crore)s?\b|\d[\d,]{6,}', script, re.I):
+        problems.append('the voice would read an amount as lakh or crore: never put a size letter right after a rupee '
+                        'amount; write "size L ₹225" as its own part of the sentence, or say one size only')
     cover = plan.get('cover')
     if (not isinstance(cover, list) or len(cover) != 2 or any(not isinstance(part, str) or not part.strip() for part in cover)
             or len(cover[0].split()) > 3 or len(cover[1].split()) > 5 or not cover[1].strip().endswith('?')):

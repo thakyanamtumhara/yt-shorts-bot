@@ -205,6 +205,27 @@ class Pictures(unittest.TestCase):
                 for x in (4, render.W // 2, render.W - 5):
                     self.assertLess(max(frame.getpixel((x, render.PHOTO_TOP + 300))), 200)
 
+    def test_a_photo_label_at_the_bottom_is_never_cut_by_the_frame(self):
+        """7 and 22-Dec-2026: under a rate card the photo ran past the bottom edge and its own label was cut in half."""
+        from unittest import mock
+        from PIL import Image, ImageDraw
+        from tools.answer_short import render
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'p.png'
+            for size in ((900, 900), (800, 1000), (800, 1200), (900, 1600), (1200, 900)):
+                photo = Image.new('RGB', size, (90, 110, 140))
+                ImageDraw.Draw(photo).rectangle((0, size[1] - 12, size[0], size[1]), fill=(255, 0, 0))
+                photo.save(path)
+                for top in (None, 700, 760, 900):
+                    with mock.patch.object(render, 'download', lambda url, where: path):
+                        shot = render.Shot({'kind': 'photo', 'url': 'u', 'key': 'k', 'start': 0.0, 'end': 4.0, 'top': top}, Path(folder))
+                    for at in (0.0, 3.99):
+                        frame = shot.frame(at)
+                        red = [y for y in range(render.H) if frame.getpixel((render.W // 2, y))[0] > 200
+                               and frame.getpixel((render.W // 2, y))[1] < 60]
+                        self.assertTrue(red, (size, top, at))
+                        self.assertLess(max(red), render.H - 6, (size, top, at))
+
     def test_a_picture_not_shown_lately_goes_first(self):
         from tools.answer_short.render import plan_pictures
         spans = [(index * 4.0, index * 4.0 + 4.0) for index in range(4)]
@@ -332,6 +353,118 @@ class FakeClient:
             answer = {**good_plan(), 'search_phrase': phrase, 'intent_key': 'intent_' + phrase.replace(' ', '_')}
         text = json.dumps(answer, ensure_ascii=False)
         return type('Reply', (), {'content': [type('Block', (), {'text': text})()], 'stop_reason': 'end_turn'})()
+
+
+class SizeLetter(unittest.TestCase):
+    """21-Dec-2026: "M ₹220, L ₹225" was turned into "two hundred twenty lakh rupees" before the voice was made."""
+    LINES = ['260 GSM oversized T-shirt wholesale mein kitne ki?',
+             'Website pe aaj ka bulk rate ₹190 se ₹255 per piece hai.',
+             'Rate size se badalta hai: M ₹220, L ₹225.',
+             'Drop-shoulder hai, 100% cotton terry loopknit, moon patch ke saath.',
+             '10 se kam pe sample rate ₹275, GST aur delivery alag.',
+             '1 piece sample mangao, phir 10 piece se bulk rate lo.', 'Aapko M chahiye ya L?']
+
+    @classmethod
+    def setUpClass(cls):
+        from tools import voice_runtime
+        cls.normalize = staticmethod(voice_runtime.load_normalize_for_tts())
+
+    def test_a_size_l_after_a_rate_is_a_size_and_real_lakhs_still_work(self):
+        spoken = self.normalize(' '.join(self.LINES))
+        self.assertNotIn('लाख', spoken)
+        self.assertIn('दो सौ बीस रुपये, L दो सौ पच्चीस रुपये', spoken)
+        self.assertNotIn('लाख', self.normalize('M ₹220 L ₹225 XL ₹230'))
+        for money in ('₹2L ka order', '₹2 L ka order', '₹2 lakh ka order', '₹1.5 lakh', 'Rs 2L'):
+            self.assertIn('लाख', self.normalize(money), money)
+
+    def test_a_voice_text_that_gains_a_lakh_is_refused_before_the_voice(self):
+        plan = good_plan()
+        sheet = {**SHEET, 'normalize': lambda text: text + ' दो सौ लाख रुपये'}
+        self.assertTrue(any('lakh' in problem for problem in write.code_problems(plan, sheet, QUESTIONS, [])))
+
+    def speak(self, normalize, lines):
+        from unittest import mock
+        from tools import tts_alignment
+        from tools.answer_short import voice
+
+        def synth(key, voice_id, model, text, settings):
+            return b'x', {'characters': list(text), 'character_start_times_seconds': [i * .05 for i in range(len(text))],
+                          'character_end_times_seconds': [i * .05 + .05 for i in range(len(text))]}, 'r'
+        text = normalize(' '.join(lines))
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(voice, 'duration_of', lambda path: len(text) * .05):
+            return voice.speak({'lines': [{'say': line} for line in lines]}, folder, 'k', normalize, synth)
+
+    def test_mondays_script_is_timed_word_by_word(self):
+        words = self.speak(self.normalize, self.LINES)['words']
+        self.assertEqual(' '.join(word['raw'] for word in words), ' '.join(self.LINES))
+
+    def test_two_written_words_read_as_one_number_stay_one_caption_word(self):
+        def normalize(text):
+            return text.replace('do hazaar', '2000').replace('hazaar', '1000')
+        words = self.speak(normalize, ['Kitne ka hai?', 'Rate do hazaar hai.', 'Lena hai?'])['words']
+        self.assertEqual(' '.join(word['raw'] for word in words), 'Kitne ka hai? Rate do hazaar hai. Lena hai?')
+
+
+class AnotherQuestion(unittest.TestCase):
+    """21 and 22-Dec-2026: one stopped question cost two whole days. Now the same run makes another one."""
+
+    def go(self, results, env=None):
+        from unittest import mock
+        from tools import voice_runtime
+        from tools.answer_short import run
+        history = {'format': 'answer-history-v1', 'published': [], 'refused': []}
+        asked = []
+
+        def make(client, sheet, bank, seen, today, dry, log):
+            asked.append([item['search_phrase'] for item in seen['refused']])
+            result = results[len(asked) - 1]
+            if isinstance(result, str):
+                raise run.ShortStopped(result, {'date': today.isoformat(), 'search_phrase': f'q{len(asked)}', 'intent_key': f'i{len(asked)}'})
+            return {'search_phrase': 'ok'}, {'seconds': 30, 'pictures': [], 'final': 'f'}, {'date': today.isoformat(), 'search_phrase': 'ok'}
+        fake = mock.MagicMock()
+        with mock.patch.dict('os.environ', env or {}, clear=False), mock.patch.dict('sys.modules', {'anthropic': fake}), \
+                mock.patch.object(run, 'make_short', make), mock.patch.object(run, 'load_history', lambda: history), \
+                mock.patch.object(run, 'save_history', lambda data: None), mock.patch.object(run, 'publish', lambda *a, **k: {'youtube': 'y', 'instagram': 'i'}), \
+                mock.patch.object(facts, 'build', lambda day: {'notes': [], 'facts': {}, 'visuals': {}}), \
+                mock.patch.object(demand, 'load', lambda: {'updated_on': '2026-12-21', 'queries': []}), \
+                mock.patch.object(demand, 'age_days', lambda *a: 0), \
+                mock.patch.object(voice_runtime, 'load_normalize_for_tts', lambda: str):
+            try:
+                return run.main(log=lambda text: None), history, asked
+            except run.AnswerHold as error:
+                return error, history, asked
+
+    def test_a_stopped_question_rests_and_another_one_is_published(self):
+        code, history, asked = self.go(['VoiceHold: x', 'review: rejected', True])
+        self.assertEqual(code, 0)
+        self.assertEqual(asked, [[], ['q1'], ['q1', 'q2']])
+        self.assertEqual([item['search_phrase'] for item in history['published']], ['ok'])
+        self.assertEqual(len(history['refused']), 2)
+
+    def test_three_stops_end_the_run_and_a_pinned_question_never_moves_on(self):
+        from tools.answer_short import run
+        error, history, asked = self.go(['a', 'b', 'c'])
+        self.assertIsInstance(error, run.AnswerHold)
+        self.assertEqual((len(asked), len(history['published'])), (3, 0))
+        error, _, asked = self.go(['a', 'b'], {'ANSWER_QUESTION': 'q1'})
+        self.assertIsInstance(error, run.AnswerHold)
+        self.assertEqual(len(asked), 1)
+
+
+class Captions(unittest.TestCase):
+    def test_the_hook_stands_alone_first_and_nothing_english_or_generic_follows(self):
+        from tools.answer_short import run
+        from tools.audience_interaction import interaction_copy
+        plan = good_plan()
+        plan['evidence'] = {key: {**SHEET['facts'][key], 'source_url': 'https://www.bulkplaintshirt.com/'} for key in plan['fact_ids']}
+        text = run.instagram_caption(plan)
+        self.assertEqual(text.split('\n')[0], plan['title_instagram'])
+        self.assertIn('sale91.com', text)
+        topic = run.topic_for(plan)
+        self.assertEqual(topic.brief['ig_caption'], text)
+        comment = interaction_copy(topic)
+        self.assertEqual(comment, plan['lines'][1]['say'] + '\n' + plan['comment_question'])
+        self.assertNotIn('buying check', comment)
 
 
 class OneADay(unittest.TestCase):

@@ -33,8 +33,7 @@ class AudienceInteractionTests(unittest.TestCase):
         brief = {'buyer_decision': 'Check the supplied specification.', 'intent_key': 'new_lesson',
                  'fact_ids': ['fact'], 'evidence': {'fact': {'source_url': 'https://example.com/spec'}}}
         text = interaction_copy(SimpleNamespace(brief=brief))
-        self.assertTrue(text.startswith(brief['buyer_decision'] + '\n\n'))
-        self.assertTrue(text.endswith('Which part of this buying check would you like explained on a sample?'))
+        self.assertEqual(text, brief['buyer_decision'])
 
     def test_dynamic_jersey_intent_keeps_the_topic_specific_question(self):
         brief = {'buyer_decision': 'Identify the intended fabric side.',

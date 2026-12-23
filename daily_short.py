@@ -2480,6 +2480,10 @@ def cross_post_to_instagram(video_path, title, description, topic, thumbnail_pat
             f"{interaction}\n\n"
             f"{' '.join(ig_hashtags)}"
         )
+        # A topic that brings its own finished caption (answer Shorts, story Shorts) uses it as written.
+        own_caption = (getattr(topic, "brief", None) or {}).get("ig_caption")
+        if own_caption:
+            ig_caption = f"{own_caption.strip()}\n\n{' '.join(ig_hashtags)}"
 
         container_data = {
             "media_type": "REELS",
@@ -7227,6 +7231,11 @@ def normalize_for_tts(text: str) -> str:
             int_n = int(int_part)
         except ValueError:
             return m.group(0)
+        # "M ₹220, L ₹225": here L is the size, not lakh. It was read as "दो सौ बीस लाख रुपये" (21-Dec-2026).
+        # A comma before the suffix, or a spaced L after ₹100 or more, is never a multiplier.
+        if suffix in _MULT and (m.group(1).endswith(",")
+                                or (suffix == "l" and int_n >= 100 and _re.search(r"\s[Ll]$", m.group(0)))):
+            return f"{_hindi_number(int_n)} रुपये{',' if m.group(1).endswith(',') else ''} {m.group(3)}"
         if suffix in _MULT:
             mult_word = _MULT_WORDS[_MULT[suffix]]
             if dec_part:
