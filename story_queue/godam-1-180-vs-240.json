@@ -1,0 +1,58 @@
+{
+ "format": "story-short-v1",
+ "id": "godam-1-180-vs-240",
+ "day": "2026-12-25",
+ "approved_sha256": "b9bc0f71ef3a16496195574cbd72c7967fa0e7470ea2b06d8fde4ce54d1b9029",
+ "video_url": "https://www.bulkplaintshirt.com/p/story-godam1-b9bc0f71ef3a1649.mp4",
+ "cover_url": "https://www.bulkplaintshirt.com/p/story-godam1-cover-3b9328c8d06bb985.png",
+ "cover_sha256": "3b9328c8d06bb985e7635e54c68a3646876978017473589f5b383cb6e2bf3d7c",
+ "seconds": 29.3,
+ "title_youtube": "180 GSM vs 240 GSM T-Shirt: Kaunsa Loge? 😂 | Godam Ke Kisse",
+ "title_instagram": "180 GSM vs 240 GSM: Kaun jeeta? 😂",
+ "description": "Raat ko godam band hota hai, tab T-shirts baat karti hain. Aaj ka jhagda: 180 GSM patla hai ya 240 GSM best hai?\n\nHoodie Didi ka jawab: GSM matlab kapde ka wazan, quality ka number nahi. Halka chahiye toh 180, heavy look chahiye toh 240.\n\nYe cotton puppets AI se bane hain, T-shirts asli hain 😄",
+ "tags": [
+  "180 gsm vs 240 gsm",
+  "180 gsm t shirt",
+  "240 gsm t shirt",
+  "t shirt gsm meaning",
+  "t shirt gsm explained",
+  "oversized t shirt 240 gsm",
+  "plain t shirt wholesale"
+ ],
+ "cover": [
+  "180 vs 240",
+  "Kaun jeeta?"
+ ],
+ "comment_question": "Aap kaunsa loge: 180, 240 ya Hoodie?",
+ "owner_comment": "Hoodie Didi: main toh jeet gayi 😎\nAap kaunsa loge: 180, 240 ya Hoodie?",
+ "ig_caption": "180 GSM vs 240 GSM: kaun jeeta? 😂\n\nGSM matlab kapde ka wazan, quality ka number nahi. Halka chahiye toh 180, heavy look chahiye toh 240.\n\nUs dost ko bhejo jo bolta hai \"mota kapda hi best hota hai\" 😄\n\nAap kaunsa loge: 180, 240 ya Hoodie? 👇\n\nYe cotton puppets AI se bane hain, T-shirts asli hain 😄\nPlain T-shirts, hoodies, DTF print · 1 piece sample bhi · sale91.com (link in bio)",
+ "search_phrase": "180 gsm vs 240 gsm t shirt",
+ "intent_key": "story-gsm-weight-not-quality",
+ "fact_ids": [],
+ "lines": [
+  {
+   "say": "Hatt patle! Aaj ka order mera hai!"
+  },
+  {
+   "say": "Patla hoon bhai, kamzor nahi!"
+  },
+  {
+   "say": "Wazan dekha hai mera?"
+  },
+  {
+   "say": "Bas karo dono! GSM matlab kapde ka wazan, quality ka number nahi."
+  },
+  {
+   "say": "Matlab main best nahi hoon?"
+  },
+  {
+   "say": "Matlab main ghatiya nahi hoon?"
+  },
+  {
+   "say": "Halka chahiye? Toh 180. Heavy look chahiye? Toh 240."
+  },
+  {
+   "say": "Winter hai beta, order mera hai."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "format": "story-short-v1",
+ "id": "godam-2-sample-interview",
+ "day": "2026-12-28",
+ "approved_sha256": "e09c6f6b32afc36daa42da4006e8a2d7343d2dd19f25f9a3250e5e8791d8278d",
+ "video_url": "https://www.bulkplaintshirt.com/p/story-godam2-e09c6f6b32afc36d.mp4",
+ "cover_url": "https://www.bulkplaintshirt.com/p/story-godam2-cover-144bd4bd01dcf65a.png",
+ "cover_sha256": "144bd4bd01dcf65aa762666f73d6bf3b6ea7230f347b7aa39005299b3d1f75b5",
+ "seconds": 32.0,
+ "title_youtube": "Plain T-Shirt Sample: Pehle 1 Piece, Phir 100? 😂 | Godam Ke Kisse",
+ "title_instagram": "Sample ka interview 😂",
+ "description": "Chhota sa sample T-shirt pehli baar akela ja raha hai. Pass hua toh peeche 100 bhai jayenge. Fail hua toh?\n\nHoodie Didi ki salah: pehle ek piece mangao. Dhoyo, kheencho, print karo. Phir bulk.\n\nYe cotton puppets AI se bane hain, T-shirts asli hain 😄",
+ "tags": [
+  "sample t shirt",
+  "t shirt sample",
+  "plain t shirt sample",
+  "bulk t shirt order",
+  "t shirt printing business",
+  "t shirt wholesale",
+  "1 piece t shirt sample"
+ ],
+ "cover": [
+  "Sample ka",
+  "Interview!"
+ ],
+ "comment_question": "Aap pehle sample mangate ho ya seedha bulk?",
+ "owner_comment": "Chhota Sample: sir main pass hua na? 🥺\nAap pehle sample mangate ho ya seedha bulk?",
+ "ig_caption": "Sample ka interview 😂\n\nPass hua toh peeche 100 bhai jayenge. Fail hua toh?\n\nPehle ek piece mangao. Dhoyo, kheencho, print karo. Phir bulk.\n\nUs dost ko bhejo jo bina sample dekhe bulk order karta hai 😄\n\nAap pehle sample mangate ho ya seedha bulk? 👇\n\nYe cotton puppets AI se bane hain, T-shirts asli hain 😄\nPlain T-shirts, hoodies, DTF print · 1 piece sample bhi · sale91.com (link in bio)",
+ "search_phrase": "sample t shirt",
+ "intent_key": "story-sample-before-bulk",
+ "fact_ids": [],
+ "lines": [
+  {
+   "say": "Woh akela kyun ja raha hai?"
+  },
+  {
+   "say": "Interview hai uska."
+  },
+  {
+   "say": "Sun. Tu pass hua, toh peeche sau bhai jayenge."
+  },
+  {
+   "say": "Aur fail hua toh?"
+  },
+  {
+   "say": "Toh hum sab yahin sadenge."
+  },
+  {
+   "say": "Machine ka kisi ne nahi bataya!"
+  },
+  {
+   "say": "Kheencho mat! Gudgudi ho rahi hai!"
+  },
+  {
+   "say": "Main toh hero lag raha hoon!"
+  },
+  {
+   "say": "Haan ji? Same T-shirt? Sau piece?!"
+  },
+  {
+   "say": "Pehle ek piece mangao. Dhoyo, kheencho, print karo. Phir bulk."
+  }
+ ]
+}

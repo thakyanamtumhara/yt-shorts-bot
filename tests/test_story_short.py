@@ -98,6 +98,21 @@ class Captions(unittest.TestCase):
         self.assertAlmostEqual(moved[1][1], own[1][1] + 0.4)
         self.assertAlmostEqual(moved[0][1], 1.0)
 
+    def test_a_heavy_cover_gets_a_small_copy_for_youtube(self):
+        import os
+        with tempfile.TemporaryDirectory() as folder:
+            cover = Path(folder) / 'x-cover.png'
+            cut.Image.frombytes('RGB', (1080, 1920), os.urandom(1080 * 1920 * 3)).save(cover)
+            small = Path(waiting.small_cover(cover))
+            self.assertEqual(small.name, 'x-cover_youtube.png')
+            self.assertLess(small.stat().st_size, cover.stat().st_size / 2)
+            cut.Image.new('RGB', (108, 192)).save(cover)
+            self.assertIsNone(waiting.small_cover(cover))
+
+    def test_every_waiting_story_is_finished(self):
+        for path in waiting.QUEUE.glob('*.json'):
+            waiting.read(path)
+
     def test_ink_is_there_only_while_its_thing_is(self):
         ink = [{'text': 'L', 'size': 80, 'colour': '#2A1B12', 'keys': [[1, 300, 500], [2, 300, 600]]}]
         for at, seen in ((0.9, False), (1.5, True), (2.0, False)):

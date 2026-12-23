@@ -14,10 +14,12 @@ import json
 from pathlib import Path
 import re
 
+from PIL import Image
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / 'story_queue'
+YOUTUBE_COVER_MAX = 2_000_000
 HOME = 'https://www.bulkplaintshirt.com/p/'
 NEEDED = ('id', 'day', 'approved_sha256', 'video_url', 'cover_url', 'cover_sha256', 'seconds', 'title_youtube', 'title_instagram', 'description',
           'tags', 'cover', 'comment_question', 'owner_comment', 'ig_caption', 'search_phrase', 'intent_key', 'lines', 'fact_ids')
@@ -64,11 +66,25 @@ def fetch(url, sha256, out):
     return str(out)
 
 
+def small_cover(cover):
+    """YouTube refuses a cover over 2 MB. The uploader takes <name>_youtube.png when it is there."""
+    cover = Path(cover)
+    if cover.stat().st_size <= YOUTUBE_COVER_MAX:
+        return None
+    image, out = Image.open(cover).convert('RGB'), cover.with_name(cover.stem + '_youtube.png')
+    for wide in (720, 640, 540):
+        image.resize((wide, round(image.height * wide / image.width)), Image.LANCZOS).save(out, optimize=True)
+        if out.stat().st_size <= YOUTUBE_COVER_MAX:
+            break
+    return str(out)
+
+
 def bring(story, folder):
     """(plan, report, history entry) in the shape the daily publisher takes."""
     folder = Path(folder)
     final = fetch(story['video_url'], story['approved_sha256'], folder / f"{story['day']}-{story['id']}.mp4")
     cover = fetch(story['cover_url'], story['cover_sha256'], folder / f"{story['day']}-{story['id']}-cover.png")
+    small_cover(cover)
     plan = {**story, 'evidence': {}}
     report = {'final': final, 'cover': cover, 'seconds': story['seconds'], 'pictures': []}
     entry = {'date': story['day'], 'kind': 'story', 'story': story['id'], 'search_phrase': story['search_phrase'],

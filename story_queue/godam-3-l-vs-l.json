@@ -1,0 +1,67 @@
+{
+ "format": "story-short-v1",
+ "id": "godam-3-l-vs-l",
+ "day": "2026-12-30",
+ "approved_sha256": "2427d4b9a660c5d84ce673a6cce9464add0a1fbf3f3c597f77bd690bec59a9d4",
+ "video_url": "https://www.bulkplaintshirt.com/p/story-godam3-2427d4b9a660c5d8.mp4",
+ "cover_url": "https://www.bulkplaintshirt.com/p/story-godam3-cover-7929e3149ac00a43.png",
+ "cover_sha256": "7929e3149ac00a4356bf281bd49359657f3673b22be642af72e28aa44ad83ceb",
+ "seconds": 30.6,
+ "title_youtube": "T-Shirt Size Chart: Regular L vs Oversize L 😂 | Godam Ke Kisse",
+ "title_instagram": "Dono L hain... judwa bhai? 😂",
+ "description": "Chhote ke gale pe L likha hai. Bhai ke gale pe bhi L. Matlab bichhde hue bhai?!\n\nHoodie Didi ka jawab: ek regular L, ek oversize L. Naam same, naap alag. Order se pehle size chart dekho.\n\nYe cotton puppets AI se bane hain, T-shirts asli hain 😄",
+ "tags": [
+  "t shirt size chart",
+  "oversized t shirt size chart",
+  "regular fit vs oversized",
+  "oversized t shirt size chart for men",
+  "l size t shirt",
+  "plain t shirt wholesale",
+  "oversized t shirt"
+ ],
+ "cover": [
+  "Dono L hain?",
+  "Judwa bhai!"
+ ],
+ "comment_question": "Aap kya pehente ho: regular ya oversize?",
+ "owner_comment": "Bhai 240: chhota mera hi bhai hai, bas 😭\nAap kya pehente ho: regular ya oversize?",
+ "ig_caption": "Dono ke gale pe L likha hai... judwa bhai? 😂\n\nEk regular L, ek oversize L. Naam same, naap alag. Order se pehle size chart dekho.\n\nApne \"bichhde hue bhai\" ko bhejo 😭\n\nAap kya pehente ho: regular ya oversize? 👇\n\nYe cotton puppets AI se bane hain, T-shirts asli hain 😄\nPlain T-shirts, hoodies, DTF print · 1 piece sample bhi · sale91.com (link in bio)",
+ "search_phrase": "oversized t shirt size chart",
+ "intent_key": "story-size-chart-regular-oversize",
+ "fact_ids": [],
+ "lines": [
+  {
+   "say": "Sun bhai, main L hoon!"
+  },
+  {
+   "say": "Pagal hai? L toh main hoon!"
+  },
+  {
+   "say": "Par mere gale pe L likha hai!"
+  },
+  {
+   "say": "Mere gale pe bhi..."
+  },
+  {
+   "say": "Bhaiya!"
+  },
+  {
+   "say": "Chhote! Mere bichhde hue bhai!"
+  },
+  {
+   "say": "Judwa nahi ho, nalayakon! Ek regular L, ek oversize L."
+  },
+  {
+   "say": "Matlab?"
+  },
+  {
+   "say": "Naam same, naap alag. Order se pehle size chart dekho."
+  },
+  {
+   "say": "Par bhai toh rahega na?"
+  },
+  {
+   "say": "Chhod, saans nahi aa rahi!"
+  }
+ ]
+}
