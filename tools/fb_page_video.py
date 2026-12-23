@@ -1,6 +1,9 @@
 """Schedule ONE long video on the Facebook Page with Facebook's own scheduler.
 
-usage: python3 tools/fb_page_video.py fb_page_videos/<job>.json [--execute]
+usage: python3 tools/fb_page_video.py fb_page_videos/<job>.json [--execute] [--cancel]
+
+--cancel (with --execute): takes back a scheduled, still-unpublished video (DELETE of that one video id, only while
+Facebook reads it as published=false); the answer moves to <job>.cancelled.json so the job can be scheduled again later.
 
 For videos too long for a Reel or for Vizard (a whole video there is at most 3 minutes): POST /{page}/videos with
 file_url, published=false and scheduled_publish_time, then Facebook itself publishes it at that time.
@@ -41,6 +44,23 @@ def main():
     result_path = job_path.with_suffix('.result.json')
     token = os.environ['FB_PAGE_ACCESS_TOKEN'].strip()
     page = os.environ['FB_PAGE_ID'].strip()
+    if '--cancel' in sys.argv:
+        if not result_path.exists():
+            raise SystemExit('nothing scheduled for this job (no result file)')
+        done = json.loads(result_path.read_text())
+        now = read_back(done['video_id'], token)
+        print(json.dumps({'before_cancel': now}, ensure_ascii=False, indent=1))
+        if now.get('published') is not False:
+            raise SystemExit('refused: Facebook reads this video as published; take it down by hand')
+        if not execute:
+            print('[dry] would cancel', done['video_id']); return
+        out = call('DELETE', f'https://graph.facebook.com/{V}/{done["video_id"]}?' + urllib.parse.urlencode({'access_token': token}))
+        if not out.get('success'):
+            raise SystemExit(f'Facebook did not confirm the cancel: {out}')
+        done.update(cancelled_at_utc=datetime.now(timezone.utc).isoformat(timespec='seconds'), cancel_answer=out, before_cancel=now)
+        job_path.with_suffix('.cancelled.json').write_text(json.dumps(done, ensure_ascii=False, indent=1) + '\n')
+        result_path.unlink()
+        print('cancelled', done['video_id']); return
     if result_path.exists():
         done = json.loads(result_path.read_text())
         print(json.dumps({'already_scheduled': done.get('video_id'), 'now': read_back(done['video_id'], token)}, ensure_ascii=False, indent=1))
