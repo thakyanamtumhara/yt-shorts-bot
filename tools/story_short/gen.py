@@ -75,7 +75,9 @@ def find(name):
         path = IN / str(name).rsplit('/', 1)[-1]
         if not path.exists():
             IN.mkdir(exist_ok=True)
-            path.write_bytes(requests.get(name, timeout=300).content)
+            whole = path.with_name(f'{threading.get_ident()}-{path.name}')
+            whole.write_bytes(requests.get(name, timeout=300).content)
+            whole.replace(path)
         return path
     for folder in (IN, OUT, ASSETS):
         for path in [folder / name, *sorted(folder.rglob(Path(name).name))]:
