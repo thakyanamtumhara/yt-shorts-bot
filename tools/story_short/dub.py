@@ -16,7 +16,8 @@ import subprocess
 import unicodedata
 
 LEAD, TAIL = 0.05, 0.12
-TEMPO = (0.95, 1.22)
+# Faster than this the hard consonants go soft: at 1.22 "ghatiya" was heard as "ghadiya" (Ketu, 23-Dec-2026).
+TEMPO = (0.95, 1.12)
 
 
 def spoken_words(take, turn):
