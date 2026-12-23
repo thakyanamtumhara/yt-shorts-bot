@@ -1,0 +1,70 @@
+{
+ "format": "story-short-v1",
+ "id": "godam-4-dtf-shaadi",
+ "day": "2027-01-01",
+ "approved_sha256": "a621fb0b033e62078fe701191bb42c274980a0b33eae681fd45a6e684d0934a8",
+ "video_url": "https://www.bulkplaintshirt.com/p/story-godam4-a621fb0b033e6207.mp4",
+ "cover_url": "https://www.bulkplaintshirt.com/p/story-godam4-cover-590421dd50f1f3f4.png",
+ "cover_sha256": "590421dd50f1f3f483fde6e62ece7115ccd04443899ef54fdb56af838a6183ad",
+ "seconds": 33.0,
+ "title_youtube": "DTF Print Kitne Wash Chalta Hai? 😂 | Godam Ke Kisse",
+ "title_instagram": "DTF print ne propose kar diya 😂",
+ "description": "DTF print ne plain T-shirt ko propose kar diya. Saath kitna degi? Kareeb 100 wash.\n\nHoodie Didi ki shart: pehle 1 metre ka sample, phir rishta pakka. DTF print film roll mein aata hai, garam press se T-shirt pe aap lagate ho. T-shirt aur DTF print alag parcel mein aate hain.\n\nYe cotton puppets AI se bane hain, T-shirts asli hain 😄",
+ "tags": [
+  "dtf print",
+  "dtf print kitne wash chalta hai",
+  "dtf printing",
+  "dtf print wash test",
+  "dtf sticker",
+  "dtf print t shirt",
+  "t shirt printing business"
+ ],
+ "cover": [
+  "Shaadi",
+  "karoge?"
+ ],
+ "comment_question": "Aap kya pehente ho: plain ya print?",
+ "owner_comment": "Bhai 240: mera bhai plain nahi raha 😭\nAap kya pehente ho: plain ya print?",
+ "ig_caption": "DTF print ne propose kar diya... aur Chhota behosh 😂\n\nSaath kitna dogi? Kareeb 100 wash. Par pehle 1 metre ka sample, phir rishta pakka.\n\nUs dost ko bhejo jo abhi tak plain ghoom raha hai 😄\n\nAap kya pehente ho: plain ya print? 👇\n\nYe cotton puppets AI se bane hain, T-shirts asli hain 😄\nPlain T-shirts, hoodies, DTF print · 1 piece sample bhi · sale91.com (link in bio)",
+ "search_phrase": "dtf print kitne wash chalta hai",
+ "intent_key": "story-dtf-wash-life-sample-first",
+ "fact_ids": [
+  "dtf_wash_life",
+  "dtf_how_it_works"
+ ],
+ "lines": [
+  {
+   "say": "Main DTF print. Shaadi karoge?"
+  },
+  {
+   "say": "Itni jaldi?!"
+  },
+  {
+   "say": "Haan bol de! Plain kab tak ghoomega?"
+  },
+  {
+   "say": "Saath... kitna dogi?"
+  },
+  {
+   "say": "Kareeb sau wash!"
+  },
+  {
+   "say": "Sau?!"
+  },
+  {
+   "say": "Ruko! Pehle ek metre ka sample. Phir rishta pakka."
+  },
+  {
+   "say": "Toh baraat kab?"
+  },
+  {
+   "say": "Dono alag parcel mein jaoge. Shaadi buyer ke ghar, garam press pe!"
+  },
+  {
+   "say": "Garam press?!"
+  },
+  {
+   "say": "Mera bhai plain nahi rahega!"
+  }
+ ]
+}

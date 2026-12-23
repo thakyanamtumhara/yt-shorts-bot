@@ -1,0 +1,63 @@
+{
+ "format": "story-short-v1",
+ "id": "godam-5-ek-gayab",
+ "day": "2027-01-04",
+ "approved_sha256": "ed478909747ca27c173a18e39104f079add8fba28d5ec61a26bd8f2ec1ad109f",
+ "video_url": "https://www.bulkplaintshirt.com/p/story-godam5-ed478909747ca27c.mp4",
+ "cover_url": "https://www.bulkplaintshirt.com/p/story-godam5-cover-a0751b07393faaf5.png",
+ "cover_sha256": "a0751b07393faaf5d6c167b3064acf470db2b4ab365129fd067af096211de6e9",
+ "seconds": 32.6,
+ "title_youtube": "Bulk T-Shirt Order: 10 Ka Set Kyun? 😂 | Godam Ke Kisse",
+ "title_instagram": "Ek T-shirt gayab hai! 😂",
+ "description": "Das ka set jaana tha. Bhai ne gina: nau. Chhote ne gina: nau. Chori ho gayi?!\n\nHoodie Didi ka jawab: har size ke 10, 20 ya 30 T-shirt lo, toh har T-shirt pe ₹4 kam, apne aap. Ye tab lagta hai jab order ka har size poore set mein ho: T-shirt 10 ka set; polo, hoodie, sweatshirt aur 260 GSM oversize 5 ka set.\n\nYe cotton puppets AI se bane hain, T-shirts asli hain 😄",
+ "tags": [
+  "bulk t shirt order",
+  "t shirt wholesale",
+  "plain t shirt wholesale",
+  "10 t shirt pack",
+  "t shirt bulk discount",
+  "plain t shirt for printing",
+  "t shirt business"
+ ],
+ "cover": [
+  "Ek gayab",
+  "hai!!"
+ ],
+ "comment_question": "Aisa dost hai jo khud ko ginna bhool jaye?",
+ "owner_comment": "Chhota 180: maine khud ko gina tha... shayad 😅\nAisa dost hai jo khud ko ginna bhool jaye?",
+ "ig_caption": "Das ka set tha. Gine toh nau nikle. CHORI?! 😂\n\nHar size ke 10, 20 ya 30 T-shirt lo, toh har T-shirt pe ₹4 kam, apne aap. (Polo, hoodie, sweatshirt: 5 ka set.)\n\nUs dost ko bhejo jo khud ko ginna bhool jata hai 😄\n\nAisa dost hai jo khud ko ginna bhool jaye? 👇\n\nYe cotton puppets AI se bane hain, T-shirts asli hain 😄\nPlain T-shirts, hoodies, DTF print · 1 piece sample bhi · sale91.com (link in bio)",
+ "search_phrase": "bulk t shirt order",
+ "intent_key": "story-carton-count-tenth-shirt",
+ "fact_ids": [
+  "carton_discount"
+ ],
+ "lines": [
+  {
+   "say": "Das ka set jaana hai. Gino!"
+  },
+  {
+   "say": "Saat, aath, nau. Nau?! Ek gayab hai!"
+  },
+  {
+   "say": "Hatt, main ginta hoon! Saat, aath, nau. Hai Ram! Sach mein gayab hai!"
+  },
+  {
+   "say": "Chori ho gayi! Police bulao!"
+  },
+  {
+   "say": "Khud ko gina?"
+  },
+  {
+   "say": "Oh... das."
+  },
+  {
+   "say": "Har size ke das, bees ya tees lo, toh har T-shirt pe chaar rupaye kam."
+  },
+  {
+   "say": "Aur nau loge toh?"
+  },
+  {
+   "say": "Toh yahi rona sunna padega."
+  }
+ ]
+}
