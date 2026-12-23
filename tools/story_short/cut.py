@@ -4,7 +4,7 @@
 
 episode.json: {"cover": {"image", "lines": [...]}, "speakers": {"bhai": {"colour": "#..."}}, "question": "...",
 "lines": [see dub.py] or "captions": [{"who", "text", "start", "end"}], "tags": [{"text", "x", "y", "start", "end", "colour"}],
-"scene_mute": [[start, end]], "music": {"file", "db", "from"}, "trim": [start, end], "sounds": [{"file", "at", "db"}]}
+"scene_mute": [[start, end]], "hold": seconds, "music": {"file", "db", "from"}, "trim": [start, end], "sounds": [{"file", "at", "db"}]}
 Caption times are the scene's own seconds. A caption shows up to three words at a time; the speaker's colour marks the
 word being said. Every caption sits above the buttons of YouTube and Instagram and never on the top badge.
 """
@@ -76,6 +76,8 @@ def chunks(words):
     for group in groups:
         if joined and len(group) == 1 and len(joined[-1]) < WORDS and joined[-1][-1]['text'][-1] not in '.!?…':
             joined[-1].extend(group)
+        elif joined and len(group) == 1 and len(joined[-1]) == WORDS and joined[-1][-1]['text'][-1] not in '.!?…':
+            joined.append([joined[-1].pop()] + group)
         else:
             joined.append(group)
     return joined
@@ -104,7 +106,7 @@ def caption_states(captions, speakers):
             texts = [word['text'].rstrip(',') for word in group]
             for index, word in enumerate(group):
                 end = group[index + 1]['start'] if index + 1 < len(group) else min(word['end'] + 0.3, max(limit, word['end']))
-                states.append([word['start'], end, words_image(texts, index, tint)])
+                states.append([word['start'], end, words_image(texts, index, tint), caption.get('y') or CAPTION_Y])
     for current, following in zip(states, states[1:]):
         current[1] = min(current[1], following[0]) if following[0] > current[0] else current[1]
     return states
@@ -168,18 +170,19 @@ def finish(episode, scene, out, folder=None):
     length, sound = probe(scene)
     first, last = (episode.get('trim') or [0, length])
     last = min(last, length)
-    body = last - first
+    # "hold": the last picture stays a moment longer, so the question can be read.
+    body = last - first + float(episode.get('hold', 0))
     total = COVER_HOLD + body
     frames = round(total * FPS)
     badge = badge_image()
     cover = cover_image(Image.open(folder / episode['cover']['image']), episode['cover']['lines'], badge)
     cover_path = Path(out).with_name(Path(out).stem + '-cover.png')
     cover.save(cover_path)
-    states = [(start - first, end - first, image) for start, end, image in caption_states(episode['captions'], episode['speakers'])]
+    states = [(start - first, end - first, image, y) for start, end, image, y in caption_states(episode['captions'], episode['speakers'])]
     tags = [{**tag, 'image': tag_image(tag['text'], tag['colour']), 'start': tag['start'] - first, 'end': tag['end'] - first} for tag in episode.get('tags') or []]
     ask = question_image(episode['question']) if episode.get('question') else None
     ask_from = body - float(episode.get('question_seconds', 2.6))
-    reader = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{first:.3f}', '-t', f'{body:.3f}', '-i', str(scene), '-vf',
+    reader = subprocess.Popen(['ffmpeg', '-v', 'fatal', '-ss', f'{first:.3f}', '-t', f'{body:.3f}', '-i', str(scene), '-vf',
                                f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS}',
                                '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     silent = Path(out).with_suffix('.silent.mp4')
@@ -196,9 +199,9 @@ def finish(episode, scene, out, folder=None):
         if len(data) == size:
             picture = Image.frombytes('RGB', (W, H), data)
         image = picture.convert('RGBA')
-        for start, end, layer in states:
+        for start, end, layer, y in states:
             if start <= at < end:
-                image.alpha_composite(layer, ((W - layer.width) // 2, CAPTION_Y - layer.height // 2))
+                image.alpha_composite(layer, ((W - layer.width) // 2, y - layer.height // 2))
                 break
         for tag in tags:
             if tag['start'] <= at < tag['end']:
@@ -209,8 +212,9 @@ def finish(episode, scene, out, folder=None):
         image.alpha_composite(badge, BADGE_XY)
         writer.stdin.write(image.convert('RGB').tobytes())
     writer.stdin.close()
-    reader.stdout.close()
     reader.terminate()
+    reader.stdout.close()
+    reader.wait()
     if writer.wait() != 0:
         raise RuntimeError('video encode failed')
     # Sound: the scene's own noises (its voices muted where ours speak), our voices, the hits, and the music that
@@ -218,7 +222,9 @@ def finish(episode, scene, out, folder=None):
     given, filters, names = [], [], []
     delay, layout = int(COVER_HOLD * 1000), 'aresample=48000,aformat=channel_layouts=stereo'
     if sound and not episode.get('mute_scene'):
-        quiet = ''.join(f",volume=0:enable='between(t,{start - first:.3f},{end - first:.3f})'" for start, end in episode.get('scene_mute') or [])
+        # A soft gate, 60 ms on each side: 1 outside every muted stretch, 0 inside.
+        gates = [f'clip((max({start - first:.3f}-t,t-{end - first:.3f}))/0.06,0,1)' for start, end in episode.get('scene_mute') or []]
+        quiet = f",volume='{'*'.join(gates)}':eval=frame" if gates else ''
         given += ['-ss', f'{first:.3f}', '-t', f'{body:.3f}', '-i', str(scene)]
         filters.append(f"[{len(names)}:a]{layout},volume={episode.get('scene_db', 0)}dB{quiet},adelay={delay}:all=1[a{len(names)}]")
         names.append(f'[a{len(names)}]')

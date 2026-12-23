@@ -19,7 +19,8 @@ kinds
   isolate    {"file"}: only the voices of a clip
   sfx        {"prompt", "seconds", "influence"}
   music      {"prompt"}
-Files are looked for in story_in/ (an earlier run's artifact) and in assets/story/.
+Files are looked for in story_in/ (an earlier run's artifact) and in assets/story/; a finished file may also be a link on our
+own website (/p/...).
 """
 
 import base64
@@ -37,6 +38,7 @@ import time
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
+HOME = 'https://www.bulkplaintshirt.com/p/'
 OUT, IN, ASSETS = ROOT / 'story_out', ROOT / 'story_in', ROOT / 'assets' / 'story'
 GOOGLE = 'https://generativelanguage.googleapis.com/v1beta'
 ELEVEN = 'https://api.elevenlabs.io/v1'
@@ -69,6 +71,12 @@ def clean(text):
 
 
 def find(name):
+    if str(name).startswith(HOME):
+        path = IN / str(name).rsplit('/', 1)[-1]
+        if not path.exists():
+            IN.mkdir(exist_ok=True)
+            path.write_bytes(requests.get(name, timeout=300).content)
+        return path
     for folder in (IN, OUT, ASSETS):
         for path in [folder / name, *sorted(folder.rglob(Path(name).name))]:
             if path.is_file():

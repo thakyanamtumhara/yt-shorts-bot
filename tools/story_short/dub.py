@@ -3,6 +3,8 @@
 A line: {"who": "bhai", "take": "e1_voice1", "turn": 0, "at": 1.2, "tempo": 1.0, "say": "Hatt patle! Aaj ka order mera hai!"}
 `at` = the second of the scene at which its first word is heard. `say` = the caption, one written word for each spoken
 word; "180.~3" is one written word for three spoken ones (एक सौ अस्सी).
+A phrase of a turn: "words": [first, last + 1]. "until" = the second its last word ends on the moving mouth; the phrase is
+made a little faster or slower to fit (never more than TEMPO allows, so it still sounds like a person).
 """
 
 import json
@@ -11,6 +13,7 @@ import re
 import subprocess
 
 LEAD, TAIL = 0.05, 0.12
+TEMPO = (0.9, 1.22)
 
 
 def spoken_words(take, turn):
@@ -55,12 +58,19 @@ def lay(lines, folder, out):
     for number, line in enumerate(lines):
         take = takes.setdefault(line['take'], json.loads((folder / f"{line['take']}.json").read_text()))
         words, segment = spoken_words(take, line['turn'])
+        every, (low, high) = words, line.get('words') or (0, len(words))
+        words = words[low:high]
         shown = written(line['say'])
         if sum(count for _, count in shown) != len(words):
             raise ValueError(f"line {number + 1}: {len(words)} spoken words {[word[0] for word in words]} but the caption stands for {sum(count for _, count in shown)}")
         tempo = float(line.get('tempo', 1.0))
-        begin = max(segment['start_time_seconds'], words[0][1] - float(line.get('before', LEAD)))
-        finish = min(segment['end_time_seconds'], words[-1][2] + float(line.get('after', TAIL)) + 0.25)
+        if line.get('until'):
+            tempo = min(TEMPO[1], max(TEMPO[0], (words[-1][2] - words[0][1]) / (line['until'] - line['at'])))
+        # A phrase never takes a piece of its neighbour's word.
+        floor = every[low - 1][2] if low else segment['start_time_seconds']
+        roof = every[high][1] if high < len(every) else segment['end_time_seconds']
+        begin = max(floor, words[0][1] - float(line.get('before', LEAD)))
+        finish = min(roof, words[-1][2] + float(line.get('after', TAIL)) + 0.25)
         at = line['at'] - (words[0][1] - begin) / tempo
         if at < 0:
             begin, at = begin - at * tempo, 0.0
@@ -75,7 +85,7 @@ def lay(lines, folder, out):
             spot += count
             timed.append({'text': text, 'start': round(line['at'] + (group[0][1] - words[0][1]) / tempo, 3),
                           'end': round(line['at'] + (group[-1][2] - words[0][1]) / tempo, 3)})
-        captions.append({'who': line['who'], 'start': timed[0]['start'], 'end': timed[-1]['end'], 'words': timed})
+        captions.append({'who': line['who'], 'y': line.get('y'), 'start': timed[0]['start'], 'end': timed[-1]['end'], 'words': timed})
     names = ''.join(f'[v{number}]' for number in range(len(lines)))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *given, '-filter_complex', ';'.join(filters) + ';' + names +
                     f'amix=inputs={len(lines)}:duration=longest:normalize=0,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120:makeup=2[a]',

@@ -39,6 +39,16 @@ class Dub(unittest.TestCase):
     def test_one_caption_word_for_three_spoken(self):
         self.assertEqual(dub.written('Toh 180.~3'), [('Toh', 1), ('180.', 3)])
 
+    def test_a_phrase_lands_on_its_seconds_and_stays_human(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(dub.subprocess, 'run'):
+            (Path(folder) / 'one.json').write_text(json.dumps(recording(['हट पतले! आज का order'])))
+            line = {'who': 'bhai', 'take': 'one', 'turn': 0, 'words': [2, 5], 'at': 4.0, 'until': 4.2, 'say': 'Aaj ka order'}
+            caption = dub.lay([line], folder, Path(folder) / 'x.wav')[0]
+            self.assertEqual([word['text'] for word in caption['words']], ['Aaj', 'ka', 'order'])
+            self.assertAlmostEqual(caption['start'], 4.0)
+            command = dub.subprocess.run.call_args[0][0]
+            self.assertIn(f'atempo={dub.TEMPO[1]:.4f}', ' '.join(command))
+
     def test_a_caption_that_does_not_fit_the_voice_stops(self):
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder) / 'one.json').write_text(json.dumps(recording(['हट पतले!'])))
@@ -53,6 +63,7 @@ class Captions(unittest.TestCase):
     def test_groups_break_after_a_sentence(self):
         self.assertEqual([[word['text'] for word in group] for group in cut.chunks(self.words('Bas karo dono! GSM matlab kapde ka wazan'))],
                          [['Bas', 'karo', 'dono!'], ['GSM', 'matlab', 'kapde'], ['ka', 'wazan']])
+        self.assertEqual([[word['text'] for word in group] for group in cut.chunks(self.words('quality ka number nahi.'))], [['quality', 'ka'], ['number', 'nahi.']])
 
     def test_captions_never_overlap(self):
         people = {'a': {'colour': '#FFB020'}, 'b': {'colour': '#6FC8FF'}}
