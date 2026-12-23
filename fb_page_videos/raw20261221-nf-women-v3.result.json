@@ -1,0 +1,28 @@
+{
+ "job": "raw20261221-nf-women-v3-fb",
+ "video_id": "1137837199064245",
+ "publish_at_ist": "2027-01-02 20:00",
+ "scheduled_at_utc": "2026-12-23T12:28:36+00:00",
+ "read_back": {
+  "id": "1137837199064245",
+  "title": "Plain T-Shirt Wholesale For Women ₹170: Lycra 180 GSM, 4 Colours | sale91.com",
+  "published": false,
+  "scheduled_publish_time": "2027-01-02T14:30:00+0000",
+  "status": {
+   "video_status": "ready",
+   "uploading_phase": {
+    "status": "complete"
+   },
+   "processing_phase": {
+    "status": "complete"
+   },
+   "publishing_phase": {
+    "status": "complete",
+    "publish_status": "scheduled",
+    "publish_time": "2027-01-02T14:30:00+0000"
+   }
+  },
+  "permalink_url": "/reel/1137837199064245/",
+  "length": 135.068
+ }
+}
