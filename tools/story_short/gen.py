@@ -12,6 +12,8 @@ kinds
   clip       {"prompt", "first": "file", "last": "file", "refs": [...], "seconds": 3..15, "resolution", "model"}
   replicate  {"model": "owner/name", "input": {...}, "files": {"image": "file"}}
   dialogue   {"turns": [{"voice_id", "text"}], "stability", "seed", "model"}  → mp3 + timings
+  judge      {"prompt", "files": ["clip.mp4", "voice.mp3"], "model"}  → what a watching and listening model says
+  add_voice  {"voice_id", "public_owner_id", "name"}: a shared voice into our own list (needed before it can speak)
   sfx        {"prompt", "seconds", "influence"}
   music      {"prompt", "seconds"}
 Files are looked for in story_in/ (an earlier run's artifact) and in assets/story/.
@@ -37,9 +39,10 @@ ELEVEN = 'https://api.elevenlabs.io/v1'
 REPLICATE = 'https://api.replicate.com/v1'
 IMAGE_MODEL = 'gemini-nano-banana-3'
 CLIP_MODEL = 'gemini-omni-1.2-flash'
+JUDGE_MODEL = 'gemini-3.8-flash'
 CLIP_PRICE = {'360p': 0.023, '720p': 0.07, '1080p': 0.104, '4k': 0.209}
 # ElevenLabs credit is shared with the live phone line: a run stops asking for voice when less than this is left.
-CREDIT_FLOOR = 150_000
+CREDIT_FLOOR = 60_000
 LIMITS = {'google': 4, 'eleven': 2, 'replicate': 3}
 GATES = {name: threading.Semaphore(count) for name, count in LIMITS.items()}
 
@@ -241,6 +244,28 @@ def job_dialogue(job):
     (OUT / f"{job['id']}.json").write_text(json.dumps({'turns': job['turns'], 'alignment': reply.get('alignment'),
                                                        'segments': reply.get('voice_segments')}, ensure_ascii=False))
     return {'files': [f"{job['id']}.mp3", f"{job['id']}.json"], 'characters': sum(len(turn['text']) for turn in job['turns'])}
+
+
+def job_add_voice(job):
+    reply = post(f"{ELEVEN}/voices/add/{job['public_owner_id']}/{job['voice_id']}", 'eleven',
+                 headers={'xi-api-key': secret('ELEVENLABS_API_KEY')}, json={'new_name': job['name']}).json()
+    return {'files': [], 'voice_id': reply.get('voice_id')}
+
+
+def job_judge(job):
+    content = []
+    for name in job['files']:
+        data, mime = inline(name)
+        content.append({'type': mime.split('/')[0], 'data': data, 'mime_type': 'audio/mp3' if mime == 'audio/mpeg' else mime})
+    content.append({'type': 'text', 'text': job['prompt']})
+    model = job.get('model', JUDGE_MODEL)
+    reply = post(GOOGLE + '/interactions', 'google', headers={'x-goog-api-key': secret('GEMINI_PREPAY_KEY', 'GOOGLE_API_KEY'), 'Api-Revision': '2026-05-20'},
+                 json={'model': model, 'input': content, 'store': False}).json()
+    text = '\n'.join(node['text'] for node in walk(reply, lambda node: node.get('type') == 'text' and isinstance(node.get('text'), str)))
+    if not text.strip():
+        raise JobError('no answer: ' + clean(json.dumps(reply)[:500]))
+    (OUT / f"{job['id']}.txt").write_text(text)
+    return {'files': [f"{job['id']}.txt"], 'model': model, 'says': text[:1500]}
 
 
 def job_sfx(job):
