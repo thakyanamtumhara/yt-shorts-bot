@@ -73,7 +73,7 @@ class Queue(unittest.TestCase):
         self.path = Path(self.folder.name)
         self.video, self.cover = b'video', b'cover'
         self.story = {'format': 'story-short-v1', 'id': 'one', 'day': '2026-12-26', 'approved_sha256': hashlib.sha256(self.video).hexdigest(),
-                      'video_url': queue.HOME + 'one.mp4', 'cover_url': queue.HOME + 'one.png', 'cover_sha256': hashlib.sha256(self.cover).hexdigest(),
+                      'video_url': waiting.HOME + 'one.mp4', 'cover_url': waiting.HOME + 'one.png', 'cover_sha256': hashlib.sha256(self.cover).hexdigest(),
                       'seconds': 30, 'title_youtube': 'T', 'title_instagram': 'I', 'description': 'D', 'tags': ['a'], 'cover': ['A'],
                       'comment_question': 'Kaunsa?', 'owner_comment': 'Hum Hoodie wale. Aap?', 'ig_caption': 'Caption', 'search_phrase': '180 vs 240',
                       'intent_key': 'story-one', 'lines': [{'say': 'x'}], 'fact_ids': []}
@@ -84,7 +84,7 @@ class Queue(unittest.TestCase):
         (self.path / 'one.json').write_text(json.dumps(self.story))
 
     def due(self, published=()):
-        return queue.due(self.today, list(published), self.path, log=lambda *_: None)
+        return waiting.due(self.today, list(published), self.path, log=lambda *_: None)
 
     def get(self, url, timeout):
         reply = mock.Mock(content=self.video if url.endswith('.mp4') else self.cover)
@@ -104,14 +104,14 @@ class Queue(unittest.TestCase):
 
     def test_only_the_approved_file_goes_out(self):
         with mock.patch.object(waiting.requests, 'get', self.get):
-            plan, report, entry = queue.bring(self.story, self.path)
+            plan, report, entry = waiting.bring(self.story, self.path)
             self.assertEqual(Path(report['final']).read_bytes(), self.video)
             self.assertEqual(entry['kind'], 'story')
             self.assertEqual(run.owner_comment(plan), 'Hum Hoodie wale. Aap?')
             self.assertEqual(run.instagram_caption(plan), 'Caption')
             self.video = b'another video'
-            with self.assertRaises(queue.StoryHold):
-                queue.bring(self.story, self.path)
+            with self.assertRaises(waiting.StoryHold):
+                waiting.bring(self.story, self.path)
 
     def test_a_broken_story_gives_the_day_back_to_an_answer(self):
         with mock.patch.object(waiting, 'QUEUE', self.path), mock.patch.object(waiting, 'due', side_effect=RuntimeError('x')):
