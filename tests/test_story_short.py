@@ -7,7 +7,7 @@ import unittest
 from unittest import mock
 
 from tools.answer_short import run
-from tools.story_short import cut, dub, waiting
+from tools.story_short import cut, dub, report, waiting
 
 
 def recording(turns):
@@ -112,6 +112,20 @@ class Captions(unittest.TestCase):
     def test_every_waiting_story_is_finished(self):
         for path in waiting.QUEUE.glob('*.json'):
             waiting.read(path)
+
+    def test_the_monday_report_compares_both_kinds_and_says_when_none_waits(self):
+        today = date(2027, 1, 4)
+        published = [{'date': '2026-12-25', 'kind': 'story', 'youtube': 's', 'instagram': 'S'}, {'date': '2026-12-26', 'youtube': 'a', 'instagram': 'A'},
+                     {'date': '2027-01-03', 'youtube': 'new'}, {'date': '2026-11-01', 'youtube': 'old'}]
+        shorts = report.counted(published, today)
+        self.assertEqual([(item['youtube'], item['kind']) for item in shorts], [('s', 'story'), ('a', 'answer')])
+        youtube = {'s': {'views': 900, 'likes': 9, 'comments': 3}, 'a': {'views': 100, 'likes': 1, 'comments': 0}}
+        text = report.message(shorts, youtube, {'S': {'views': 5}}, [], today)
+        self.assertIn('YouTube · Stories (1): 900 views, 9 likes, 3 comments', text)
+        self.assertIn('Instagram · Normal (0): none yet', text)
+        self.assertIn('No story is waiting', text)
+        text = report.message(shorts, youtube, {}, [{'day': '2027-01-06', 'title_instagram': 'X'}], today)
+        self.assertIn('Waiting: 1. Next: Wed 06 Jan, X', text)
 
     def test_ink_is_there_only_while_its_thing_is(self):
         ink = [{'text': 'L', 'size': 80, 'colour': '#2A1B12', 'keys': [[1, 300, 500], [2, 300, 600]]}]

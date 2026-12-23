@@ -1,0 +1,38 @@
+name: Story Short report
+# Monday: do the story Shorts beat the normal ones, and how many are waiting. The numbers go only to the owner's Telegram;
+# nothing is printed here (these logs are public).
+on:
+  schedule:
+    - cron: '20 5 * * 1'    # Monday 10:50 IST (GitHub may start it late)
+  workflow_dispatch:
+
+concurrency:
+  group: story-short-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests Pillow
+      - name: Send the report
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: python -m tools.story_short.report
+      - name: Tell Ketu when it could not be made
+        if: failure()
+        run: |
+          curl -s -m 20 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_ALERT_CHAT_ID}" \
+            --data-urlencode "text=⚠️ The Monday report on the story Shorts could not be made. The videos themselves are not affected. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" -o /dev/null
