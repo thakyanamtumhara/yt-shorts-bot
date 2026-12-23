@@ -1,0 +1,28 @@
+{
+ "job": "raw20261221-wf-winter-v5-fb",
+ "video_id": "1726708199048321",
+ "publish_at_ist": "2026-12-26 20:00",
+ "scheduled_at_utc": "2026-12-23T13:51:00+00:00",
+ "read_back": {
+  "id": "1726708199048321",
+  "title": "Hoodie Wholesale Winter Stock: 320 GSM Kyun Khatam Hota Hai? | sale91.com",
+  "published": false,
+  "scheduled_publish_time": "2026-12-26T14:30:00+0000",
+  "status": {
+   "video_status": "ready",
+   "uploading_phase": {
+    "status": "complete"
+   },
+   "processing_phase": {
+    "status": "complete"
+   },
+   "publishing_phase": {
+    "status": "complete",
+    "publish_status": "scheduled",
+    "publish_time": "2026-12-26T14:30:00+0000"
+   }
+  },
+  "permalink_url": "/reel/1726708199048321/",
+  "length": 261.527
+ }
+}
