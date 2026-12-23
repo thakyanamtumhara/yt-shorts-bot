@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261221w1",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-23T09:38:46.185Z",
+  "videos": [
+    {
+      "id": "w1-why-v2",
+      "version": "1",
+      "sha256": "5397a0ac0e19ba578c97fcd519993ce1156398e7e17adeb96c9165a1601c4ea0",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
