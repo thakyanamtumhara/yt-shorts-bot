@@ -81,7 +81,8 @@ def _age(item, today):
 def taken(history, today, keep=RESTING_MAX):
     """What may not be answered today: the newest `keep` answers (see RESTING_MAX), plus questions a run refused in
     the last HOLD_DAYS, so one hard question cannot take the Short day after day."""
-    resting = [item for item in history['published'] if _age(item, today) < REST_DAYS][-keep:] if keep else []
+    answers = [item for item in history['published'] if item.get('kind') != 'story']
+    resting = [item for item in answers if _age(item, today) < REST_DAYS][-keep:] if keep else []
     refused = [item for item in history['refused'] if _age(item, today) < HOLD_DAYS][-REFUSED_MAX:]
     return resting + refused
 
@@ -91,7 +92,8 @@ def answered_before(history, today, keep=RESTING_MAX):
     rest = taken(history, today, keep)
     newest = {}
     for item in history['published']:
-        newest[item.get('intent_key') or item.get('search_phrase')] = item
+        if item.get('kind') != 'story':
+            newest[item.get('intent_key') or item.get('search_phrase')] = item
     for item in rest:
         newest.pop(item.get('intent_key') or item.get('search_phrase'), None)
     return sorted(newest.values(), key=lambda item: str(item.get('date')))
@@ -129,11 +131,15 @@ CAPTION_END = 'Plain T-shirts, hoodies, DTF print · 1 piece sample bhi · sale9
 
 def owner_comment(plan):
     """The first comment under the video: the answer in one line, then the question a buyer can reply to."""
+    if plan.get('owner_comment'):
+        return plan['owner_comment'].strip()
     return plan['lines'][1]['say'].strip() + '\n' + plan['comment_question'].strip()
 
 
 def instagram_caption(plan):
     """The hook alone on the first line (it is all a viewer sees before "more"), the answer, the question, the shop."""
+    if plan.get('ig_caption'):
+        return plan['ig_caption'].strip()
     answer = ' '.join(line['say'].strip() for line in plan['lines'][1:3])
     return '\n\n'.join([plan['title_instagram'].strip(), answer, plan['comment_question'].strip() + ' 👇', CAPTION_END])
 
@@ -256,10 +262,15 @@ def main(log=print):
     if not dry and not flag('ANSWER_AGAIN') and out_today(history, today):
         log("   today's answer Short is already published; nothing more is posted (ANSWER_AGAIN=1 makes a second one)")
         return 0
-    import anthropic
-    client = anthropic.Anthropic()
     pinned = os.environ.get('ANSWER_PLAN', '').strip() or os.environ.get('ANSWER_QUESTION', '').strip()
+    ready = None if pinned else story_for(today, history, log)
+    if not ready:
+        import anthropic
+        client = anthropic.Anthropic()
     for attempt in range(1, SHORTS_TRIED + 1):
+        if ready:
+            plan, report, entry = ready
+            break
         try:
             plan, report, entry = make_short(client, sheet, bank, history, today, dry, log)
             break
@@ -279,10 +290,25 @@ def main(log=print):
     if not (went['youtube'] or went['instagram']):
         raise AnswerHold('the video was made and approved but neither YouTube nor Instagram took it')
     history['published'].append({**entry, **went, 'seconds': report['seconds'],
-                                 'pictures': [item['key'] for item in report['pictures']]})
+                                 **({} if entry.get('kind') == 'story' else {'pictures': [item['key'] for item in report['pictures']]})})
     save_history(history)
     log('✅ Answer Short published')
     return 0
+
+
+def story_for(today, history, log=print):
+    """A finished, already approved story Short that waits for today, or None (then an answer Short is made)."""
+    from tools.story_short import waiting
+    try:
+        story = waiting.due(today, history['published'], log=log)
+        if not story:
+            return None
+        ready = waiting.bring(story, OUT)
+    except Exception as error:
+        log(f'   ⚠️ today\'s story Short cannot be used ({type(error).__name__}: {str(error)[:160]}); making an answer Short instead')
+        return None
+    log(f"   today is a story day: \"{story['title_youtube']}\" ({story['seconds']} s), the approved file")
+    return ready
 
 
 def make_short(client, sheet, bank, history, today, dry, log=print):

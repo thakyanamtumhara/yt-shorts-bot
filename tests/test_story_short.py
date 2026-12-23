@@ -1,9 +1,13 @@
+from datetime import date
+import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
-from tools.story_short import cut, dub
+from tools.answer_short import run
+from tools.story_short import cut, dub, waiting
 
 
 def recording(turns):
@@ -60,6 +64,64 @@ class Captions(unittest.TestCase):
     def test_every_caption_fits_the_screen(self):
         image = cut.words_image(['Washing', 'machine-ka-kisi-ne', 'bataya!'], 1, (255, 255, 255, 255))
         self.assertLessEqual(image.width, cut.W)
+
+
+class Queue(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.path = Path(self.folder.name)
+        self.video, self.cover = b'video', b'cover'
+        self.story = {'format': 'story-short-v1', 'id': 'one', 'day': '2026-12-26', 'approved_sha256': hashlib.sha256(self.video).hexdigest(),
+                      'video_url': queue.HOME + 'one.mp4', 'cover_url': queue.HOME + 'one.png', 'cover_sha256': hashlib.sha256(self.cover).hexdigest(),
+                      'seconds': 30, 'title_youtube': 'T', 'title_instagram': 'I', 'description': 'D', 'tags': ['a'], 'cover': ['A'],
+                      'comment_question': 'Kaunsa?', 'owner_comment': 'Hum Hoodie wale. Aap?', 'ig_caption': 'Caption', 'search_phrase': '180 vs 240',
+                      'intent_key': 'story-one', 'lines': [{'say': 'x'}], 'fact_ids': []}
+        self.write()
+        self.today = date(2026, 12, 26)
+
+    def write(self):
+        (self.path / 'one.json').write_text(json.dumps(self.story))
+
+    def due(self, published=()):
+        return queue.due(self.today, list(published), self.path, log=lambda *_: None)
+
+    def get(self, url, timeout):
+        reply = mock.Mock(content=self.video if url.endswith('.mp4') else self.cover)
+        reply.raise_for_status = lambda: None
+        return reply
+
+    def test_only_on_its_day_and_only_once(self):
+        self.assertEqual(self.due()['id'], 'one')
+        self.assertIsNone(self.due([{'story': 'one'}]))
+        self.today = date(2026, 12, 25)
+        self.assertIsNone(self.due())
+
+    def test_an_unfinished_story_never_goes(self):
+        self.story['ig_caption'] = ''
+        self.write()
+        self.assertIsNone(self.due())
+
+    def test_only_the_approved_file_goes_out(self):
+        with mock.patch.object(waiting.requests, 'get', self.get):
+            plan, report, entry = queue.bring(self.story, self.path)
+            self.assertEqual(Path(report['final']).read_bytes(), self.video)
+            self.assertEqual(entry['kind'], 'story')
+            self.assertEqual(run.owner_comment(plan), 'Hum Hoodie wale. Aap?')
+            self.assertEqual(run.instagram_caption(plan), 'Caption')
+            self.video = b'another video'
+            with self.assertRaises(queue.StoryHold):
+                queue.bring(self.story, self.path)
+
+    def test_a_broken_story_gives_the_day_back_to_an_answer(self):
+        with mock.patch.object(waiting, 'QUEUE', self.path), mock.patch.object(waiting, 'due', side_effect=RuntimeError('x')):
+            self.assertIsNone(run.story_for(self.today, {'published': []}, log=lambda *_: None))
+
+    def test_a_story_never_rests_an_answer(self):
+        history = {'published': [{'date': '2026-12-25', 'kind': 'story', 'intent_key': 's', 'youtube': 'x'}], 'refused': []}
+        self.assertEqual(run.taken(history, self.today), [])
+        self.assertEqual(run.answered_before(history, self.today), [])
+        self.assertTrue(run.out_today(history, date(2026, 12, 25)))
 
 
 if __name__ == '__main__':
