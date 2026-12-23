@@ -4,7 +4,7 @@
 
 episode.json: {"cover": {"image", "lines": [...]}, "speakers": {"bhai": {"colour": "#..."}}, "question": "...",
 "lines": [see dub.py] or "captions": [{"who", "text", "start", "end"}], "tags": [{"text", "x", "y", "start", "end", "colour"}],
-"scene_mute": [[start, end]], "hold": seconds, "music": {"file", "db", "from"} or a list of them with "at", "trim": [start, end], "sounds": [{"file", "at", "db"}]}
+"scene_mute": [[start, end]], "hold": seconds, "zooms": [see zoomed], "inks": [see inked], "question_y", "music": {"file", "db", "from"} or a list of them with "at", "trim": [start, end], "sounds": [{"file", "at", "db"}]}
 Caption times are the scene's own seconds. A caption shows up to three words at a time; the speaker's colour marks the
 word being said. Every caption sits above the buttons of YouTube and Instagram and never on the top badge.
 """
@@ -144,9 +144,9 @@ def question_image(text, small='Comment mein likho'):
     return image
 
 
-def tag_image(text, tint):
+def tag_image(text, tint, size=66):
     """A small name plate that pops up beside a character: "180 GSM"."""
-    face, width, height, box = fit(text, 460, 66, 44)
+    face, width, height, box = fit(text, 460, size, min(size, 40))
     image = Image.new('RGBA', (width + 60, height + 44), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
     draw.rounded_rectangle((0, 0, image.width - 1, image.height - 1), radius=24, fill=(12, 10, 22, 225), outline=colour(tint), width=5)
@@ -158,6 +158,34 @@ def pop(layer, age):
     """A quick grow with a small overshoot: 0.18 s."""
     scale = min(1.0, 0.35 + age / 0.12 * 0.75) if age < 0.12 else 1.1 - 0.1 * min(1.0, (age - 0.12) / 0.08)
     return layer if abs(scale - 1) < 0.01 else layer.resize((max(1, int(layer.width * scale)), max(1, int(layer.height * scale))), Image.LANCZOS)
+
+
+def inked(image, at, inks):
+    """"inks": [{"text", "size", "angle", "colour", "keys": [[second, x, y], ...]}]: a letter written on a thing in the
+    scene; it follows the keys and is there only from the first key to the last."""
+    for ink in inks:
+        keys = ink['keys']
+        if not keys[0][0] <= at < keys[-1][0]:
+            continue
+        x, y = next(((a[1] + (b[1] - a[1]) * (at - a[0]) / (b[0] - a[0]), a[2] + (b[2] - a[2]) * (at - a[0]) / (b[0] - a[0]))
+                     for a, b in zip(keys, keys[1:]) if a[0] <= at < b[0]))
+        size = ink['size']
+        layer = Image.new('RGBA', (size * 2, size * 2), (0, 0, 0, 0))
+        ImageDraw.Draw(layer).text((size, size), ink['text'], font=font(size), anchor='mm', fill=colour(ink['colour'])[:3] + (225,))
+        layer = layer.rotate(-ink.get('angle', 0), Image.BICUBIC).filter(ImageFilter.GaussianBlur(ink.get('soft', 1.2)))
+        image.alpha_composite(layer, (int(x - size), int(y - size)))
+
+
+def zoomed(picture, at, zooms):
+    """"zooms": [{"start", "end", "x", "y", "from", "to"}]: a slow push in on a point (0-1) of a shot that is too wide."""
+    for zoom in zooms:
+        if zoom['start'] <= at < zoom['end']:
+            done = (at - zoom['start']) / (zoom['end'] - zoom['start'])
+            scale = zoom.get('from', 1.0) + (zoom.get('to', 1.0) - zoom.get('from', 1.0)) * done
+            wide, high = W / scale, H / scale
+            left, top = min(max(zoom['x'] * W - wide / 2, 0), W - wide), min(max(zoom['y'] * H - high / 2, 0), H - high)
+            return picture.resize((W, H), Image.LANCZOS, box=(left, top, left + wide, top + high))
+    return picture
 
 
 def finish(episode, scene, out, folder=None):
@@ -175,11 +203,18 @@ def finish(episode, scene, out, folder=None):
     total = COVER_HOLD + body
     frames = round(total * FPS)
     badge = badge_image()
-    cover = cover_image(Image.open(folder / episode['cover']['image']), episode['cover']['lines'], badge)
+    base = Image.open(folder / episode['cover']['image']).convert('RGB')
+    if episode['cover'].get('close'):
+        # [x, y, scale]: go closer to the faces.
+        x, y, scale = episode['cover']['close']
+        wide, high = base.width / scale, base.height / scale
+        left, top = min(max(x * base.width - wide / 2, 0), base.width - wide), min(max(y * base.height - high / 2, 0), base.height - high)
+        base = base.resize((W, round(W * base.height / base.width)), Image.LANCZOS, box=(left, top, left + wide, top + high))
+    cover = cover_image(base, episode['cover']['lines'], badge)
     cover_path = Path(out).with_name(Path(out).stem + '-cover.png')
     cover.save(cover_path)
     states = [(start - first, end - first, image, y) for start, end, image, y in caption_states(episode['captions'], episode['speakers'])]
-    tags = [{**tag, 'image': tag_image(tag['text'], tag['colour']), 'start': tag['start'] - first, 'end': tag['end'] - first} for tag in episode.get('tags') or []]
+    tags = [{**tag, 'image': tag_image(tag['text'], tag['colour'], tag.get('size', 66)), 'start': tag['start'] - first, 'end': tag['end'] - first} for tag in episode.get('tags') or []]
     ask = question_image(episode['question']) if episode.get('question') else None
     ask_from = body - float(episode.get('question_seconds', 2.6))
     reader = subprocess.Popen(['ffmpeg', '-v', 'fatal', '-ss', f'{first:.3f}', '-t', f'{body:.3f}', '-i', str(scene), '-vf',
@@ -199,6 +234,8 @@ def finish(episode, scene, out, folder=None):
         if len(data) == size:
             picture = Image.frombytes('RGB', (W, H), data)
         image = picture.convert('RGBA')
+        inked(image, at + first, episode.get('inks') or [])
+        image = zoomed(image, at + first, episode.get('zooms') or [])
         for start, end, layer, y in states:
             if start <= at < end:
                 image.alpha_composite(layer, ((W - layer.width) // 2, y - layer.height // 2))
@@ -208,7 +245,7 @@ def finish(episode, scene, out, folder=None):
                 layer = pop(tag['image'], at - tag['start'])
                 image.alpha_composite(layer, (max(0, min(W - layer.width, int(tag['x'] - layer.width / 2))), max(0, int(tag['y'] - layer.height / 2))))
         if ask is not None and at >= ask_from:
-            image.alpha_composite(with_alpha(ask, min(1.0, (at - ask_from) / QUESTION_FADE)), ((W - ask.width) // 2, 300))
+            image.alpha_composite(with_alpha(ask, min(1.0, (at - ask_from) / QUESTION_FADE)), ((W - ask.width) // 2, int(episode.get('question_y', 300))))
         image.alpha_composite(badge, BADGE_XY)
         writer.stdin.write(image.convert('RGB').tobytes())
     writer.stdin.close()
@@ -241,11 +278,12 @@ def finish(episode, scene, out, folder=None):
     beds = episode.get('music') or []
     beds = beds if isinstance(beds, list) else [beds]
     if beds:
-        # One piece or several: each starts at its scene second ("at") from its own second ("from") and ends where the next begins.
+        # One piece or several: each starts at its scene second ("at") from its own second ("from") and ends where the next begins
+        # (or at "until", for a silence).
         parts = []
         for number, bed in enumerate(beds):
             begin = COVER_HOLD + bed['at'] - first if 'at' in bed else 0.0
-            end = COVER_HOLD + beds[number + 1]['at'] - first if number + 1 < len(beds) else total
+            end = COVER_HOLD + (bed.get('until') or beds[number + 1]['at']) - first if bed.get('until') or number + 1 < len(beds) else total
             fade = 0.8 if number + 1 == len(beds) else 0.12
             index = len(names) + number
             given += ['-ss', f"{bed.get('from', 0):.3f}", '-i', str(folder / bed['file'])]

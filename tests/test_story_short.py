@@ -72,6 +72,16 @@ class Captions(unittest.TestCase):
         for current, following in zip(states, states[1:]):
             self.assertLessEqual(current[1], following[0] + 1e-6)
 
+    def test_ink_is_there_only_while_its_thing_is(self):
+        ink = [{'text': 'L', 'size': 80, 'colour': '#2A1B12', 'keys': [[1, 300, 500], [2, 300, 600]]}]
+        for at, seen in ((0.9, False), (1.5, True), (2.0, False)):
+            image = cut.Image.new('RGBA', (cut.W, cut.H), (255, 255, 255, 255))
+            cut.inked(image, at, ink)
+            box = cut.Image.eval(image.convert('L'), lambda value: 255 - value).getbbox()
+            self.assertEqual(bool(box), seen)
+            if box:
+                self.assertAlmostEqual((box[1] + box[3]) / 2, 550, delta=25)
+
     def test_every_caption_fits_the_screen(self):
         image = cut.words_image(['Washing', 'machine-ka-kisi-ne', 'bataya!'], 1, (255, 255, 255, 255))
         self.assertLessEqual(image.width, cut.W)
