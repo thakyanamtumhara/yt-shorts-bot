@@ -303,7 +303,7 @@ def story_for(today, history, log=print):
         story = waiting.due(today, history['published'], log=log)
         if not story:
             return None
-        ready = waiting.bring(story, OUT)
+        ready = waiting.bring(story, OUT, today)
     except Exception as error:
         log(f'   ⚠️ today\'s story Short cannot be used ({type(error).__name__}: {str(error)[:160]}); making an answer Short instead')
         return None

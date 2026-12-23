@@ -9,6 +9,7 @@ is byte for byte the file that was watched and approved: `approved_sha256` is ch
 cannot be used that day stays here untouched and the run makes an answer Short instead.
 """
 
+from datetime import date
 import hashlib
 import json
 from pathlib import Path
@@ -19,6 +20,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / 'story_queue'
+LATE_DAYS = 3
 YOUTUBE_COVER_MAX = 2_000_000
 HOME = 'https://www.bulkplaintshirt.com/p/'
 NEEDED = ('id', 'day', 'approved_sha256', 'video_url', 'cover_url', 'cover_sha256', 'seconds', 'title_youtube', 'title_instagram', 'description',
@@ -44,7 +46,9 @@ def read(path):
 
 
 def due(today, published, folder=QUEUE, log=print):
-    """Today's story, or None. One that already went out never goes again."""
+    """Today's story, or one that missed its day by up to LATE_DAYS (a failed run), the older first; or None.
+    One that already went out never goes again."""
+    ready = []
     gone = {item.get('story') for item in published if item.get('story')}
     for path in sorted(Path(folder).glob('*.json')):
         try:
@@ -52,9 +56,9 @@ def due(today, published, folder=QUEUE, log=print):
         except (StoryHold, ValueError) as error:
             log(f'   ⚠️ story queue: {error}')
             continue
-        if story['day'] == today.isoformat() and story['id'] not in gone:
-            return story
-    return None
+        if 0 <= (today - date.fromisoformat(story['day'])).days <= LATE_DAYS and story['id'] not in gone:
+            ready.append(story)
+    return min(ready, key=lambda story: story['day']) if ready else None
 
 
 def fetch(url, sha256, out):
@@ -79,14 +83,14 @@ def small_cover(cover):
     return str(out)
 
 
-def bring(story, folder):
-    """(plan, report, history entry) in the shape the daily publisher takes."""
+def bring(story, folder, today=None):
+    """(plan, report, history entry) in the shape the daily publisher takes. The history keeps the day it really goes out."""
     folder = Path(folder)
     final = fetch(story['video_url'], story['approved_sha256'], folder / f"{story['day']}-{story['id']}.mp4")
     cover = fetch(story['cover_url'], story['cover_sha256'], folder / f"{story['day']}-{story['id']}-cover.png")
     small_cover(cover)
     plan = {**story, 'evidence': {}}
     report = {'final': final, 'cover': cover, 'seconds': story['seconds'], 'pictures': []}
-    entry = {'date': story['day'], 'kind': 'story', 'story': story['id'], 'search_phrase': story['search_phrase'],
+    entry = {'date': today.isoformat() if today else story['day'], 'kind': 'story', 'story': story['id'], 'search_phrase': story['search_phrase'],
              'intent_key': story['intent_key'], 'title': story['title_youtube'], 'fact_ids': story['fact_ids']}
     return plan, report, entry

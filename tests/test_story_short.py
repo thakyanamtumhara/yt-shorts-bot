@@ -189,6 +189,16 @@ class Queue(unittest.TestCase):
             with self.assertRaises(waiting.StoryHold):
                 waiting.bring(self.story, self.path)
 
+    def test_a_story_that_missed_its_day_goes_out_soon_after(self):
+        day = self.today
+        for later, there in ((1, True), (3, True), (4, False)):
+            self.today = date.fromordinal(day.toordinal() + later)
+            self.assertEqual(bool(self.due()), there)
+        self.today = day
+        with mock.patch.object(waiting.requests, 'get', self.get):
+            entry = waiting.bring(self.due(), self.path, date(2026, 12, 29))[2]
+        self.assertEqual(entry['date'], '2026-12-29')
+
     def test_a_broken_story_gives_the_day_back_to_an_answer(self):
         with mock.patch.object(waiting, 'QUEUE', self.path), mock.patch.object(waiting, 'due', side_effect=RuntimeError('x')):
             self.assertIsNone(run.story_for(self.today, {'published': []}, log=lambda *_: None))
