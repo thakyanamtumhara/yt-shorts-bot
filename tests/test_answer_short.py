@@ -41,6 +41,30 @@ def good_plan():
             'tags': ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']}
 
 
+class CityTitles(unittest.TestCase):
+    """24-Dec-2026: "Drop Shoulder T Shirt Wholesale Tirupur: Tiruppur Made ..." was true, but read as if the shop
+    is in Tirupur. The stock and the godown are in Delhi only."""
+    def problems(self, **titles):
+        return [text for text in write.code_problems(dict(good_plan(), **titles), SHEET, QUESTIONS, []) if 'not Delhi' in text]
+
+    def test_a_title_with_another_city_must_also_say_delhi(self):
+        for title in ('Drop Shoulder T Shirt Wholesale Tirupur: Tiruppur Made, 240 GSM ₹205 Website Rate',
+                      'Hoodie Wholesale Market in Ludhiana', 'Plain T Shirt Wholesale KOLKATA ₹205'):
+            self.assertEqual(len(self.problems(title_youtube=title)), 1, title)
+            self.assertEqual(len(self.problems(title_instagram=title)), 1, title)
+
+    def test_delhi_in_the_same_title_or_no_city_passes(self):
+        for title in ('Drop Shoulder T Shirt Wholesale Tirupur: Delhi Stock, 240 GSM ₹205 Website Rate',
+                      'Plain T Shirt Wholesale in Kolkata: Delhi stock se courier', 'Polo T Shirt Wholesale Market: Delhi Godown',
+                      'Pune' + 'et ka T-shirt sawaal', '240 GSM Oversized T-Shirt Wholesale Rate'):
+            self.assertEqual(self.problems(title_youtube=title, title_instagram=title), [], title)
+
+    def test_delhi_in_the_other_title_is_not_enough(self):
+        found = self.problems(title_youtube='T Shirt Wholesale Mumbai', title_instagram='Mumbai? Delhi stock se courier')
+        self.assertEqual(len(found), 1)
+        self.assertIn('title_youtube', found[0])
+
+
 class Demand(unittest.TestCase):
     def test_foreign_and_unanswerable_searches_are_left_out(self):
         answers = {'yt': ['plain t shirt wholesale in delhi', 'plain t shirt wholesale price in bangladesh',

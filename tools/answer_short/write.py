@@ -74,6 +74,17 @@ def ask_json(client, model, prompt, max_tokens=20000):
     raise WriteHold('the model gave no readable JSON twice')
 
 
+# Our stock and godown are in Delhi only. A title with another city and no Delhi reads as if the shop is there.
+OTHER_CITY = re.compile(
+    r'\b(?:kolkata|calcutta|tiru?pp?ur|mumbai|bombay|bhiwandi|surat|ahmedabad|ludhiana|bangalore|bengaluru|chennai'
+    r'|erode|hyderabad|jaipur|kanpur|lucknow|indore|pune|panipat|patna|guwahati|coimbatore)\b', re.I)
+
+
+def city_without_delhi(title):
+    found = OTHER_CITY.search(title)
+    return found.group(0) if found and not re.search(r'\bdelhi\b', title, re.I) else ''
+
+
 WINDOW = 150               # searched questions the writer sees, most seen first
 OPEN_FLOOR = 30            # a small bank keeps the other phrasings of resting answers open rather than run dry
 
@@ -138,7 +149,8 @@ CHOOSING: pick the question with the most buyer intent that the facts above answ
 decision is in neither list above. Only when no such question is left, answer again a decision from ANSWERED BEFORE:
 the one answered longest ago that the facts still answer completely, with today's facts, through a searched phrase
 other than its old one when the list has one, and with a new hook. Prefer price, where-to-buy, how-to-start, how-to-order, delivery and "which one" questions over
-definitions. A city question is fine only when the facts answer it (we stock in Delhi and courier across India).
+definitions. A city question is fine only when the facts answer it (we stock in Delhi and courier across India); then both titles
+also say Delhi, so nobody thinks the shop is in that city ("... Wholesale Kolkata: Delhi Stock, ₹... Website Rate").
 If a question needs a fact that is not above, do not pick it. Other things equal, prefer a question whose main
 product has videos in REAL PICTURES: moving pictures hold viewers, photos alone do not. A question about the website
 itself (size chart, how to order, DTF) whose fact has a WEBSITE SCREEN is as good as one with videos.
@@ -268,6 +280,11 @@ def code_problems(plan, sheet, questions, history):
         problems.append('"hook_text" is at most 7 words')
     if len(plan['title_youtube']) > 85 or len(plan['title_instagram']) > 90:
         problems.append('titles are too long')
+    for key in ('title_youtube', 'title_instagram'):
+        city = city_without_delhi(plan[key])
+        if city:
+            problems.append(f'"{key}" names {city} but not Delhi, so it reads as if the shop is there; '
+                            'say "Delhi stock" in it too and cite the fact about where the stock is')
     if not isinstance(plan.get('tags'), list) or not 6 <= len(plan['tags']) <= 14:
         problems.append('"tags" must be 8-12 phrases')
     public = ' '.join([script, plan['hook_text'], ' '.join(cover) if isinstance(cover, list) else '', plan['comment_question'],
