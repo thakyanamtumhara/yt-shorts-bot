@@ -2,13 +2,6 @@
  "format": "daily-short-status-v1",
  "runs": [
   {
-   "date": "2026-11-19",
-   "published": false,
-   "reason": "the final AI review refused the video",
-   "detail": "review: rejected (read from the run log on 25-Nov-2026)",
-   "run": "44492465383"
-  },
-  {
    "date": "2026-11-20",
    "published": false,
    "reason": "no new topic passed the checks",
@@ -210,6 +203,13 @@
    "reason": "",
    "detail": "",
    "run": "51292673967"
+  },
+  {
+   "date": "2026-12-24",
+   "published": true,
+   "reason": "",
+   "detail": "",
+   "run": "51550914779"
   }
  ]
 }
