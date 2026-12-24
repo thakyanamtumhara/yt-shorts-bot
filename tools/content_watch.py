@@ -28,6 +28,7 @@ RUN_DONE_BY = time(17, 0)
 REPO_URL = 'https://github.com/thakyanamtumhara/yt-shorts-bot'
 TEST_FLAGS = ('TEST_MODE', 'NEW_TEST_MODE', 'SINGLE_VEO_TEST', 'HOLD_ONLY', 'ANSWER_DRY')
 REASONS = (
+    (r'Instagram did not take', 'Instagram did not take the video'),
     (r'TopicHold|No distinct, evidence-supported topic', 'no new topic passed the checks'),
     (r'No approved script|No plan passed the fact check', 'no script passed the fact check'),
     (r'WriteHold|searched questions', 'the question list could not be used'),
@@ -71,7 +72,7 @@ def last_short(root=ROOT):
              if isinstance(item, dict) and item.get('workflow_run_id')]
     answers = _read(Path(root) / 'answer_history.json', {})
     days += [_day(item.get('date')) for item in (answers.get('published') or [] if isinstance(answers, dict) else [])
-             if isinstance(item, dict)]
+             if isinstance(item, dict) and (item.get('instagram') or item.get('youtube'))]
     days = [day for day in days if day]
     return max(days) if days else None
 

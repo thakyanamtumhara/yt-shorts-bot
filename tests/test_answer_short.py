@@ -902,6 +902,15 @@ class Watch(unittest.TestCase):
         runs = json.loads((root / 'daily_short_status.json').read_text())['runs']
         self.assertEqual([(run['date'], run['published']) for run in runs], [('2026-11-25', True)])
 
+    def test_a_day_only_facebook_took_is_not_a_published_day(self):
+        root, now = self.folder(), datetime(2026, 11, 25, 14, 50, tzinfo=IST)
+        for posts, day, there in (({'instagram': '178', 'youtube': None}, date(2026, 11, 25), True),
+                                  ({'instagram': None, 'youtube': None}, date(2026, 11, 25), False)):
+            (root / 'answer_history.json').write_text(json.dumps({'published': [{'date': day.isoformat(), 'facebook': '4', **posts}]}))
+            entry = content_watch.record_run(None if there else RuntimeError('Instagram did not take the Short; it is on Facebook'), root, now, {})
+            self.assertEqual((content_watch.last_short(root) == day, entry['published']), (there, there))
+        self.assertEqual(entry['reason'], 'Instagram did not take the video')
+
     def test_the_bar_takes_the_watch_own_words_and_keeps_other_owners(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'urgent.json'
