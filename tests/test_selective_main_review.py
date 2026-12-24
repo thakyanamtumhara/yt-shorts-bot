@@ -257,6 +257,40 @@ class SelectionTests(unittest.TestCase):
         self.assertIsNone(report["candidate_for_main"])
         self.assertIsNone(report["batch"][0]["shares_per_reach"])
 
+    def without_copies(self, count, which=None):
+        """Daily Shorts with no copy on @sale91_com: the id is None and the YouTube history does not know them."""
+        history, yt, ledger, archives, instagram = fixture(count)
+        for index, source in enumerate(ledger["known_sources"]):
+            if which is None or index in which:
+                source["bot_youtube_id"] = archives[source["instagram_id"]]["bot_youtube_id"] = None
+        return history, [item for index, item in enumerate(yt) if which is not None and index not in which], ledger, archives, instagram
+
+    def test_shorts_without_the_small_channel_copy_are_ranked_and_reserved_once(self):
+        for which in (None, {0, 3, 4}):
+            with self.subTest(which=which):
+                values = self.without_copies(8, which)
+                values[2]["reviews"] = [approval(source) for source in values[3].values()]
+                report = self.run_batch(values)
+                self.assertEqual((len(report["batch"]), report["status"]), (8, "CANDIDATE_FOR_MAIN_REVIEW"))
+                self.assertEqual(report["batch"][0]["bot_title"], "Buyer question 0")
+                with tempfile.TemporaryDirectory() as directory, patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": ""}):
+                    m.save_report(report, directory)
+                    self.assertIn("Instagram " + values[0][0]["media_id"], (Path(directory) / "summary.md").read_text())
+                later = self.without_copies(16, None if which is None else {*which, 8, 9, 10, 11, 12, 13, 14, 15})
+                later[2]["promotions"] = [report["candidate_for_main"]]
+                self.assertEqual(self.run_batch(later)["excluded_counts"]["unknown_origin_or_join"], 0)
+                self.assertEqual({row["instagram_id"] for row in self.run_batch(later)["batch"]},
+                                 {record["media_id"] for record in later[0][8:]})
+
+    def test_a_broken_id_is_not_read_as_no_copy(self):
+        for value in ("", "?", "short", 5):
+            values = fixture()
+            values[2]["known_sources"][0]["bot_youtube_id"] = value
+            with self.assertRaises(m.ReviewError): self.run_batch(values)
+        values = fixture()
+        values[2]["known_sources"][0].pop("bot_youtube_id")
+        with self.assertRaises(m.ReviewError): self.run_batch(values)
+
     def test_wrong_bot_origin_and_conflicting_join_refused(self):
         for defect in ("channel", "join"):
             values = fixture()

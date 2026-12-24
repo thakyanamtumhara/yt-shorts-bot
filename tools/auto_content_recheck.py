@@ -125,6 +125,37 @@ def review_decision(run_id, root=ROOT):
         return ''
 
 
+def answered(day, root=ROOT):
+    """Today's published answer or story Short from answer_history.json, or None (then the old engine made it)."""
+    try:
+        published = json.loads((root / 'answer_history.json').read_text())['published']
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return next((item for item in reversed(published) if item.get('date') == day.isoformat()), None)
+
+
+def answer_check(entry, state, run):
+    """The answer engine stops before publishing when its own final look refuses, so only the posts are read back."""
+    posts = {'source_posts': {'instagram': entry.get('instagram')},
+             'run_flags': {'facebook_ai_disclosure': {'video_id': entry.get('facebook')}}}
+    checks = {'instagram': guarded(lambda: instagram_check(posts)), 'facebook': guarded(lambda: facebook_check(posts))}
+    checks['facebook'].pop('disclosure_requested', None)
+    passed = state['state'] == 'ok' and all(item['state'] == 'ok' for item in checks.values())
+    return result('ok' if passed else 'issue', 'Instagram and Facebook posts read back' if passed else
+                  'Run failed; its posts were checked one by one' if state['state'] != 'ok' else
+                  'A post needs attention', run_id=run['id'], conclusion=run.get('conclusion'), checks=checks)
+
+
+def facebook_check(manifest):
+    read = audit.facebook_readback(manifest)
+    passed = read.get('publication_confirmed_by_api') is True and read.get('public_by_api') is True
+    return result('ok' if passed and read.get('native_ai_disclosure') != 'api_false' else 'issue',
+                  read.get('publication_state', read.get('state', 'Publication unknown')), video_id=read.get('video_id'),
+                  native_ai_disclosure=read.get('native_ai_disclosure'),
+                  disclosure_requested=read.get('manifest_disclosure_requested'),
+                  visible_label='Not independently checked')
+
+
 def daily_check(now, observed_now=None, root=ROOT):
     state, run = workflow_state('daily_short.yml', now, datetime.min.replace(hour=16, minute=37).time(),
                                 True, inspect_failed=True)
@@ -134,6 +165,9 @@ def daily_check(now, observed_now=None, root=ROOT):
         # Since 3-Oct-2026 every Short waits for the AI review; a rejected one is held on purpose.
         return result('not_due', 'Rejected at the AI review, so nothing was published by design (see Telegram)',
                       run_id=run['id'], rejected=True)
+    entry = answered(now.date(), root)
+    if entry:
+        return answer_check(entry, state, run)
     run = audit.github_json(f'/actions/runs/{run["id"]}')
     audit.validate_run(run, str(run['id']))
     try:
@@ -157,15 +191,7 @@ def daily_check(now, observed_now=None, root=ROOT):
                                'No passed final visual review saved'),
               'youtube': guarded(lambda: youtube_check(manifest, observed_now or now)),
               'instagram': guarded(lambda: instagram_check(manifest))}
-    def facebook():
-        read = audit.facebook_readback(manifest)
-        passed = read.get('publication_confirmed_by_api') is True and read.get('public_by_api') is True
-        return result('ok' if passed and read.get('native_ai_disclosure') != 'api_false' else 'issue',
-                      read.get('publication_state', read.get('state', 'Publication unknown')), video_id=read.get('video_id'),
-                      native_ai_disclosure=read.get('native_ai_disclosure'),
-                      disclosure_requested=read.get('manifest_disclosure_requested'),
-                      visible_label='Not independently checked')
-    checks['facebook'] = guarded(facebook)
+    checks['facebook'] = guarded(lambda: facebook_check(manifest))
     passed = all(item['state'] == 'ok' for item in checks.values()) and state['state'] == 'ok'
     return result('ok' if passed else 'issue', 'Verified output receipts' if passed else
                   'Run failed; individual publication receipts checked' if state['state'] != 'ok' else
@@ -220,7 +246,7 @@ def feed_check(now, root=ROOT):
 
 
 def blog_check(now, root=ROOT, short=None):
-    weekdays = {int(day) for day in os.environ.get('BLOG_WEEKDAYS', '0,2,4').split(',')
+    weekdays = {int(day) for day in os.environ.get('BLOG_WEEKDAYS', '').split(',')
                 if day.strip().isdigit()}
     if now.weekday() not in weekdays:
         return result('not_due', 'No generated blog scheduled on this weekday')

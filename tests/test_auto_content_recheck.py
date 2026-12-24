@@ -163,15 +163,37 @@ class RecheckTests(unittest.TestCase):
             root = Path(tmp)
             (root / 'blog_history.json').write_text(json.dumps([{'date': '2026-09-23T20:00:00+05:30',
                                                                'modified': '2026-09-24'}]))
-            self.assertEqual(check.blog_check(NOW.replace(day=25), root)['state'], 'issue')
+            with patch.dict(os.environ, {'BLOG_WEEKDAYS': '4'}):
+                self.assertEqual(check.blog_check(NOW.replace(day=25), root)['state'], 'issue')
 
-    def test_blog_cadence_matches_mon_wed_fri_and_can_be_configured(self):
-        for day in (22, 24, 26, 27):
-            self.assertEqual(check.blog_check(NOW.replace(day=day))['state'], 'not_due')
+    def test_no_blog_is_expected_while_the_auto_blog_is_off_and_days_can_be_configured(self):
+        with patch.dict(os.environ, {'BLOG_WEEKDAYS': ''}):
+            for day in (21, 22, 23, 24, 25, 26, 27):
+                self.assertEqual(check.blog_check(NOW.replace(day=day))['state'], 'not_due')
         with TemporaryDirectory() as tmp, patch.dict(os.environ, {'BLOG_WEEKDAYS': '3'}):
             root = Path(tmp)
             (root / 'blog_history.json').write_text('[]')
             self.assertEqual(check.blog_check(NOW, root)['state'], 'issue')
+
+    def answer(self, conclusion='success', facebook=None, **entry):
+        """The recheck of a day whose Short came from the answer engine (no copy on YouTube @sale91_com)."""
+        today = run(id=9, conclusion=conclusion, status='completed')
+        live = {'published_media_readable': True, 'native_ai_disclosure': 'api_true', 'owner_verified': True}
+        with TemporaryDirectory() as tmp, patch.object(audit, 'github_json', return_value={'workflow_runs': [today]}), \
+                patch.object(audit, 'download_artifact', side_effect=AssertionError('no archive is needed')), \
+                patch.object(audit, 'youtube_readback', side_effect=AssertionError('there is no copy to read')), \
+                patch.object(audit, 'instagram_readback', side_effect=lambda manifest: live if manifest['source_posts']['instagram'] else {}), \
+                patch.object(audit, 'facebook_readback', return_value=facebook or {'publication_confirmed_by_api': True, 'public_by_api': True}):
+            Path(tmp, 'answer_history.json').write_text(json.dumps({'published': [
+                {'date': '2026-09-24', 'youtube': None, 'instagram': '178', 'facebook': '456', **entry}]}))
+            return check.daily_check(NOW, root=Path(tmp))
+
+    def test_an_answer_short_is_judged_by_its_own_posts(self):
+        self.assertEqual(self.answer()['state'], 'ok')
+        self.assertEqual(self.answer(kind='story', main_youtube='M' * 11)['state'], 'ok')
+        self.assertEqual(self.answer(instagram=None)['state'], 'issue')
+        self.assertEqual(self.answer(facebook={'publication_state': 'not_published'})['state'], 'issue')
+        self.assertEqual(self.answer(conclusion='failure')['state'], 'issue')
 
     def test_failed_run_still_checks_successful_instagram_receipt(self):
         manifest = manifest_data()

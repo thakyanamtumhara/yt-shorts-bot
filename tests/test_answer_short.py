@@ -478,6 +478,46 @@ class Captions(unittest.TestCase):
         self.assertNotIn('buying check', comment)
 
 
+class ForMain(unittest.TestCase):
+    """The weekly main-channel picker reads each daily run's archive; it must find the Short made today."""
+
+    def run_files(self, folder, instagram='17800000000000001'):
+        import os
+        from unittest import mock
+        from tools.answer_short import run
+        out = Path(folder) / 'answer_out'
+        out.mkdir()
+        (out / '2026-12-24-x.mp4').write_bytes(b'video')
+        (out / '2026-12-24-x-cover.png').write_bytes(b'cover')
+        (out / 'review.json').write_text(json.dumps({'decision': 'approve', 'notes': 'fine', 'problems': []}))
+        env = {'GITHUB_REPOSITORY': 'thakyanamtumhara/yt-shorts-bot', 'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1', 'GITHUB_SHA': 'a' * 40}
+        with mock.patch.dict(os.environ, env):
+            saved = run.keep_for_main(good_plan(), {'final': str(out / '2026-12-24-x.mp4'), 'cover': str(out / '2026-12-24-x-cover.png')},
+                                      {'youtube': None, 'instagram': instagram}, log=lambda *_: None)
+        return saved, out
+
+    def test_the_picker_finds_the_exact_video_and_cover(self):
+        import hashlib
+        import zipfile
+        from tools import selective_main_review as picker
+        with tempfile.TemporaryDirectory() as folder:
+            saved, out = self.run_files(folder)
+            self.assertTrue(saved)
+            path = Path(folder) / 'archive.zip'
+            with zipfile.ZipFile(path, 'w') as archive:
+                for item in out.iterdir():
+                    archive.write(item, 'home/runner/work/yt-shorts-bot/yt-shorts-bot/answer_out/' + item.name)
+            source = picker.archive_source(path, artifact_id=7, run_id=123)
+            self.assertEqual((source['instagram_id'], source['bot_youtube_id']), ('17800000000000001', None))
+            self.assertEqual(source['master_sha256'], hashlib.sha256(b'video').hexdigest())
+            self.assertEqual(source['cover_sha256'], hashlib.sha256(b'cover').hexdigest())
+
+    def test_a_missing_file_never_stops_a_published_short(self):
+        from tools.answer_short import run
+        self.assertFalse(run.keep_for_main(good_plan(), {'final': '/none/x.mp4', 'cover': '/none/x.png'},
+                                           {'youtube': None, 'instagram': '1'}, log=lambda *_: None))
+
+
 class OneADay(unittest.TestCase):
     def test_a_second_start_the_same_day_posts_nothing(self):
         from tools.answer_short import run

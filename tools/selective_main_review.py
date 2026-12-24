@@ -49,10 +49,23 @@ def stamp(value):
         raise ReviewError("A source timestamp is missing or has no timezone.") from None
 
 
+def bot_id(value):
+    """The @sale91_com copy's id, or None: since 24-Dec-2026 a daily Short has no copy there."""
+    return value is None or bool(isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]{11}", value))
+
+
+def same_copy(left, right):
+    return left is not None and left == right
+
+
+def label(row):
+    return row["bot_youtube_id"] or "Instagram " + row["instagram_id"]
+
+
 def valid_source(source):
     return (isinstance(source, dict) and source.get("ai_generated") is True
             and source.get("bot_channel_id") == BOT_CHANNEL
-            and re.fullmatch(r"[A-Za-z0-9_-]{11}", str(source.get("bot_youtube_id", "")))
+            and "bot_youtube_id" in source and bot_id(source["bot_youtube_id"])
             and re.fullmatch(r"\d{5,30}", str(source.get("instagram_id", "")))
             and isinstance(source.get("workflow_run_id"), int)
             and source["workflow_run_id"] > 0)
@@ -296,9 +309,8 @@ def batch_identity(members):
     for member in members:
         if (not isinstance(member, dict)
                 or set(member) != {"instagram_id", "bot_youtube_id", "workflow_run_id", "video_sha256"}
-                or not isinstance(member.get("instagram_id"), str) or not isinstance(member.get("bot_youtube_id"), str)
+                or not isinstance(member.get("instagram_id"), str) or not bot_id(member.get("bot_youtube_id"))
                 or not re.fullmatch(r"\d{5,30}", str(member.get("instagram_id", "")))
-                or not re.fullmatch(r"[A-Za-z0-9_-]{11}", str(member.get("bot_youtube_id", "")))
                 or type(member.get("workflow_run_id")) is not int or member["workflow_run_id"] <= 0
                 or (member.get("video_sha256") is not None
                     and (not isinstance(member["video_sha256"], str)
@@ -307,7 +319,8 @@ def batch_identity(members):
         if member["instagram_id"] in instagram_ids or member["bot_youtube_id"] in youtube_ids:
             raise ReviewError("Promotion batch contains duplicate source identities.")
         instagram_ids.add(member["instagram_id"])
-        youtube_ids.add(member["bot_youtube_id"])
+        if member["bot_youtube_id"] is not None:
+            youtube_ids.add(member["bot_youtube_id"])
     canonical = json.dumps(sorted(members, key=lambda member: member["instagram_id"]),
                            sort_keys=True, separators=(",", ":"))
     return "daily-main-" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
@@ -328,7 +341,7 @@ def consumed_batch_sources(promotions):
                    and member["video_sha256"] is not None for member in members):
             raise ReviewError("The promoted winner does not match a verified member of its batch.")
         if ident in batch_ids or any(
-                old["instagram_id"] == member["instagram_id"] or old["bot_youtube_id"] == member["bot_youtube_id"]
+                old["instagram_id"] == member["instagram_id"] or same_copy(old["bot_youtube_id"], member["bot_youtube_id"])
                 for old in consumed for member in members):
             raise ReviewError("A reviewed batch or source already has a promotion reservation.")
         batch_ids.add(ident)
@@ -357,18 +370,18 @@ def review_batch(history, youtube_history, ledger, archive_sources, instagram, n
             raise ReviewError("Duplicate Instagram history source ID.")
         seen.add(media_id)
         source = sources.get(media_id)
-        if not source or source["bot_youtube_id"] not in yt_by_id:
+        if not source or (source["bot_youtube_id"] is not None and source["bot_youtube_id"] not in yt_by_id):
             excluded["unknown_origin_or_join"] += 1
             continue
         if now - stamp(record.get("published_at")) < timedelta(days=MIN_AGE_DAYS):
             excluded["immature"] += 1
             continue
-        if any(p.get("instagram_id") == media_id or p.get("bot_youtube_id") == source["bot_youtube_id"]
+        if any(p.get("instagram_id") == media_id or same_copy(p.get("bot_youtube_id"), source["bot_youtube_id"])
                or (source.get("master_sha256") and p.get("video_sha256") == source["master_sha256"])
                for p in ledger["promotions"]):
             excluded["already_promoted_or_reserved"] += 1
             continue
-        if any(member["instagram_id"] == media_id or member["bot_youtube_id"] == source["bot_youtube_id"]
+        if any(member["instagram_id"] == media_id or same_copy(member["bot_youtube_id"], source["bot_youtube_id"])
                or (source.get("master_sha256") and member["video_sha256"] == source["master_sha256"])
                for member in consumed):
             excluded["consumed_batch"] += 1
@@ -396,7 +409,7 @@ def review_batch(history, youtube_history, ledger, archive_sources, instagram, n
             reasons.append("No observed sharing/saving evidence at nonzero reach")
         row = {"instagram_id": media_id, "bot_youtube_id": source["bot_youtube_id"],
                "title": record.get("title", ""), "permalink": live.get("permalink"),
-               "bot_title": yt_by_id[source["bot_youtube_id"]].get("title", ""),
+               "bot_title": yt_by_id.get(source["bot_youtube_id"], record).get("title", ""),
                "published_at": live["timestamp"], "age_days": round(age_days, 3),
                "trial": record.get("trial", False), "paid_organic_split": "unknown",
                "metrics": metrics, "shares_per_reach": metrics["shares"] / reach if reach else None,
@@ -456,10 +469,10 @@ def save_report(report, folder):
     for row in report.get("batch", []):
         shares = f"{100 * row['shares_per_reach']:.2f}%" if row["shares_per_reach"] is not None else "unavailable"
         saves = f"{100 * row['saves_per_reach']:.2f}%" if row["saves_per_reach"] is not None else "unavailable"
-        lines.append(f"| {row['bot_youtube_id']} | {row['content_status']} | {row['age_days']:.1f} | {row['metrics']['reach']} | {shares} | {saves} | {row['trial']} |")
+        lines.append(f"| {label(row)} | {row['content_status']} | {row['age_days']:.1f} | {row['metrics']['reach']} | {shares} | {saves} | {row['trial']} |")
     priority = report.get("priority_for_full_review")
-    lines += ["", "Priority for full review: " + (priority["bot_youtube_id"] if priority else "none"),
-              "MAIN candidate: " + ((report.get("candidate_for_main") or {}).get("bot_youtube_id") or "none"), "",
+    lines += ["", "Priority for full review: " + (label(priority) if priority else "none"),
+              "MAIN candidate: " + (label(report["candidate_for_main"]) if report.get("candidate_for_main") else "none"), "",
               "These are mixed-age lifetime metrics; paid/organic split is unknown. Trial exposure is marked. A shortlist is not content approval or a scheduled MAIN upload.", ""]
     if priority:
         row = next(item for item in report["batch"] if item["instagram_id"] == priority["instagram_id"])

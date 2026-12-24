@@ -247,6 +247,25 @@ def publish(plan, report, log=print):
     return went
 
 
+def keep_for_main(plan, report, went, log=print):
+    """What tools/selective_main_review.py reads each week to pick one Short for the main channel. Never stops a run."""
+    from tools.short_review_archive import save_review_archive
+    try:
+        folder = Path(report['final']).parent
+        look = json.loads((folder / 'review.json').read_text(encoding='utf-8'))
+        spoken = ' '.join(line['say'].strip() for line in plan['lines'])
+        save_review_archive(video_path=report['final'], thumbnail_path=report['cover'], topic=plan['title_youtube'],
+                            youtube_title=plan['title_youtube'], instagram_title=plan['title_instagram'],
+                            script_voice=spoken, tts_input=spoken, script_english='', youtube_id=went['youtube'],
+                            instagram_id=went['instagram'], test_mode=False,
+                            run_flags={'engine': 'answer', 'final_look': {key: look.get(key) for key in ('decision', 'notes')}})
+        log('   review archive saved for the main-channel picker')
+        return True
+    except Exception as error:
+        log(f'   ⚠️ review archive not saved ({type(error).__name__}: {str(error)[:120]}); the Short is published')
+        return False
+
+
 def main(log=print):
     from tools import voice_runtime
     from tools.answer_short import demand, facts
@@ -302,6 +321,8 @@ def main(log=print):
     history['published'].append({**entry, **went, 'seconds': report['seconds'],
                                  **({} if entry.get('kind') == 'story' else {'pictures': [item['key'] for item in report['pictures']]})})
     save_history(history)
+    if entry.get('kind') != 'story':
+        keep_for_main(plan, report, went, log=log)
     if not went['instagram'] and not went['youtube']:
         raise AnswerHold('Instagram did not take the Short; it is on Facebook')
     log('✅ Answer Short published')
