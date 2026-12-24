@@ -137,6 +137,13 @@ def body_lines(block):
     return [x.strip() for x in block.splitlines() if ' | ' in x]
 
 
+def rates_in(prompt):
+    """The rate lines of a whole prompt: only what is between START and END (a rule elsewhere may hold ' | ' too)."""
+    if START not in prompt or END not in prompt.split(START, 1)[1]:
+        return []
+    return body_lines(prompt.split(START, 1)[1].split(END, 1)[0])
+
+
 def main():
     key = os.environ.get('ELEVENLABS_API_KEY', '')
     if not key:
@@ -155,11 +162,12 @@ def main():
     ids = [a.get('agent_id') for a in json.loads(raw).get('agents', []) if isinstance(a, dict)]
 
     fresh_roman, fresh_dev = fresh, dev_lines(fresh)
-    touched = 0
+    touched, failed = 0, []
     for n, agent_id in enumerate(ids, 1):
         status, raw = http('GET', API + 'convai/agents/' + urllib.parse.quote(agent_id, safe=''), headers=head)
         if status != 200:
-            raise SystemExit(f'agent {n} read HTTP {status}')
+            failed.append(f'agent {n} read HTTP {status}')
+            continue
         agent = json.loads(raw)
         prompt_obj = ((agent.get('conversation_config') or {}).get('agent') or {}).get('prompt') or {}
         text = prompt_obj.get('prompt') or ''
@@ -170,7 +178,7 @@ def main():
         block = '\n'.join([START, f'(live website prices as of {ist:%d %b %Y %H:%M} IST)', *fresh, END])
         before, rest = text.split(START, 1)
         old_block, after = rest.split(END, 1)
-        if body_lines(old_block) == fresh and not force:
+        if rates_in(text) == fresh and not force:
             print(f'phone agent {n}: rates unchanged ({len(fresh)} products)')
             touched += 1
             continue
@@ -188,17 +196,22 @@ def main():
                 detail = json.dumps(json.loads(raw).get('detail'))[:600]
             except Exception:
                 detail = raw[:300].decode('utf8', 'replace')
-            raise SystemExit(f'phone agent {n}: update HTTP {status} {detail}')
+            failed.append(f'phone agent {n}: update HTTP {status} {detail}')
+            continue
         status, raw = http('GET', API + 'convai/agents/' + urllib.parse.quote(agent_id, safe=''), headers=head)
         check = json.loads(raw) if status == 200 else {}
         p2 = ((check.get('conversation_config') or {}).get('agent') or {}).get('prompt') or {}
-        if body_lines(p2.get('prompt') or '') != fresh:
-            raise SystemExit(f'phone agent {n}: read back does not show the new rates')
-        for field in ('llm', 'tool_ids'):
-            if field in prompt_obj and p2.get(field) != prompt_obj.get(field):
-                raise SystemExit(f'phone agent {n}: {field} changed after the update')
+        if rates_in(p2.get('prompt') or '') != fresh:
+            failed.append(f'phone agent {n}: read back does not show the new rates')
+            continue
+        moved = [f for f in ('llm', 'tool_ids') if f in prompt_obj and p2.get(f) != prompt_obj.get(f)]
+        if moved:
+            failed.append(f'phone agent {n}: {", ".join(moved)} changed after the update')
+            continue
         print(f'phone agent {n}: rates written and read back')
         touched += 1
+    if failed:
+        raise SystemExit('\n'.join(failed))
     if not touched:
         raise SystemExit('no agent has a RATES block')
 
