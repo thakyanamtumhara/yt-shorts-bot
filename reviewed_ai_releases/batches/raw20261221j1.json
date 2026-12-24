@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261221j1",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-24T06:41:35.774Z",
+  "videos": [
+    {
+      "id": "j1-hoodie-sweat-v8",
+      "version": "1",
+      "sha256": "b63e2dc959ab77630e3c782c8b5cab0fb34933b2c18fcc59351e85725b610e0b",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
