@@ -101,6 +101,14 @@ class Facts(unittest.TestCase):
         self.assertEqual(list(found), ['sweatshirt'])
         self.assertEqual(found['sweatshirt']['videos'], ['https://www.bulkplaintshirt.com/ph/vid/s.mp4'])
 
+    def test_a_clip_of_two_products_is_never_offered(self):
+        """24-Dec-2026 test run: "BIO RNECK - YELLOW LABEL" was on screen under the True Bio Rneck rate card."""
+        text = ('window.PH_PHOTOS={};window.PH_VIDEOS={"true-bio-rneck":[{"src":"/ph/vid/true-bio-rneck-white.mp4",'
+                '"poster":"/ph/vid/w.jpg"},{"src":"/ph/vid/true-bio-vs-bio-rneck-white.mp4","poster":"/ph/vid/v.jpg"}]};')
+        found = facts.gallery(text)['true-bio-rneck']
+        self.assertEqual(found['videos'], ['https://www.bulkplaintshirt.com/ph/vid/true-bio-rneck-white.mp4'])
+        self.assertEqual(found['posters'], ['https://www.bulkplaintshirt.com/ph/vid/w.jpg'])
+
     def test_allowed_amounts_are_rates_differences_and_round_quantities(self):
         sheet = {'rate_a': {'amounts': [205, 245]}, 'rate_b': {'amounts': [150]}, 'carton_discount': {'amounts': [4]},
                  'dtf_rate': {'amounts': [130]}}

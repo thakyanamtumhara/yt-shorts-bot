@@ -73,7 +73,9 @@ def gallery(text=None):
         entry = out.setdefault(folder, {'videos': [], 'posters': [], 'photos': []})
         for item in items:
             if (isinstance(item, dict) and str(item.get('src', '')).endswith('.mp4')
-                    and item['src'].rsplit('/', 1)[-1] not in BLOCKED_CLIPS):
+                    and item['src'].rsplit('/', 1)[-1] not in BLOCKED_CLIPS
+                    # A comparison clip shows two products, so half of it is the wrong one under a rate card.
+                    and '-vs-' not in item['src']):
                 entry['videos'].append(SITE + item['src'])
                 entry['posters'].append(SITE + item['poster'] if item.get('poster') else '')
     return out
