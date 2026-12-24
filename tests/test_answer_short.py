@@ -408,7 +408,7 @@ class SizeLetter(unittest.TestCase):
 class AnotherQuestion(unittest.TestCase):
     """21 and 22-Dec-2026: one stopped question cost two whole days. Now the same run makes another one."""
 
-    def go(self, results, env=None):
+    def go(self, results, env=None, went={'youtube': 'y', 'instagram': 'i', 'facebook': None}):
         from unittest import mock
         from tools import voice_runtime
         from tools.answer_short import run
@@ -424,7 +424,7 @@ class AnotherQuestion(unittest.TestCase):
         fake = mock.MagicMock()
         with mock.patch.dict('os.environ', env or {}, clear=False), mock.patch.dict('sys.modules', {'anthropic': fake}), \
                 mock.patch.object(run, 'make_short', make), mock.patch.object(run, 'load_history', lambda: history), \
-                mock.patch.object(run, 'save_history', lambda data: None), mock.patch.object(run, 'publish', lambda *a, **k: {'youtube': 'y', 'instagram': 'i'}), \
+                mock.patch.object(run, 'save_history', lambda data: None), mock.patch.object(run, 'publish', lambda *a, **k: went), \
                 mock.patch.object(facts, 'build', lambda day: {'notes': [], 'facts': {}, 'visuals': {}}), \
                 mock.patch.object(demand, 'load', lambda: {'updated_on': '2026-12-21', 'queries': []}), \
                 mock.patch.object(demand, 'age_days', lambda *a: 0), \
@@ -440,6 +440,17 @@ class AnotherQuestion(unittest.TestCase):
         self.assertEqual(asked, [[], ['q1'], ['q1', 'q2']])
         self.assertEqual([item['search_phrase'] for item in history['published']], ['ok'])
         self.assertEqual(len(history['refused']), 2)
+
+    def test_a_short_only_facebook_took_is_remembered_and_the_run_still_says_so(self):
+        from tools.answer_short import run
+        went = {'youtube': None, 'instagram': None, 'facebook': '456', 'telegram': True}
+        error, history, _ = self.go([True], went=went)
+        self.assertIsInstance(error, run.AnswerHold)
+        self.assertIn('Instagram', str(error))
+        self.assertEqual(len(history['published']), 1)
+        error, history, _ = self.go([True], went={**went, 'facebook': None})
+        self.assertIsInstance(error, run.AnswerHold)
+        self.assertEqual(history['published'], [])
 
     def test_three_stops_end_the_run_and_a_pinned_question_never_moves_on(self):
         from tools.answer_short import run

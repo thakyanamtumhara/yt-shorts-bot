@@ -153,6 +153,11 @@ def topic_for(plan):
                           'evidence': plan['evidence']})
 
 
+def small_channel_on():
+    """Since 24-Dec-2026 the daily Short has no copy on YouTube @sale91_com. The repo variable SALE91_YOUTUBE=on brings it back."""
+    return os.environ.get('SALE91_YOUTUBE', '').strip().lower() == 'on'
+
+
 def publish_check(plan, log=print):
     """A dry run cannot upload, but it can prove every piece of the upload path is there and the logins work."""
     sys.path.insert(0, str(ROOT))
@@ -170,7 +175,8 @@ def publish_check(plan, log=print):
     tags, hashtags = ds.get_topic_tags(topic), ds.get_topic_hashtags(topic)
     ds.campaign_description_line(topic)
     youtube = ds.get_youtube_service()
-    log(f"   upload path: code present, {len(tags)} topic tags, {len(hashtags)} hashtags, YouTube login "
+    log(f"   upload path: code present, {len(tags)} topic tags, {len(hashtags)} hashtags, "
+        f"YouTube @sale91_com copy {'ON' if small_channel_on() else 'off'}, YouTube login "
         f"{'OK' if youtube else 'NOT working'}, Instagram token {'set' if os.environ.get('INSTAGRAM_ACCESS_TOKEN') else 'MISSING'}")
     return bool(youtube)
 
@@ -194,6 +200,8 @@ def publish(plan, report, log=print):
             log(f'   ⚠️ {label} not refreshed ({type(error).__name__})')
     if plan.get('main_youtube'):
         log(f"   YouTube: already booked on MAIN ({plan['main_youtube']}); no second upload")
+    elif not small_channel_on():
+        log('   YouTube @sale91_com: no copy (SALE91_YOUTUBE is off)')
     elif youtube:
         try:
             video_id, url = ds.upload_to_youtube(youtube, final, plan['title_youtube'], description, plan['tags'], topic=topic)
@@ -289,11 +297,13 @@ def main(log=print):
         return 0
     went = publish(plan, report, log=log)
     log(f'   published: {json.dumps(went)}')
-    if not (went['youtube'] or went['instagram']):
-        raise AnswerHold('the video was made and approved but neither YouTube nor Instagram took it')
+    if not (went['youtube'] or went['instagram'] or went['facebook']):
+        raise AnswerHold('the video was made and approved but no place took it')
     history['published'].append({**entry, **went, 'seconds': report['seconds'],
                                  **({} if entry.get('kind') == 'story' else {'pictures': [item['key'] for item in report['pictures']]})})
     save_history(history)
+    if not went['instagram'] and not went['youtube']:
+        raise AnswerHold('Instagram did not take the Short; it is on Facebook')
     log('✅ Answer Short published')
     return 0
 

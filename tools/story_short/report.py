@@ -82,7 +82,7 @@ def message(shorts, youtube, instagram, stories, today):
     told = sum(item['kind'] == 'story' for item in shorts)
     text = ['🎭 Godam Ke Kisse, last 30 days (middle Short of each kind):']
     names = ('views', 'likes', 'comments')
-    text += [line for line in lines_for(shorts, youtube, 'youtube', 'YouTube @sale91_com', names) if 'Stories (0)' not in line]
+    text += [line for line in lines_for(shorts, youtube, 'youtube', 'YouTube @sale91_com', names) if ' (0): ' not in line]
     text += lines_for(shorts, youtube, 'main_youtube', 'Main YouTube', names)[:1]
     text += lines_for(shorts, instagram, 'instagram', 'Instagram', ('views', 'likes', 'comments', 'shares', 'saved'))
     if told < ENOUGH:
@@ -107,9 +107,10 @@ def main():
     shorts = counted(published, today)
     if not shorts:
         raise RuntimeError('no published Short to count; the history file may be broken')
-    youtube = youtube_numbers([item[key] for item in shorts for key in ('youtube', 'main_youtube') if item.get(key)])
+    on_youtube = [item[key] for item in shorts for key in ('youtube', 'main_youtube') if item.get(key)]
+    youtube = youtube_numbers(on_youtube) if on_youtube else {}
     instagram = instagram_numbers([item['instagram'] for item in shorts if item.get('instagram')])
-    if not youtube or not instagram:
+    if (on_youtube and not youtube) or not instagram:
         raise RuntimeError('YouTube or Instagram gave no numbers')
     send(message(shorts, youtube, instagram, [waiting.read(path) for path in waiting.QUEUE.glob('*.json')], today))
     print(f'sent; {len(shorts)} Shorts counted')

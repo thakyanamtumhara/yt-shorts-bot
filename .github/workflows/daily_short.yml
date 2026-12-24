@@ -220,6 +220,7 @@ jobs:
           REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
           SHORT_ENGINE: ${{ github.event.inputs.engine || 'answer' }}
+          SALE91_YOUTUBE: ${{ vars.SALE91_YOUTUBE || 'off' }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           FB_APP_ID: ${{ secrets.FB_APP_ID }}
           FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
@@ -298,6 +299,8 @@ jobs:
           ANSWER_DRY: ${{ (github.event.inputs.test_mode == 'true' || github.event.inputs.new_test_mode == 'true') && '1' || '' }}
           ANSWER_QUESTION: ${{ github.event.inputs.test_mode == 'true' && github.event.inputs.answer_question || '' }}
           ANSWER_SCREENS: ${{ vars.ANSWER_SCREENS }}
+          # The answer Short's copy on YouTube @sale91_com: off since 24-Dec-2026, repo variable SALE91_YOUTUBE=on brings it back.
+          SALE91_YOUTUBE: ${{ vars.SALE91_YOUTUBE || 'off' }}
         run: |
           if [ "$ENGINE" != "legacy" ] && [ "$TEST_THUMBNAIL" != "true" ] && [ "$HOLD_ONLY" != "true" ] \
              && [ -z "$DAILY_ANNOUNCEMENT" ] && [ -z "$DAILY_CAMPAIGN_FACT" ]; then

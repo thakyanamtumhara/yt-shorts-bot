@@ -191,8 +191,8 @@ class Queue(unittest.TestCase):
             with self.assertRaises(waiting.StoryHold):
                 waiting.bring(self.story, self.path)
 
-    def published(self, **more):
-        """What publish() does with this story when every place answers yes."""
+    def published(self, small='', **more):
+        """What publish() does with this story when every place answers yes. `small` = the SALE91_YOUTUBE switch."""
         self.story.update(more)
         self.write()
         with mock.patch.object(waiting.requests, 'get', self.get):
@@ -202,6 +202,7 @@ class Queue(unittest.TestCase):
         ds.cross_post_to_instagram.return_value = '123'
         ds.publish_fb_reel.return_value = '456'
         with mock.patch.dict(sys.modules, {'daily_short': ds}), mock.patch('tools.daily_topic_selection.consume_uploaded_topic'), \
+                mock.patch.dict('os.environ', {'SALE91_YOUTUBE': small}), \
                 mock.patch('tools.youtube_status.post_daily_ai_comment'):
             went = run.publish(plan, report, log=lambda *_: None)
         return ds, went, entry
@@ -217,8 +218,17 @@ class Queue(unittest.TestCase):
         (self.path / 'answer_history.json').write_text(json.dumps(history))
         self.assertEqual(content_watch.last_short(self.path), self.today)
 
-    def test_without_a_main_video_a_story_still_goes_to_youtube(self):
-        ds, went, entry = self.published()
+    def test_the_small_channel_gets_no_copy_unless_it_is_switched_on(self):
+        for switch in ('', 'off', 'yes'):
+            ds, went, _ = self.published(switch)
+            ds.get_youtube_service.assert_called_once()
+            ds.check_past_engagement.assert_called_once()
+            ds.upload_to_youtube.assert_not_called()
+            self.assertEqual(went, {'youtube': None, 'instagram': '123', 'facebook': '456', 'telegram': True})
+            self.assertIsNone(ds.save_ig_upload_record.call_args.kwargs['bot_youtube_id'])
+
+    def test_switched_on_a_story_without_a_main_video_goes_to_the_small_channel(self):
+        ds, went, entry = self.published('on')
         ds.upload_to_youtube.assert_called_once()
         self.assertEqual(went['youtube'], 'A' * 11)
         self.assertNotIn('main_youtube', entry)
@@ -236,6 +246,18 @@ class Queue(unittest.TestCase):
         self.assertIn('Main YouTube · Stories (1): 4,000 views, 40 likes, 7 comments', text)
         self.assertIn('YouTube @sale91_com · Normal (1): 100 views', text)
         self.assertNotIn('YouTube @sale91_com · Stories', text)
+
+    def test_the_monday_report_goes_out_when_no_short_is_on_the_small_channel(self):
+        history = {'published': [{'date': '2027-01-08', 'youtube': None, 'instagram': 'A'}]}
+        (self.path / 'answer_history.json').write_text(json.dumps(history))
+        sent = []
+        with mock.patch.object(report, 'ROOT', self.path), mock.patch.object(report, 'counted', lambda published, today: [{**published[0], 'kind': 'answer'}]), \
+                mock.patch.object(report, 'youtube_numbers', side_effect=AssertionError('no YouTube read is needed')), \
+                mock.patch.object(report, 'instagram_numbers', lambda ids: {'A': {'views': 1700}}), \
+                mock.patch.object(report.waiting, 'QUEUE', self.path / 'none'), mock.patch.object(report, 'send', sent.append):
+            self.assertEqual(report.main(), 0)
+        self.assertNotIn('@sale91_com', sent[0])
+        self.assertIn('Instagram · Normal (1): 1,700 views', sent[0])
 
     def test_a_story_that_missed_its_day_goes_out_soon_after(self):
         day = self.today

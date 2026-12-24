@@ -583,6 +583,9 @@ def main():
     # billing or key problem must not stop it or sit on the WWbun bar. SHORT_ENGINE=legacy brings the check back.
     if os.environ.get("SHORT_ENGINE", "answer").strip() != "legacy":
         blocking = [r for r in blocking if r.key != "google"]
+        # Since 24-Dec-2026 the daily Short is not uploaded to YouTube, so that login must not stop it either.
+        if os.environ.get("SALE91_YOUTUBE", "").strip().lower() != "on":
+            blocking = [r for r in blocking if r.key != "youtube"]
     if not dry:
         try:
             from tools.urgent_actions import update as update_urgent_actions

@@ -140,3 +140,19 @@ class UnansweredCheckTest(unittest.TestCase):
         self.assertEqual(result.severity, health_watch.WARN)
         self.assertIn('not a plan, key or billing problem', result.detail)
         self.assertIn('TimeoutError', result.detail)
+
+    def gate(self, **env):
+        """The 14:30 preflight with only the YouTube login broken: 1 = the day's Short is stopped."""
+        broken = health_watch.Result('youtube', 'YouTube OAuth', health_watch.CRITICAL, False, 'refresh REJECTED')
+        with patch.object(health_watch, 'CHECKS', (lambda: broken,)), patch.object(health_watch.sys, 'argv', ['x', '--gate', '--dry-run']), \
+             patch.object(health_watch, 'send_telegram', return_value=True), \
+             patch.dict(health_watch.os.environ, {'SHORT_ENGINE': '', 'SALE91_YOUTUBE': '', **env}):
+            health_watch.os.environ.pop('GITHUB_OUTPUT', None)
+            health_watch.os.environ.pop('GITHUB_STEP_SUMMARY', None)
+            return health_watch.main()
+
+    def test_a_broken_youtube_login_stops_the_short_only_when_it_goes_there(self):
+        self.assertEqual(self.gate(SHORT_ENGINE='answer', SALE91_YOUTUBE='off'), 0)
+        self.assertEqual(self.gate(SHORT_ENGINE='answer'), 0)
+        self.assertEqual(self.gate(SHORT_ENGINE='answer', SALE91_YOUTUBE='on'), 1)
+        self.assertEqual(self.gate(SHORT_ENGINE='legacy'), 1)
