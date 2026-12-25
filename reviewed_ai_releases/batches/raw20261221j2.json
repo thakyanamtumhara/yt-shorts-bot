@@ -1,0 +1,14 @@
+{
+  "batch_id": "raw20261221j2",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-25T08:25:21.844Z",
+  "videos": [
+    {
+      "id": "j2-rneck180-v2",
+      "version": "1",
+      "sha256": "ab20931cce92b0a2b61880aa37281fae5ee633421026fa3d1b54d095695d1321",
+      "public_release_approved": true,
+      "media_kind": "original_recording"
+    }
+  ]
+}
