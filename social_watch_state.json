@@ -443,6 +443,10 @@
   "rwXoapqG5XQ": {
    "title": "320 GSM Hoodie Stock Nov-Dec Mein Kyun Khatam Hota Hai? | sale91.com",
    "published": "2026-12-24T11:45:33+00:00"
+  },
+  "VyJn7Ozfy2M": {
+   "title": "180 GSM vs 240 GSM T-Shirt: Kaunsa Loge? 😂 | Godam Ke Kisse",
+   "published": "2026-12-25T11:45:13+00:00"
   }
  },
  "instagram": {
@@ -1361,6 +1365,10 @@
   "18014955836778624": {
    "permalink": "https://www.instagram.com/reel/DhU2K5pI5PM/",
    "ts": "2026-12-24T09:09:44+0000"
+  },
+  "18159632146548774": {
+   "permalink": "https://www.instagram.com/reel/DhXabTuMhsi/",
+   "ts": "2026-12-25T09:04:32+0000"
   }
  },
  "facebook": {
@@ -1702,11 +1710,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-09-03T23:01:15+05:30",
-   "alerts": 1,
-   "new": 2
-  },
   {
    "at": "2026-09-04T14:49:17+05:30",
    "alerts": 1,
@@ -2701,8 +2704,13 @@
    "at": "2026-12-25T01:16:17+05:30",
    "alerts": 0,
    "new": 0
+  },
+  {
+   "at": "2026-12-25T17:26:08+05:30",
+   "alerts": 0,
+   "new": 2
   }
  ],
  "last_green_date": "2026-12-25",
- "last_run_ist": "2026-12-25T01:16:17+05:30"
+ "last_run_ist": "2026-12-25T17:26:08+05:30"
 }
