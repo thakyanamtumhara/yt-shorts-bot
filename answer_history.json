@@ -726,6 +726,21 @@
     "oversize-240gsm/oversize-240gsm-royalblue-navy.mp4",
     "oversize-210gsm/1.webp"
    ]
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "story",
+   "story": "godam-1-180-vs-240",
+   "search_phrase": "180 gsm vs 240 gsm t shirt",
+   "intent_key": "story-gsm-weight-not-quality",
+   "title": "180 GSM vs 240 GSM T-Shirt: Kaunsa Loge? 😂 | Godam Ke Kisse",
+   "fact_ids": [],
+   "main_youtube": "VyJn7Ozfy2M",
+   "youtube": null,
+   "instagram": "18159632146548774",
+   "facebook": "1182466921057554",
+   "telegram": true,
+   "seconds": 29.3
   }
  ],
  "refused": [

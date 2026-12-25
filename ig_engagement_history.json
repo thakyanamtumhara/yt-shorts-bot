@@ -3462,5 +3462,22 @@
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"
+  },
+  {
+    "media_id": "18159632146548774",
+    "title": "180 GSM vs 240 GSM: Kaun jeeta? 😂",
+    "topic": "180 GSM vs 240 GSM T-Shirt: Kaunsa Loge? 😂 | Godam Ke Kisse",
+    "published_at": "2026-12-25T14:34:58.812572+05:30",
+    "checked": false,
+    "cover_text": "180 vs 240 Kaun jeeta?",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18359613013266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
   }
 ]
