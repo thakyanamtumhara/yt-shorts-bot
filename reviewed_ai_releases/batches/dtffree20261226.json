@@ -1,0 +1,21 @@
+{
+  "batch_id": "dtffree20261226",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2026-12-26T05:17:37.074Z",
+  "videos": [
+    {
+      "id": "dtf-aap-kaunse-ho",
+      "version": "1",
+      "sha256": "5d3e4733a90029052ef57e44d1080b92b76557cd767646192e1d371efabeed53",
+      "public_release_approved": true,
+      "media_kind": "cloned_voice_screen_recording"
+    },
+    {
+      "id": "dtf-design-nahi-hai",
+      "version": "1",
+      "sha256": "4bef87d3907196b106a37a6a1b3b5d13f47a0a1739b9bbd87cafb57449038d14",
+      "public_release_approved": true,
+      "media_kind": "cloned_voice_screen_recording"
+    }
+  ]
+}

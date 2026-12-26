@@ -5919,6 +5919,34 @@
    "video_id": "BMPDFKJj_YI",
    "url": "https://youtu.be/BMPDFKJj_YI",
    "note": "MAIN owner API: private + exact publishAt read back at booking (Ketu ticked the exact file on the review page). Confirm public after due time."
+  },
+  {
+   "id": "dtffree20261226-dtf-aap-kaunse-ho-instagram",
+   "label": "DTF free designs: Aap kaunse ho? — Instagram",
+   "platform": "instagram",
+   "rail": "reviewed-reels",
+   "due_ist": "2026-12-28 17:30",
+   "verify": "api",
+   "video_sha256": "5d3e4733a90029052ef57e44d1080b92b76557cd767646192e1d371efabeed53",
+   "approved_version": "dtf-aap-kaunse-ho",
+   "native_ai": true,
+   "match": "Aap kaunse ho? 😂",
+   "queue_file": "reviewed_ai_reels/dtffree20261226-dtf-aap-kaunse-ho.json",
+   "note": "Exact-selection rail (tick on the review page), is_ai_generated=true (cloned voice)."
+  },
+  {
+   "id": "dtffree20261226-dtf-design-nahi-hai-instagram",
+   "label": "DTF free designs: Design nahi hai? — Instagram",
+   "platform": "instagram",
+   "rail": "reviewed-reels",
+   "due_ist": "2027-01-13 17:30",
+   "verify": "api",
+   "video_sha256": "4bef87d3907196b106a37a6a1b3b5d13f47a0a1739b9bbd87cafb57449038d14",
+   "approved_version": "dtf-design-nahi-hai",
+   "native_ai": true,
+   "match": "DTF print chahiye, par design nahi hai?",
+   "queue_file": "reviewed_ai_reels/dtffree20261226-dtf-design-nahi-hai.json",
+   "note": "Exact-selection rail (tick on the review page), is_ai_generated=true (cloned voice)."
   }
  ]
 }
