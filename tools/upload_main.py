@@ -477,6 +477,7 @@ def initial_body(metadata):
             "title": metadata["title"], "description": metadata["description"],
             "tags": metadata["tags"], "categoryId": metadata["category_id"],
             "defaultLanguage": metadata["language"],
+            "defaultAudioLanguage": metadata.get("audio_language", "hi"),
         },
         "status": {
             "privacyStatus": "private", "selfDeclaredMadeForKids": False,
