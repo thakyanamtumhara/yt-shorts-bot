@@ -741,6 +741,41 @@
    "facebook": "1182466921057554",
    "telegram": true,
    "seconds": 29.3
+  },
+  {
+   "date": "2026-12-26",
+   "search_phrase": "t shirt dropshipping suppliers india",
+   "intent_key": "tshirt_dropshipping_ship_to_customer_under_reseller_name_prepaid",
+   "title": "T Shirt Dropshipping Suppliers India: Aapke Naam Se Ship, Prepaid, 1 Piece Se Order",
+   "fact_ids": [
+    "dropship_prepaid",
+    "order_from_one_piece",
+    "rate_true_bio_rneck",
+    "courier_all_india",
+    "plain_garments_only"
+   ],
+   "also_matches": [
+    "t shirt business from home",
+    "t shirt ka business",
+    "wholesale t shirt kaha se kharide"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": null,
+   "instagram": "18186644776439906",
+   "facebook": "2272317403699736",
+   "telegram": true,
+   "seconds": 34.86,
+   "pictures": [
+    "true-bio-rneck/true-bio-rneck-mustardyellow.mp4",
+    "true-bio-rneck/true-bio-rneck-white.mp4",
+    "true-bio-rneck/2.webp",
+    "screen/order_from_one_piece",
+    "true-bio-rneck/true-bio-rneck-mustardyellow.mp4",
+    "true-bio-rneck/true-bio-rneck-white.mp4",
+    "true-bio-rneck/3.webp"
+   ]
   }
  ],
  "refused": [
