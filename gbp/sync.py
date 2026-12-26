@@ -41,9 +41,9 @@ BUSINESS_TITLE = 'Own Knitted Blank Wears'
 # Varsity is closed since 23-Sep-2026 (never show it anywhere); a gallery with "sale" in its name (cotton-polo-sale,
 # sale-pant) is a closing-out lot.
 SKIP_SLUGS = {'varsity-jacket'}
-# AI-made pictures never go to the Business Profile (real photos of the shop's goods only). Real photos of the same
-# product take the next free numbers, never these.
-AI_PICTURES = {'/ph/baggy-pant/%d.webp' % n for n in range(1, 7)}
+# Never on the Business Profile: AI-made pictures (1-6) and the frames of the old sample, whose note line goes out of
+# date when the lot lands (7-9). Real photos of the lot take 10 and up.
+AI_PICTURES = {'/ph/baggy-pant/%d.webp' % n for n in range(1, 10)}
 # Google's stated limits for a Business Profile: photos JPG / PNG 10 KB - 5 MB, at least 250 px (we ask 600, the
 # website's own smallest gallery size, so a thumbnail never goes up); videos up to 30 s, 75 MB, 720p or more.
 PHOTO_MIN, PHOTO_MAX, PHOTO_MIN_SIDE = 10 * 1024, 5 * 1024 * 1024, 600
@@ -338,7 +338,7 @@ def run(mode):
             continue
         if key.split('?')[0] in AI_PICTURES:
             if mode == 'run':
-                seen[key] = {'s': 'skipped: made with AI', 'at': day}
+                seen[key] = {'s': 'skipped: made with AI or old sample', 'at': day}
             continue
         if any(x['k'] == key for x in fresh):
             continue
