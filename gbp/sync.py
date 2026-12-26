@@ -41,9 +41,9 @@ BUSINESS_TITLE = 'Own Knitted Blank Wears'
 # Varsity is closed since 23-Sep-2026 (never show it anywhere); a gallery with "sale" in its name (cotton-polo-sale,
 # sale-pant) is a closing-out lot.
 SKIP_SLUGS = {'varsity-jacket'}
-# Never on the Business Profile: 1-6 and 11-16 are made with AI, 7-9 and 17-19 are frames of the old, shorter sample, 20 is a
-# phone photo with the room blurred. Real photos of the lot take 21 and up.
-AI_PICTURES = {'/ph/baggy-pant/%d.webp' % n for n in range(1, 21)}
+# Never on the Business Profile: 1-6 and 11-16 are made with AI, 7-9, 17-19 and 21 are frames of the old, shorter sample, 20 is a
+# phone photo from outside our godown. Real photos of the lot take 22 and up.
+AI_PICTURES = {'/ph/baggy-pant/%d.webp' % n for n in range(1, 22)}
 # Google's stated limits for a Business Profile: photos JPG / PNG 10 KB - 5 MB, at least 250 px (we ask 600, the
 # website's own smallest gallery size, so a thumbnail never goes up); videos up to 30 s, 75 MB, 720p or more.
 PHOTO_MIN, PHOTO_MAX, PHOTO_MIN_SIDE = 10 * 1024, 5 * 1024 * 1024, 600
