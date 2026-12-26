@@ -146,6 +146,27 @@ class Facts(unittest.TestCase):
             with self.assertRaises(ValueError):
                 facts.dtf_fact('2026-11-25', json.dumps(bad))
 
+    def test_free_designs_are_said_only_while_the_site_shows_them(self):
+        from unittest import mock
+        meta = {'pricePerMetrePaise': 13000, 'gstBp': 1800, 'acceptingOrders': True}
+        read = facts.dtf_fact
+        table = [None] * 6 + [{'gst': 5}]
+        for designs, said in (({'library': True}, True), ({'library': False}, False), ({}, False), (None, False)):
+            with mock.patch.object(facts, 'fetch_catalogue', return_value=''), \
+                    mock.patch.object(facts, 'parse_catalogue', return_value=table), \
+                    mock.patch.object(facts, 'product_rates', return_value=[]), \
+                    mock.patch.object(facts, 'rate_facts', return_value={}), \
+                    mock.patch.object(facts, 'gallery', return_value={}), \
+                    mock.patch.object(facts, 'dtf_fact', side_effect=lambda today: read(today, json.dumps({**meta, 'designs': designs}))):
+                self.assertEqual('dtf_free_designs' in facts.build('2026-12-26')['facts'], said, designs)
+            with mock.patch.object(facts, 'fetch_catalogue', return_value=''), \
+                    mock.patch.object(facts, 'parse_catalogue', return_value=table), \
+                    mock.patch.object(facts, 'product_rates', return_value=[]), \
+                    mock.patch.object(facts, 'rate_facts', return_value={}), \
+                    mock.patch.object(facts, 'gallery', return_value={}), \
+                    mock.patch.object(facts, 'dtf_fact', side_effect=ValueError('no dtf')):
+                self.assertNotIn('dtf_free_designs', facts.build('2026-12-26')['facts'])
+
 
 class Pictures(unittest.TestCase):
     def sheet(self):

@@ -105,7 +105,7 @@ def dtf_fact(today, text=None):
         'claim': (f"dtf.bulkplaintshirt.com live price checked on {today}: DTF print ₹{rate} per metre of a 22.8 inch wide "
                   f"sheet, plus {gst / 100:g}% GST and delivery."),
         'source_url': 'https://dtf.bulkplaintshirt.com/', 'source_title': 'DTF print site live price',
-        'checked_on': today, 'amounts': [rate],
+        'checked_on': today, 'amounts': [rate], 'free_designs': (meta.get('designs') or {}).get('library') is True,
         'limits': ('Website price on the checked date only. Quote it exactly, per metre, before GST. Never round it, '
                    'never call it cheapest, never state a price per T-shirt or per design.')}}
 
@@ -144,6 +144,9 @@ def build(today=None):
         raise ValueError('answer_facts.json is not reviewed')
     for key, fact in own['facts'].items():
         if key == 'dtf_how_it_works' and 'dtf_rate' not in facts:
+            continue
+        # said only while the DTF site shows its free designs (the owner's switch), read in this very run
+        if key == 'dtf_free_designs' and not (facts.get('dtf_rate') or {}).get('free_designs'):
             continue
         facts[key] = fact
     try:
