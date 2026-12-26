@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-25",
+ "last_upload": "2026-12-26",
  "old_note": "2026-12-21",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -26,6 +26,42 @@
    "id": "CIABIhBlRI--zTLBbT4leQtgqhhv",
    "s": "uploaded",
    "src": "old"
+  },
+  "/ph/baggy-pant/1.webp": {
+   "at": "2026-12-26",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/2.webp": {
+   "at": "2026-12-26",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/3.webp": {
+   "at": "2026-12-26",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/4.webp": {
+   "at": "2026-12-26",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/5.webp": {
+   "at": "2026-12-26",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/6.webp": {
+   "at": "2026-12-26",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/7.webp": {
+   "at": "2026-12-26",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/8.webp": {
+   "at": "2026-12-26",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/9.webp": {
+   "at": "2026-12-26",
+   "s": "skipped: made with AI or old sample"
   },
   "/ph/bio-rneck/1.webp": {
    "at": "2026-11-22",
@@ -136,8 +172,10 @@
    "src": "old"
   },
   "/ph/bio-rneck/5.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-26",
+   "id": "CIABIhDTNPzaZDdSeD6PXEUhSpBI",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/bio-rneck/6.webp": {
    "at": "2026-11-19",
@@ -244,8 +282,10 @@
    "s": "baseline"
   },
   "/ph/cotton-polo/5.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-26",
+   "id": "CIABIhDb2prvcLIq3GI7buHl1E6s",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/cotton-polo/6.webp": {
    "at": "2026-11-19",
@@ -904,8 +944,10 @@
    "src": "old"
   },
   "/ph/premium-polo/4.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-26",
+   "id": "CIABIhAAx-XDxQuAg6mlGx-0uKqu",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/premium-polo/5.webp": {
    "at": "2026-11-19",
