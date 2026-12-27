@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-26",
+ "last_upload": "2026-12-27",
  "old_note": "2026-12-21",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -31,8 +31,48 @@
    "at": "2026-12-26",
    "s": "skipped: made with AI or old sample"
   },
+  "/ph/baggy-pant/11.webp": {
+   "at": "2026-12-27",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/12.webp?v=2": {
+   "at": "2026-12-27",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/13.webp": {
+   "at": "2026-12-27",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/14.webp": {
+   "at": "2026-12-27",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/15.webp": {
+   "at": "2026-12-27",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/16.webp": {
+   "at": "2026-12-27",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/17.webp": {
+   "at": "2026-12-27",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/19.webp": {
+   "at": "2026-12-27",
+   "s": "skipped: made with AI or old sample"
+  },
   "/ph/baggy-pant/2.webp": {
    "at": "2026-12-26",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/20.webp?v=2": {
+   "at": "2026-12-27",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/baggy-pant/21.webp": {
+   "at": "2026-12-27",
    "s": "skipped: made with AI or old sample"
   },
   "/ph/baggy-pant/3.webp": {
@@ -396,8 +436,10 @@
    "src": "old"
   },
   "/ph/hoodie-320gsm/4.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-27",
+   "id": "CIABIhDLOpcwKHhjkl9PBiW7Fiqi",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-320gsm/5.webp": {
    "at": "2026-11-25",
@@ -604,8 +646,10 @@
    "src": "old"
   },
   "/ph/non-bio-rneck/4.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-27",
+   "id": "CIABIhD4l2r3gpGEA0rSQrRIKf7b",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/non-bio-rneck/5.webp": {
    "at": "2026-11-19",
@@ -1034,8 +1078,10 @@
    "src": "old"
   },
   "/ph/sublimation/4.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-27",
+   "id": "CIABIhBV_Awvbdx2Cq2G_zwPHnTY",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/sublimation/5.webp": {
    "at": "2026-11-19",
