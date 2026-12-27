@@ -478,6 +478,7 @@ class AnotherQuestion(unittest.TestCase):
         with mock.patch.dict('os.environ', env or {}, clear=False), mock.patch.dict('sys.modules', {'anthropic': fake}), \
                 mock.patch.object(run, 'make_short', make), mock.patch.object(run, 'load_history', lambda: history), \
                 mock.patch.object(run, 'save_history', lambda data: None), mock.patch.object(run, 'publish', lambda *a, **k: went), \
+                mock.patch.object(run, 'story_for', lambda *a, **k: None), \
                 mock.patch.object(facts, 'build', lambda day: {'notes': [], 'facts': {}, 'visuals': {}}), \
                 mock.patch.object(demand, 'load', lambda: {'updated_on': '2026-12-21', 'queries': []}), \
                 mock.patch.object(demand, 'age_days', lambda *a: 0), \

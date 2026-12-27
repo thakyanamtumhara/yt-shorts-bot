@@ -247,6 +247,32 @@ class Queue(unittest.TestCase):
         self.assertIn('YouTube @sale91_com · Normal (1): 100 views', text)
         self.assertNotIn('YouTube @sale91_com · Stories', text)
 
+    def test_another_series_in_the_queue_is_never_counted_as_a_story(self):
+        self.story.update(series='free-designs', main_youtube='B' * 11)
+        self.write()
+        with mock.patch.object(waiting.requests, 'get', self.get):
+            entry = waiting.bring(self.due(), self.path, self.today)[2]
+        self.assertEqual((entry['kind'], entry['series'], entry['main_youtube']), ('story', 'free-designs', 'B' * 11))
+        day = date(2027, 1, 4)
+        shorts = report.counted([{**entry, 'youtube': None, 'instagram': 'F'},
+                                 {'date': '2026-12-25', 'kind': 'story', 'main_youtube': 'm', 'instagram': 'S'}], day)
+        text = report.message(shorts, {'m': {'views': 40}, 'B' * 11: {'views': 9000}}, {'F': {'views': 700}, 'S': {'views': 5}},
+                              [{**self.story, 'day': '2027-01-09'}], day)
+        self.assertIn('Main YouTube · Stories (1): 40 views', text)
+        self.assertIn('Main YouTube · Free designs (1): 9,000 views', text)
+        self.assertIn('Instagram · Free designs (1): 700 views', text)
+        self.assertIn('Only 1 stories counted', text)
+        self.assertIn('No story is waiting', text)
+        self.assertNotIn('Main YouTube · Normal', text)
+
+    def test_a_wrong_series_or_no_fact_list_stops_the_file(self):
+        for change in ({'series': 'Free Designs'}, {'series': ''}, {'fact_ids': None}):
+            story = {**self.story, **change}
+            if story['fact_ids'] is None:
+                del story['fact_ids']
+            (self.path / 'one.json').write_text(json.dumps(story))
+            self.assertIsNone(self.due(), change)
+
     def test_the_monday_report_goes_out_when_no_short_is_on_the_small_channel(self):
         history = {'published': [{'date': '2027-01-08', 'youtube': None, 'instagram': 'A'}]}
         (self.path / 'answer_history.json').write_text(json.dumps(history))

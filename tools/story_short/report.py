@@ -32,7 +32,7 @@ def counted(published, today):
         except (KeyError, ValueError):
             continue
         if YOUNGEST <= age <= OLDEST:
-            out.append({**item, 'kind': 'story' if item.get('kind') == 'story' else 'answer'})
+            out.append({**item, 'kind': 'answer' if item.get('kind') != 'story' else item.get('series') or 'story'})
     return out
 
 
@@ -70,7 +70,8 @@ def middle(rows, name):
 
 def lines_for(shorts, numbers, key, place, names):
     text = []
-    for kind, label in (('story', 'Stories'), ('answer', 'Normal')):
+    others = sorted({item['kind'] for item in shorts} - {'story', 'answer'})
+    for kind, label in [('story', 'Stories'), ('answer', 'Normal')] + [(name, name.replace('-', ' ').capitalize()) for name in others]:
         rows = [numbers[item[key]] for item in shorts if item['kind'] == kind and item.get(key) in numbers]
         said = ', '.join(f'{middle(rows, name):,} {name}' for name in names if middle(rows, name) is not None)
         text.append(f'{place} · {label} ({len(rows)}): {said or "none yet"}')
@@ -78,12 +79,13 @@ def lines_for(shorts, numbers, key, place, names):
 
 
 def message(shorts, youtube, instagram, stories, today):
-    ahead = sorted((story['day'], story['title_instagram']) for story in stories if story['day'] >= today.isoformat())
+    ahead = sorted((story['day'], story['title_instagram']) for story in stories
+                   if story['day'] >= today.isoformat() and not story.get('series'))
     told = sum(item['kind'] == 'story' for item in shorts)
     text = ['🎭 Godam Ke Kisse, last 30 days (middle Short of each kind):']
     names = ('views', 'likes', 'comments')
     text += [line for line in lines_for(shorts, youtube, 'youtube', 'YouTube @sale91_com', names) if ' (0): ' not in line]
-    text += lines_for(shorts, youtube, 'main_youtube', 'Main YouTube', names)[:1]
+    text += [line for line in lines_for(shorts, youtube, 'main_youtube', 'Main YouTube', names) if '· Normal (' not in line]
     text += lines_for(shorts, instagram, 'instagram', 'Instagram', ('views', 'likes', 'comments', 'shares', 'saved'))
     if told < ENOUGH:
         text.append(f'Only {told} stories counted so far; {ENOUGH} are needed to judge.')
