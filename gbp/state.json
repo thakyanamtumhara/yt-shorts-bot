@@ -1,7 +1,7 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-27",
- "old_note": "2026-12-21",
+ "last_upload": "2026-12-28",
+ "old_note": "2026-12-28",
  "seen": {
   "/ph/acidwash-os/1.webp": {
    "at": "2026-11-22",
@@ -514,8 +514,10 @@
    "src": "old"
   },
   "/ph/hoodie-430gsm/5.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-28",
+   "id": "CIABIhDiiI_tfNrI23FHuVqhLuFe",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-430gsm/6.webp": {
    "at": "2026-11-26",
@@ -1178,8 +1180,10 @@
    "src": "old"
   },
   "/ph/sweatshirt/9.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-28",
+   "id": "CIABIhB9E3254ihF1gCPEudrEoqY",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/true-bio-rneck/1.webp": {
    "at": "2026-11-19",
@@ -1491,8 +1495,10 @@
    "src": "old"
   },
   "/ph/zip-hoodie/5.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-28",
+   "id": "CIABIhBNTV6rlfsC4oC9ytNi1U0p",
+   "s": "uploaded",
+   "src": "old"
   }
  },
  "version": 1
