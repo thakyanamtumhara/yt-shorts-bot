@@ -3486,7 +3486,7 @@
     "title": "180 GSM vs 240 GSM: Kaun jeeta? 😂",
     "topic": "180 GSM vs 240 GSM T-Shirt: Kaunsa Loge? 😂 | Godam Ke Kisse",
     "published_at": "2026-12-25T14:34:58.812572+05:30",
-    "checked": false,
+    "checked": true,
     "cover_text": "180 vs 240 Kaun jeeta?",
     "cover_color": null,
     "cover_path": "answer-short-real-frame",
@@ -3496,7 +3496,16 @@
       "container_id": "18359613013266060",
       "verification": "create_accepted_native_label_unverified"
     },
-    "ig_api": "v24.0"
+    "ig_api": "v24.0",
+    "checked_at": "2026-12-28T14:33:22.066704+05:30",
+    "hours_since_publish": 72.0,
+    "views": 2202,
+    "reach": 1632,
+    "likes": 23,
+    "comments": 2,
+    "shares": 1,
+    "saves": 3,
+    "avg_watch_time_ms": 14247
   },
   {
     "media_id": "18186644776439906",
@@ -3511,6 +3520,23 @@
     "ai_disclosure": {
       "requested": true,
       "container_id": "18359814937266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
+  },
+  {
+    "media_id": "18136482682704338",
+    "title": "Sample ka interview 😂",
+    "topic": "Plain T-Shirt Sample: Pehle 1 Piece, Phir 100? 😂 | Godam Ke Kisse",
+    "published_at": "2026-12-28T14:34:54.255883+05:30",
+    "checked": false,
+    "cover_text": "Sample ka Interview!",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18360092635266060",
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"

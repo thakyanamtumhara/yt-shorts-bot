@@ -2,13 +2,6 @@
  "format": "daily-short-status-v1",
  "runs": [
   {
-   "date": "2026-11-23",
-   "published": false,
-   "reason": "no new topic passed the checks",
-   "detail": "TopicHold (read from the run log on 25-Nov-2026)",
-   "run": "45143216862"
-  },
-  {
    "date": "2026-11-24",
    "published": false,
    "reason": "no new topic passed the checks",
@@ -210,6 +203,13 @@
    "reason": "",
    "detail": "",
    "run": "51925207413"
+  },
+  {
+   "date": "2026-12-28",
+   "published": true,
+   "reason": "",
+   "detail": "",
+   "run": "52261721101"
   }
  ]
 }
