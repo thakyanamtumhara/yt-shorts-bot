@@ -5949,20 +5949,6 @@
    "note": "Exact-selection rail (tick on the review page), is_ai_generated=true (cloned voice)."
   },
   {
-   "id": "raw20261221-b1-baggy-v1-youtube",
-   "label": "Raw 7-Dec b1: Baggy pant pre-book shuru — YouTube MAIN",
-   "platform": "youtube",
-   "rail": "api-scheduled",
-   "due_ist": "2026-12-31 17:15",
-   "verify": "manual",
-   "video_sha256": "5076156b9cf66d2fbd06b175a758846a59e450da3c8361a0f2be0bbb6fa000f7",
-   "approved_version": "b1-baggy-v1",
-   "native_ai": false,
-   "video_id": "HdYxxnYzXzo",
-   "url": "https://youtube.com/shorts/HdYxxnYzXzo",
-   "note": "MAIN owner API: private + exact publishAt read back at booking (Ketu ticked the exact file on the review page). Confirm public after due time."
-  },
-  {
    "id": "raw20261221-b1-baggy-v1-instagram",
    "label": "Raw 7-Dec b1: Baggy pant pre-book shuru — Instagram",
    "platform": "instagram",
@@ -5992,40 +5978,6 @@
    "booking_status": "accepted",
    "note": "Vizard accepted (code 2000); not proof of publication. Confirm after due time.",
    "match": "Baggy pant ab website pe pre-book mein hai"
-  },
-  {
-   "id": "raw20261221-b1-baggy-v1-linkedin",
-   "label": "Raw 7-Dec b1: Baggy pant pre-book shuru — Linkedin",
-   "platform": "linkedin",
-   "rail": "vizard",
-   "due_ist": "2027-01-02 08:15",
-   "verify": "manual",
-   "video_sha256": "5076156b9cf66d2fbd06b175a758846a59e450da3c8361a0f2be0bbb6fa000f7",
-   "approved_version": "b1-baggy-v1",
-   "native_ai": false,
-   "project_id": 36747701,
-   "final_video_id": 88936993,
-   "vizard_social_account_id": "dml6YXJkLTYtMTY5NjIyLTE3NzMw",
-   "booking_status": "accepted",
-   "note": "Vizard accepted (code 2000); not proof of publication. Confirm after due time.",
-   "url": "https://www.linkedin.com/in/ankitgupta780/recent-activity/all/"
-  },
-  {
-   "id": "raw20261221-b1-baggy-v1-x",
-   "label": "Raw 7-Dec b1: Baggy pant pre-book shuru — X",
-   "platform": "x",
-   "rail": "vizard",
-   "due_ist": "2026-12-31 19:30",
-   "verify": "manual",
-   "video_sha256": "5076156b9cf66d2fbd06b175a758846a59e450da3c8361a0f2be0bbb6fa000f7",
-   "approved_version": "b1-baggy-v1",
-   "native_ai": false,
-   "project_id": 36747701,
-   "final_video_id": 88936993,
-   "vizard_social_account_id": "dml6YXJkLTUtMTY5NzY5",
-   "booking_status": "accepted",
-   "note": "Vizard accepted (code 2000); not proof of publication. Confirm after due time.",
-   "url": "https://x.com/sale91_com"
   }
  ]
 }
