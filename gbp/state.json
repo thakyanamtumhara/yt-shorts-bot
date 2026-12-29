@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-28",
+ "last_upload": "2026-12-29",
  "old_note": "2026-12-28",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -218,8 +218,10 @@
    "src": "old"
   },
   "/ph/bio-rneck/6.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-29",
+   "id": "CIABIhDP4G8ASAHdB0kJKnb85Jj9",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/bio-rneck/7.webp": {
    "at": "2026-12-02",
@@ -866,8 +868,10 @@
    "src": "old"
   },
   "/ph/oversize-240gsm/7.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-29",
+   "id": "CIABIhCziec0jmGqrmIRzxQNSjsj",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-240gsm/8.webp": {
    "at": "2026-12-06",
@@ -910,8 +914,10 @@
    "src": "old"
   },
   "/ph/oversize-260gsm/6b.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-29",
+   "id": "CIABIhDZPKYrTvBV67ZVBaySBIqA",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-260gsm/7b.webp": {
    "at": "2026-11-19",
