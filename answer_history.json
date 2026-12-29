@@ -791,6 +791,41 @@
    "facebook": "2184661429105651",
    "telegram": true,
    "seconds": 32.0
+  },
+  {
+   "date": "2026-12-29",
+   "search_phrase": "hoodie wholesale market in kolkata",
+   "intent_key": "hoodie_wholesale_kolkata_buyer_delhi_stock_courier_delivery",
+   "title": "Hoodie Wholesale Market in Kolkata: Delhi Stock, Black 320 GSM ₹307 Website Rate",
+   "fact_ids": [
+    "rate_hoodie_320gsm_1",
+    "made_tiruppur_stock_delhi",
+    "courier_all_india",
+    "order_from_one_piece"
+   ],
+   "also_matches": [
+    "hoodie wholesale market",
+    "plain hoodie wholesale",
+    "hoodie wholesale price",
+    "hoodie wholesale"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": null,
+   "instagram": "17923883082500712",
+   "facebook": "1325408546460153",
+   "telegram": true,
+   "seconds": 37.42,
+   "pictures": [
+    "hoodie-320gsm/hoodie-320gsm-white.mp4",
+    "hoodie-320gsm/hoodie-320gsm-navy.mp4",
+    "hoodie-320gsm/hoodie-320gsm-black-v2.mp4",
+    "screen/order_from_one_piece",
+    "hoodie-320gsm/hoodie-320gsm-black-v2.mp4",
+    "hoodie-320gsm/1.webp",
+    "hoodie-320gsm/hoodie-320gsm-white.mp4"
+   ]
   }
  ],
  "refused": [
