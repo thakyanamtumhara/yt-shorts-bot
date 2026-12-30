@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-29",
+ "last_upload": "2026-12-30",
  "old_note": "2026-12-28",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -306,8 +306,10 @@
    "src": "old"
   },
   "/ph/cotton-polo/17.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-30",
+   "id": "CIABIhCQMdR_gcI89x-MXcw2KtPQ",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/cotton-polo/2.webp": {
    "at": "2026-11-19",
@@ -656,8 +658,10 @@
    "src": "old"
   },
   "/ph/non-bio-rneck/5.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-30",
+   "id": "CIABIhB0Oqeu6acOIiEhhib7dv5t",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/non-bio-rneck/6.webp": {
    "at": "2026-11-19",
@@ -1002,8 +1006,10 @@
    "src": "old"
   },
   "/ph/premium-polo/5.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-30",
+   "id": "CIABIhDkzeOcGqjSYs36Dyawg7uP",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/premium-polo/6.webp": {
    "at": "2026-11-19",
