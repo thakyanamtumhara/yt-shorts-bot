@@ -5978,6 +5978,62 @@
    "booking_status": "accepted",
    "note": "Vizard accepted (code 2000); not proof of publication. Confirm after due time.",
    "match": "Baggy pant ab website pe pre-book mein hai"
+  },
+  {
+   "id": "billlink20261228-billlink-1-link-bill-ready-instagram",
+   "label": "BillLink: 1 link, bill ready — Instagram",
+   "platform": "instagram",
+   "rail": "reviewed-reels",
+   "due_ist": "2027-01-17 17:30",
+   "verify": "api",
+   "video_sha256": "22778256fc4ae3fcc384d32d008ea49a067862ca8aa32e0fdff27ff57e8de491",
+   "approved_version": "billlink-1-link-bill-ready",
+   "native_ai": true,
+   "match": "Naam, number, address baar baar poochne ki zaroorat nahi. Buyer ko ek link bhejo, details woh khud bharega.",
+   "queue_file": "reviewed_ai_reels/billlink20261228-billlink-1-link-bill-ready.json",
+   "note": "Ticked by Ketu 28-Dec-2026 09:43 IST. Queue file is added about 6-Jan-2027 (Reel queue budget); source billlink-videos-2026-12-27/release/. is_ai_generated=true (cloned voice)."
+  },
+  {
+   "id": "billlink20261228-billlink-0-pehla-bill-kaise-banaye-instagram",
+   "label": "BillLink: Pehla bill kaise banaye — Instagram",
+   "platform": "instagram",
+   "rail": "reviewed-reels",
+   "due_ist": "2027-01-20 17:30",
+   "verify": "api",
+   "video_sha256": "43fc270638fb638d8f244262332df7ed509882e0c45cafce11ce0e483dfb64fd",
+   "approved_version": "billlink-0-pehla-bill-kaise-banaye",
+   "native_ai": true,
+   "match": "4 step: account, product, link, bill. Buyer apni details khud bharta hai, aur PDF bill turant ready.",
+   "queue_file": "reviewed_ai_reels/billlink20261228-billlink-0-pehla-bill-kaise-banaye.json",
+   "note": "Ticked by Ketu 28-Dec-2026 09:43 IST. Queue file is added about 6-Jan-2027 (Reel queue budget); source billlink-videos-2026-12-27/release/. is_ai_generated=true (cloned voice)."
+  },
+  {
+   "id": "billlink20261228-billlink-2-saare-bill-1-link-instagram",
+   "label": "BillLink: Saare bill, 1 link pe — Instagram",
+   "platform": "instagram",
+   "rail": "reviewed-reels",
+   "due_ist": "2027-01-24 17:30",
+   "verify": "api",
+   "video_sha256": "c8a2d3440bbd2cdabe89dbc58ed5766ea3c6f61fcb7af364c26058c44e8db25d",
+   "approved_version": "billlink-2-saare-bill-1-link",
+   "native_ai": true,
+   "match": "Purana bill dhoondhna band. Har buyer ka apna ek link: saare bill, mahine ke hisaab se, aur download woh khud karega.",
+   "queue_file": "reviewed_ai_reels/billlink20261228-billlink-2-saare-bill-1-link.json",
+   "note": "Ticked by Ketu 28-Dec-2026 09:43 IST. Queue file is added about 6-Jan-2027 (Reel queue budget); source billlink-videos-2026-12-27/release/. is_ai_generated=true (cloned voice)."
+  },
+  {
+   "id": "billlink20261228-billlink-3-ca-ko-1-excel-instagram",
+   "label": "BillLink: CA ko 1 Excel — Instagram",
+   "platform": "instagram",
+   "rail": "reviewed-reels",
+   "due_ist": "2027-01-25 17:30",
+   "verify": "api",
+   "video_sha256": "099c3566a745c7853710d826c0bbaaf9aae2e2f60d7158c43082e16a71e8f336",
+   "approved_version": "billlink-3-ca-ko-1-excel",
+   "native_ai": true,
+   "match": "Mahina chuno, CA summary (Excel) aur saare bill (PDF) download karo, aur CA ko bhej do.",
+   "queue_file": "reviewed_ai_reels/billlink20261228-billlink-3-ca-ko-1-excel.json",
+   "note": "Ticked by Ketu 28-Dec-2026 09:43 IST. Queue file is added about 6-Jan-2027 (Reel queue budget); source billlink-videos-2026-12-27/release/. is_ai_generated=true (cloned voice)."
   }
  ]
 }
