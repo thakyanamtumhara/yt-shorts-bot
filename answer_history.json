@@ -826,6 +826,21 @@
     "hoodie-320gsm/1.webp",
     "hoodie-320gsm/hoodie-320gsm-white.mp4"
    ]
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "story",
+   "story": "godam-3-l-vs-l",
+   "search_phrase": "oversized t shirt size chart",
+   "intent_key": "story-size-chart-regular-oversize",
+   "title": "T-Shirt Size Chart: Regular L vs Oversize L 😂 | Godam Ke Kisse",
+   "fact_ids": [],
+   "main_youtube": "mnILqwXAsLg",
+   "youtube": null,
+   "instagram": "18134493619877905",
+   "facebook": "1683889586841255",
+   "telegram": true,
+   "seconds": 30.6
   }
  ],
  "refused": [
