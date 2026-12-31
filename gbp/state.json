@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-30",
+ "last_upload": "2026-12-31",
  "old_note": "2026-12-28",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -458,8 +458,10 @@
    "src": "old"
   },
   "/ph/hoodie-320gsm/7.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-31",
+   "id": "CIABIhCtxwZS7jgT2KJXcAAK0GbV",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-320gsm/8.webp": {
    "at": "2026-11-19",
@@ -530,8 +532,10 @@
    "src": "old"
   },
   "/ph/hoodie-430gsm/7.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-31",
+   "id": "CIABIhCtcTJo6f3wkCk2COCRJTEB",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/hoodie-430gsm/8.webp": {
    "at": "2026-11-19",
@@ -1098,8 +1102,10 @@
    "src": "old"
   },
   "/ph/sublimation/5.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2026-12-31",
+   "id": "CIABIhAFthpvAXkYUd5mIrdecK2M",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/sublimation/6.webp": {
    "at": "2026-11-19",
