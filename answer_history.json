@@ -841,6 +841,41 @@
    "facebook": "1683889586841255",
    "telegram": true,
    "seconds": 30.6
+  },
+  {
+   "date": "2026-12-31",
+   "search_phrase": "t shirt gsm",
+   "intent_key": "tshirt_gsm_meaning_what_180_210_240_gsm_tells_and_does_not_tell",
+   "title": "T Shirt GSM Matlab Kya: Oversized 180 GSM ₹186, 240 GSM ₹205 Website Rate",
+   "fact_ids": [
+    "gsm_is_weight",
+    "rate_oversize_180gsm",
+    "rate_oversize_240gsm",
+    "order_from_one_piece"
+   ],
+   "also_matches": [
+    "t shirt gsm meaning",
+    "t shirt gsm explained",
+    "t shirt gsm comparison",
+    "t shirt gsm guide"
+   ],
+   "screens": [
+    "order_from_one_piece"
+   ],
+   "youtube": null,
+   "instagram": "18123320659818782",
+   "facebook": "1583567080197649",
+   "telegram": true,
+   "seconds": 37.9,
+   "pictures": [
+    "oversize-240gsm/oversize-240gsm-charcoal.mp4",
+    "oversize-240gsm/oversize-240gsm-royalblue-navy.mp4",
+    "oversize-240gsm/4.webp",
+    "oversize-180gsm/1.webp",
+    "oversize-240gsm/oversize-240gsm-charcoal.mp4",
+    "screen/order_from_one_piece",
+    "oversize-240gsm/oversize-240gsm-royalblue-navy.mp4"
+   ]
   }
  ],
  "refused": [
