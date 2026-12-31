@@ -11,10 +11,10 @@
   "elevenlabs": {
    "ok": true,
    "severity": "CRITICAL",
-   "detail": "creator · PVC allowed · 49,067/133,673 chars left",
+   "detail": "creator · PVC allowed · 43,913/133,673 chars left",
    "tier": "creator",
    "can_use_pvc": true,
-   "chars_left": 49067,
+   "chars_left": 43913,
    "char_limit": 133673,
    "sub_status": "active",
    "quota_resets": "14 Jan 2027",
@@ -76,13 +76,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-09-22T22:39:59+05:30",
-   "down": [
-    "elevenlabs",
-    "sarvam"
-   ]
-  },
   {
    "at": "2026-09-23T14:15:43+05:30",
    "down": [
@@ -1327,9 +1320,15 @@
    "down": [
     "sarvam"
    ]
+  },
+  {
+   "at": "2027-01-01T01:34:25+05:30",
+   "down": [
+    "sarvam"
+   ]
   }
  ],
- "last_run_ist": "2026-12-31T16:55:21+05:30",
- "last_green_date": "2026-12-31",
+ "last_run_ist": "2027-01-01T01:34:25+05:30",
+ "last_green_date": "2027-01-01",
  "last_still_down_date": "2026-10-06"
 }
