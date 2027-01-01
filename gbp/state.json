@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2026-12-31",
+ "last_upload": "2027-01-01",
  "old_note": "2026-12-28",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -888,8 +888,10 @@
    "src": "old"
   },
   "/ph/oversize-240gsm/9.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2027-01-01",
+   "id": "CIABIhC1JjFx6w7cOqSCd5MoL6xX",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-260gsm/1b.webp": {
    "at": "2026-11-21",
@@ -928,8 +930,10 @@
    "src": "old"
   },
   "/ph/oversize-260gsm/7b.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2027-01-01",
+   "id": "CIABIhDhdH3OhIaic4iBPdZw_wXg",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/oversize-260gsm/8b.webp": {
    "at": "2026-11-19",
@@ -1156,8 +1160,10 @@
    "src": "old"
   },
   "/ph/sweatshirt/19.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2027-01-01",
+   "id": "CIABIhABlGgUjhlJ9ET2hjJlKHKh",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/sweatshirt/2.webp": {
    "at": "2026-11-19",
