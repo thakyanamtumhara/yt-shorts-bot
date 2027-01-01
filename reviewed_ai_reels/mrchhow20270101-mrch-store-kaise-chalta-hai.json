@@ -1,0 +1,21 @@
+{
+  "id": "mrchhow20270101-mrch-store-kaise-chalta-hai",
+  "status": "reviewed",
+  "account_id": "17841407981790313",
+  "publish_at": "2027-01-10T17:30:00+05:30",
+  "caption": "T-shirt ka business, bina stock rakhe.\n\n1. Aapki apni website. Naam aapka, price bhi aapka.\n2. Buyer order karta hai aur payment seedha aapko karta hai.\n3. Aap dashboard mein Order Now dabate ho aur sirf humara rate pay karte ho. Jo bacha, woh aapka.\n4. Pack hum karte hain. Parcel aapke store ke naam se aapke buyer ke paas jaata hai.\n\nOnline payment lene ke liye aapka apna Razorpay account lagta hai.\n\nFree website banao: browser mein mrch.in kholo aur \"Sign up\" dabao.\n\nScreen par sample store, sample naam aur example price hain.\nAI voice: my own cloned voice.",
+  "first_comment": "Aap T-shirt kahan bechna chahte ho: Instagram pe, WhatsApp pe, ya apni website pe?\nFree website 👉 mrch.in",
+  "video_url": "https://www.bulkplaintshirt.com/p/mrchhow20270101-mrch-store-kaise-chalta-hai-video-001ebf8c52713ac2.mp4",
+  "video_sha256": "001ebf8c52713ac21d5f552899238eef33fd353875e118001b7f4103914290e9",
+  "cover_url": "https://www.bulkplaintshirt.com/p/mrchhow20270101-mrch-store-kaise-chalta-hai-cover-3dea64de73fb72a4.jpg",
+  "cover_sha256": "3dea64de73fb72a4747886d5f445697a735c7a81aba4f8ad34eb9bb764863e6b",
+  "is_ai_generated": true,
+  "media_kind": "cloned_voice_screen_recording",
+  "user_selection": {
+    "batch_id": "mrchhow20270101",
+    "id": "mrch-store-kaise-chalta-hai",
+    "version": "1",
+    "sha256": "001ebf8c52713ac21d5f552899238eef33fd353875e118001b7f4103914290e9",
+    "approved": true
+  }
+}

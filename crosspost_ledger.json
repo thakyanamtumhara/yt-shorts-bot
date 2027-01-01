@@ -6034,6 +6034,34 @@
    "match": "Mahina chuno, CA summary (Excel) aur saare bill (PDF) download karo, aur CA ko bhej do.",
    "queue_file": "reviewed_ai_reels/billlink20261228-billlink-3-ca-ko-1-excel.json",
    "note": "Ticked by Ketu 28-Dec-2026 09:43 IST. Queue file is added about 6-Jan-2027 (Reel queue budget); source billlink-videos-2026-12-27/release/. is_ai_generated=true (cloned voice)."
+  },
+  {
+   "id": "mrchhow20270101-youtube",
+   "label": "mrch.in: store kaise chalta hai — YouTube MAIN",
+   "platform": "youtube",
+   "rail": "api-scheduled",
+   "due_ist": "2027-01-10 17:15",
+   "verify": "manual",
+   "video_sha256": "001ebf8c52713ac21d5f552899238eef33fd353875e118001b7f4103914290e9",
+   "approved_version": "mrch-store-kaise-chalta-hai",
+   "native_ai": true,
+   "video_id": "XfIlQ-qQM6A",
+   "url": "https://youtu.be/XfIlQ-qQM6A",
+   "note": "Ketu said yes to video 1 on 1-Jan-2027; he ticked the same edit without the 0.5 s cover (sha 8cc5e9fafdb04c7e) on 31-Dec-2026. This file = that edit + cover (same scenes and captions, some frames one frame apart). Source mrch-help-videos/2026-12-31-dashboard/release/. Private + exact publishAt read back. Confirm public after due time."
+  },
+  {
+   "id": "mrchhow20270101-instagram",
+   "label": "mrch.in: store kaise chalta hai — Instagram",
+   "platform": "instagram",
+   "rail": "reviewed-reels",
+   "due_ist": "2027-01-10 17:30",
+   "verify": "api",
+   "video_sha256": "001ebf8c52713ac21d5f552899238eef33fd353875e118001b7f4103914290e9",
+   "approved_version": "mrch-store-kaise-chalta-hai",
+   "native_ai": true,
+   "match": "T-shirt ka business, bina stock rakhe.",
+   "queue_file": "reviewed_ai_reels/mrchhow20270101-mrch-store-kaise-chalta-hai.json",
+   "note": "Ketu said yes to video 1 on 1-Jan-2027; he ticked the same edit without the 0.5 s cover (sha 8cc5e9fafdb04c7e) on 31-Dec-2026. This file = that edit + cover (same scenes and captions, some frames one frame apart). Source mrch-help-videos/2026-12-31-dashboard/release/."
   }
  ]
 }

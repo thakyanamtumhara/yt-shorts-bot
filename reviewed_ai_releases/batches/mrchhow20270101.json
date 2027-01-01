@@ -1,0 +1,14 @@
+{
+  "batch_id": "mrchhow20270101",
+  "approval_method": "user_exact_selection",
+  "approved_at": "2027-01-01T07:08:00.000Z",
+  "videos": [
+    {
+      "id": "mrch-store-kaise-chalta-hai",
+      "version": "1",
+      "sha256": "001ebf8c52713ac21d5f552899238eef33fd353875e118001b7f4103914290e9",
+      "public_release_approved": true,
+      "media_kind": "cloned_voice_screen_recording"
+    }
+  ]
+}
