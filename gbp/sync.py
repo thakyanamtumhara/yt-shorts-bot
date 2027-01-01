@@ -44,6 +44,9 @@ SKIP_SLUGS = {'varsity-jacket'}
 # Never on the Business Profile: 1-6 and 11-16 are made with AI, 7-9, 17-19 and 21 are frames of the old, shorter sample, 20 is a
 # phone photo from outside our godown. Real photos of the lot take 22 and up.
 AI_PICTURES = {'/ph/baggy-pant/%d.webp' % n for n in range(1, 22)}
+# Full Sleeve 180 GSM: 1-9 and 12-29 are made pictures, 10 and 11 are phone photos from outside our godown. Real photos of the lot take
+# 30 and up.
+AI_PICTURES |= {'/ph/full-sleeve-180gsm/%d.webp' % n for n in range(1, 30)}
 # Google's stated limits for a Business Profile: photos JPG / PNG 10 KB - 5 MB, at least 250 px (we ask 600, the
 # website's own smallest gallery size, so a thumbnail never goes up); videos up to 30 s, 75 MB, 720p or more.
 PHOTO_MIN, PHOTO_MAX, PHOTO_MIN_SIDE = 10 * 1024, 5 * 1024 * 1024, 600
