@@ -1,0 +1,67 @@
+{
+ "format": "story-short-v1",
+ "id": "free-designs-w1",
+ "series": "free-designs",
+ "day": "2027-01-02",
+ "approved_sha256": "8fdb324758eada0d2a4b620a2bd46286ee8b94f3ebb0c94cfb2fbdacab6e56b6",
+ "video_url": "https://www.bulkplaintshirt.com/p/story-free-designs-w1-8fdb324758eada0d.mp4",
+ "cover_url": "https://www.bulkplaintshirt.com/p/story-free-designs-w1-cover-2d2fb75d5e8c4247.png",
+ "cover_sha256": "2d2fb75d5e8c4247d42e29d3e1c4c0791652b28866a0fec7438cfd5ec1a652d8",
+ "seconds": 27.8,
+ "title_youtube": "5 Naye DTF Design, Bilkul Free: Aap Kaunsa Pehnoge? | sale91.com",
+ "title_instagram": "5 naye design: aap kaunsa pehnoge?",
+ "description": "5 naye design, hamare apne banaye hue:\n1. Desi Wings\n2. Night Shift\n3. Apni Dhun\n4. Dil Ka Raja\n5. Dil Ki Rani\n\nDesign free hai, un T-shirts ke liye bhi jo aap bechte ho. Paisa sirf DTF print aur delivery ka hai. Print aapke paas aata hai, press aap karte ho. T-shirt included nahi hai.\n\nKaise: sale91.com kholo → DTF button → \"Pick a free one\" → \"Back prints\" → design chuno → size aur pieces daalo.\nSaare design: https://dtf.bulkplaintshirt.com/designs\n\nComment mein number likho: sabse zyada vote wale jaisa ek aur design agle batch mein aayega.\n\nPhotos AI se bani hain.",
+ "tags": [
+  "dtf print",
+  "back print t shirt",
+  "dtf design free",
+  "couple t shirt design",
+  "oversized t shirt design",
+  "t shirt design",
+  "t shirt printing business"
+ ],
+ "cover": [
+  "5 naye",
+  "design"
+ ],
+ "comment_question": "Aap kaunsa pehnoge: 1, 2, 3, 4 ya 5?",
+ "owner_comment": "Mera number 2 hai, raat ko kaam karne waale samjhenge 😄 Aapka kaunsa? 1, 2, 3, 4 ya 5?\nPaancho design yahan hain 👉 https://dtf.bulkplaintshirt.com/designs",
+ "ig_caption": "5 naye design. Aap kaunsa pehnoge? 1, 2, 3, 4 ya 5? 👇\n\n1. Desi Wings\n2. Night Shift 🦉\n3. Apni Dhun\n4. Dil Ka Raja\n5. Dil Ki Rani\n\nJis number ko sabse zyada vote, agle batch mein waisa hi ek aur design.\n\nDesign free hai, un T-shirts ke liye bhi jo aap bechte ho. Paisa sirf DTF print aur delivery ka hai. Print aapke paas aata hai, press aap karte ho. T-shirt included nahi hai.\n\nKaise: sale91.com kholo → DTF button → \"Pick a free one\" → design chuno.\n\nDesign hamare apne hain. Photos AI se bani hain.\nsale91.com (link in bio)",
+ "search_phrase": "back print t shirt design",
+ "intent_key": "story-free-designs-week-1",
+ "fact_ids": [
+  "dtf_free_designs"
+ ],
+ "lines": [
+  {
+   "say": "Paanch naye design!"
+  },
+  {
+   "say": "Aap kaunsa pehnoge?"
+  },
+  {
+   "say": "Pehla, Desi Wings, pankhon par desi kapdon ke design."
+  },
+  {
+   "say": "Doosra, Night Shift wala ullu."
+  },
+  {
+   "say": "Teesra, Apni Dhun."
+  },
+  {
+   "say": "Aur couple ke liye, Dil Ka Raja, Dil Ki Rani."
+  },
+  {
+   "say": "Design hamare apne hain, aur free hain."
+  },
+  {
+   "say": "Paisa sirf print aur delivery ka hai."
+  },
+  {
+   "say": "Website kholo, DTF dabao, aur design chuno."
+  },
+  {
+   "say": "Ab comment mein number likho, kaunsa sabse accha hai?"
+  }
+ ]
+}
