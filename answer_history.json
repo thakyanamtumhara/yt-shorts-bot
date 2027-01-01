@@ -876,6 +876,24 @@
     "screen/order_from_one_piece",
     "oversize-240gsm/oversize-240gsm-royalblue-navy.mp4"
    ]
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "story",
+   "story": "godam-4-dtf-shaadi",
+   "search_phrase": "dtf print kitne wash chalta hai",
+   "intent_key": "story-dtf-wash-life-sample-first",
+   "title": "DTF Print Kitne Wash Chalta Hai? 😂 | Godam Ke Kisse",
+   "fact_ids": [
+    "dtf_wash_life",
+    "dtf_how_it_works"
+   ],
+   "main_youtube": "UEY0NNvbGPs",
+   "youtube": null,
+   "instagram": "18205410973380261",
+   "facebook": "2288401421891121",
+   "telegram": true,
+   "seconds": 33.0
   }
  ],
  "refused": [

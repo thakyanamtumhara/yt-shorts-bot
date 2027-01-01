@@ -2,13 +2,6 @@
  "format": "daily-short-status-v1",
  "runs": [
   {
-   "date": "2026-11-27",
-   "published": false,
-   "reason": "no script passed the fact check",
-   "detail": "WriteHold: No plan passed the fact check after 4 attempts",
-   "run": "45970109702"
-  },
-  {
    "date": "2026-11-28",
    "published": true,
    "reason": "",
@@ -210,6 +203,13 @@
    "reason": "",
    "detail": "",
    "run": "52935789596"
+  },
+  {
+   "date": "2027-01-01",
+   "published": true,
+   "reason": "",
+   "detail": "",
+   "run": "53116424554"
   }
  ]
 }
