@@ -3590,7 +3590,7 @@
     "title": "Dono L hain... judwa bhai? 😂",
     "topic": "T-Shirt Size Chart: Regular L vs Oversize L 😂 | Godam Ke Kisse",
     "published_at": "2026-12-30T14:35:17.974076+05:30",
-    "checked": false,
+    "checked": true,
     "cover_text": "Dono L hain? Judwa bhai!",
     "cover_color": null,
     "cover_path": "answer-short-real-frame",
@@ -3600,7 +3600,16 @@
       "container_id": "18360377689266060",
       "verification": "create_accepted_native_label_unverified"
     },
-    "ig_api": "v24.0"
+    "ig_api": "v24.0",
+    "checked_at": "2027-01-02T14:33:19.780897+05:30",
+    "hours_since_publish": 72.0,
+    "views": 2477,
+    "reach": 1693,
+    "likes": 16,
+    "comments": 0,
+    "shares": 1,
+    "saves": 1,
+    "avg_watch_time_ms": 16223
   },
   {
     "media_id": "18123320659818782",
@@ -3632,6 +3641,23 @@
     "ai_disclosure": {
       "requested": true,
       "container_id": "18360695074266060",
+      "verification": "create_accepted_native_label_unverified"
+    },
+    "ig_api": "v24.0"
+  },
+  {
+    "media_id": "18135291163892635",
+    "title": "5 naye design: aap kaunsa pehnoge?",
+    "topic": "5 Naye DTF Design, Bilkul Free: Aap Kaunsa Pehnoge? | sale91.com",
+    "published_at": "2027-01-02T14:34:27.979970+05:30",
+    "checked": false,
+    "cover_text": "5 naye design",
+    "cover_color": null,
+    "cover_path": "answer-short-real-frame",
+    "cover_face": false,
+    "ai_disclosure": {
+      "requested": true,
+      "container_id": "18360837160266060",
       "verification": "create_accepted_native_label_unverified"
     },
     "ig_api": "v24.0"

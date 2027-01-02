@@ -894,6 +894,23 @@
    "facebook": "2288401421891121",
    "telegram": true,
    "seconds": 33.0
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "story",
+   "story": "free-designs-w1",
+   "search_phrase": "back print t shirt design",
+   "intent_key": "story-free-designs-week-1",
+   "title": "5 Naye DTF Design, Bilkul Free: Aap Kaunsa Pehnoge? | sale91.com",
+   "fact_ids": [
+    "dtf_free_designs"
+   ],
+   "series": "free-designs",
+   "youtube": null,
+   "instagram": "18135291163892635",
+   "facebook": "2511078682963635",
+   "telegram": true,
+   "seconds": 27.8
   }
  ],
  "refused": [

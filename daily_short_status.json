@@ -2,13 +2,6 @@
  "format": "daily-short-status-v1",
  "runs": [
   {
-   "date": "2026-11-28",
-   "published": true,
-   "reason": "",
-   "detail": "",
-   "run": "46128414492"
-  },
-  {
    "date": "2026-11-30",
    "published": true,
    "reason": "",
@@ -210,6 +203,13 @@
    "reason": "",
    "detail": "",
    "run": "53116424554"
+  },
+  {
+   "date": "2027-01-02",
+   "published": true,
+   "reason": "",
+   "detail": "",
+   "run": "53275515364"
   }
  ]
 }
