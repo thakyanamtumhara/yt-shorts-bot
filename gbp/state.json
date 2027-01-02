@@ -1,6 +1,6 @@
 {
  "baseline_at": "2026-11-19",
- "last_upload": "2027-01-01",
+ "last_upload": "2027-01-02",
  "old_note": "2026-12-28",
  "seen": {
   "/ph/acidwash-os/1.webp": {
@@ -230,8 +230,10 @@
    "src": "old"
   },
   "/ph/bio-rneck/8.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2027-01-02",
+   "id": "CIABIhDCqZcGSaOdkCxhoEBVM19b",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/bio-rneck/9.webp": {
    "at": "2026-11-19",
@@ -350,6 +352,50 @@
    "id": "CIABIhBZ4J2TtDWMGPqMuobWth7I",
    "s": "uploaded",
    "src": "old"
+  },
+  "/ph/full-sleeve-180gsm/1.webp": {
+   "at": "2027-01-02",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/full-sleeve-180gsm/10.webp": {
+   "at": "2027-01-02",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/full-sleeve-180gsm/11.webp": {
+   "at": "2027-01-02",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/full-sleeve-180gsm/2.webp": {
+   "at": "2027-01-02",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/full-sleeve-180gsm/3.webp": {
+   "at": "2027-01-02",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/full-sleeve-180gsm/4.webp": {
+   "at": "2027-01-02",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/full-sleeve-180gsm/5.webp": {
+   "at": "2027-01-02",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/full-sleeve-180gsm/6.webp": {
+   "at": "2027-01-02",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/full-sleeve-180gsm/7.webp": {
+   "at": "2027-01-02",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/full-sleeve-180gsm/8.webp": {
+   "at": "2027-01-02",
+   "s": "skipped: made with AI or old sample"
+  },
+  "/ph/full-sleeve-180gsm/9.webp": {
+   "at": "2027-01-02",
+   "s": "skipped: made with AI or old sample"
   },
   "/ph/hoodie-320gsm/1.webp": {
    "at": "2026-12-15",
@@ -668,8 +714,10 @@
    "src": "old"
   },
   "/ph/non-bio-rneck/6.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2027-01-02",
+   "id": "CIABIhAhJej6Pazdp9TqUsedGfKU",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/non-bio-rneck/7.webp": {
    "at": "2026-12-05",
@@ -1020,8 +1068,10 @@
    "src": "old"
   },
   "/ph/premium-polo/6.webp": {
-   "at": "2026-11-19",
-   "s": "baseline"
+   "at": "2027-01-02",
+   "id": "CIABIhDyYwsBsI_eIb_snONs1bvY",
+   "s": "uploaded",
+   "src": "old"
   },
   "/ph/premium-polo/7.webp": {
    "at": "2026-11-28",
